@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>顧問師天團・個人品牌頁通知授權與主動邀請 SOP</title>
-<meta name="description" content="226 位夥伴每人一鍵複製專屬 LINE 通知訊息（大樹教練一般版／離會老夥伴版／較熟朋友版／填表產生版／佩佩老師大師跟進版），內含顧問師天團總覽連結、localStorage 一鍵已發送追蹤、自訂產生器與新夥伴主動回填話術。">
+<meta name="description" content="226 位夥伴每人一鍵複製專屬 LINE 通知訊息（大樹教練一般版／離會老夥伴版／較熟朋友版／填表產生版／AI 助曝光通用版／佩佩老師大師跟進版），內含顧問師天團總覽連結、localStorage 一鍵已發送追蹤、自訂產生器與新夥伴主動回填話術。">
 <meta property="og:title" content="顧問師天團・個人品牌頁通知授權與主動邀請 SOP">
 <meta property="og:description" content="226 位真實夥伴一鍵複製專屬 LINE 訊息、發送授權追蹤、新夥伴主動回填邀請全套工具。">
 <meta property="og:type" content="website">
@@ -288,7 +288,7 @@ p{margin:0 0 .75em}
   display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;
   background:var(--accent);color:#fff;font-size:13px;font-weight:900;
 }
-.script-switch{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}
+.script-switch{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 .sw-card{
   text-align:left;background:var(--bg);border:2px solid var(--line);
   border-radius:14px;padding:14px 15px;
@@ -776,7 +776,7 @@ footer a{font-weight:700}
     <nav class="tabs" role="tablist" aria-label="功能分頁">
       <button class="tab" role="tab" data-tab="roster" aria-selected="true">夥伴名單一鍵發</button>
       <button class="tab" role="tab" data-tab="followup" aria-selected="false">已發送跟進<span class="tab-badge" id="navFollowupBadge">0</span></button>
-      <button class="tab" role="tab" data-tab="scripts" aria-selected="false">五款話術總覽</button>
+      <button class="tab" role="tab" data-tab="scripts" aria-selected="false">六款話術總覽</button>
       <button class="tab" role="tab" data-tab="invite" aria-selected="false">主動邀請回填</button>
       <button class="tab" role="tab" data-tab="backup" aria-selected="false">記錄與交接</button>
     </nav>
@@ -835,7 +835,7 @@ footer a{font-weight:700}
       <div class="panel reveal">
         <div class="panel-step">
           <div class="step-label"><span class="step-badge">1</span> 先選這次要用的話術版本</div>
-          <button class="btn btn-soft btn-sm" type="button" data-go="scripts">看五款完整比較與接話撇步</button>
+          <button class="btn btn-soft btn-sm" type="button" data-go="scripts">看六款完整比較與接話撇步</button>
         </div>
         <div class="script-switch" role="radiogroup" aria-label="選擇話術版本">
           <button type="button" class="sw-card active" data-script="coach_a" aria-pressed="true">
@@ -861,6 +861,12 @@ footer a{font-weight:700}
             <span class="sw-tag">稿一 D｜大樹教練親發</span>
             <h3>資料較少／填表產生版</h3>
             <p>頁面資料尚不多的夥伴，改附夥伴登錄表連結（填寫後自動產生專屬頁）＋軍火庫總覽。</p>
+          </button>
+          <button type="button" class="sw-card" data-script="coach_e" aria-pressed="false">
+            <span class="sw-check">✓</span>
+            <span class="sw-tag">稿一 E｜大樹教練親發</span>
+            <h3>AI 助曝光通用版</h3>
+            <p>不提分會與交情深淺，直接分享學 AI 幫夥伴曝光的初衷並送上做好的專屬品牌頁，簡潔百搭。</p>
           </button>
           <button type="button" class="sw-card" data-script="peipei" aria-pressed="false">
             <span class="sw-check">✓</span>
@@ -973,7 +979,7 @@ footer a{font-weight:700}
     <div class="wrap">
       <div class="section-head">
         <div>
-          <h2>五款定稿話術總覽 ＆ 接話心法</h2>
+          <h2>六款定稿話術總覽 ＆ 接話心法</h2>
           <p>保留大樹教練親改原味語氣（已修細微錯字並自然帶入個人品牌頁與總覽連結），可一鍵複製公版或直接切回名單套用。</p>
         </div>
         <button class="btn btn-primary" type="button" data-go="roster">回 226 位名單一鍵發 →</button>
@@ -1034,6 +1040,7 @@ footer a{font-weight:700}
                 <option value="coach_b">稿一 B｜大樹教練親發（已離會老夥伴）</option>
                 <option value="coach_c">稿一 C｜大樹教練親發（較熟的朋友版）</option>
                 <option value="coach_d">稿一 D｜大樹教練親發（資料較少／填表產生版）</option>
+                <option value="coach_e">稿一 E｜大樹教練親發（AI 助曝光通用版）</option>
                 <option value="peipei">稿二｜佩佩老師專用（大師級／顧問級人物）</option>
               </select>
             </div>
@@ -1226,6 +1233,7 @@ footer a{font-weight:700}
         <option value="coach_b">稿一 B｜大樹教練親發（已離會老夥伴）</option>
         <option value="coach_c">稿一 C｜大樹教練親發（較熟的朋友版）</option>
         <option value="coach_d">稿一 D｜大樹教練親發（資料較少／填表產生版）</option>
+        <option value="coach_e">稿一 E｜大樹教練親發（AI 助曝光通用版）</option>
         <option value="peipei">稿二｜佩佩老師專用（大師級／顧問級人物）</option>
       </select>
     </div>
@@ -1370,6 +1378,14 @@ const SCRIPT_META = {
     audience: "目前頁面上還沒有太多公開資料的夥伴，改傳登錄表單，填完自動產生個人頁。",
     cls: ""
   },
+  coach_e: {
+    id: "coach_e",
+    short: "稿一 E｜AI 助曝光通用版",
+    tag: "稿一 E｜大樹教練親發",
+    title: "AI 助曝光通用版",
+    audience: "不限是否待過分會或交情深淺，直接以學 AI 幫夥伴品牌曝光自然破冰並附上做好的專屬頁。",
+    cls: ""
+  },
   peipei: {
     id: "peipei",
     short: "稿二｜佩佩老師專用大師跟進版",
@@ -1416,6 +1432,13 @@ const DEFAULT_TEMPLATES = {
 👉 顧問師天團・人才軍火庫總覽：https://event.bymyway.com/curated/skyteam/ (產生後上架的地方)
 
 方便的時候再花 5 分鐘填一下資料，做好後我會先給您過目確認才公開曝光；如果暫時不方便也沒關係，直接跟我說就行！祝事業順心！`,
+
+  coach_e: `{姓名}您好，我是大樹教練。
+由於這大半年以來我很認真地在學習 AI，也在用 AI 來幫助夥伴們的品牌被曝光；最近我用 AI 搜尋您在網路公開的資料，幫您做了一個專屬的個人品牌宣傳頁，放進我們的「顧問師天團・人才軍火庫」合作名單裡，希望以後大家找您這個領域的專家時，依然找得到您：
+👉 您的專屬個人品牌頁：{個人頁面網址}
+👉 顧問師天團・人才軍火庫總覽：https://event.bymyway.com/curated/skyteam/
+
+給您過目看看！資料如果有任何想補充、修改，或者暫時不方便公開的地方，直接跟我說就行；如果覺得沒問題，回我一聲「OK」，我就放心幫您繼續宣傳曝光喔！祝事業順心！`,
 
   peipei: `{姓名}您好，我是佩佩老師！
 先前大樹教練跟您線上深聊完一直非常欣賞您，常跟我們說您是業界真正正派、有真功夫的顧問級前輩。
@@ -2065,7 +2088,7 @@ function highlightTemplate(text){
 
 function renderScriptOverview(){
   const box = document.getElementById("scriptOverviewList");
-  box.innerHTML = ["coach_a", "coach_b", "coach_c", "coach_d", "peipei"].map(id => {
+  box.innerHTML = ["coach_a", "coach_b", "coach_c", "coach_d", "coach_e", "peipei"].map(id => {
     const m = SCRIPT_META[id];
     return `
       <article class="script-card reveal in">
