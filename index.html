@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>顧問師天團・個人品牌頁通知授權與主動邀請 SOP</title>
-<meta name="description" content="175 位夥伴每人一鍵複製專屬 LINE 通知訊息（大樹教練一般版／離會老夥伴版／佩佩老師大師跟進版），內含顧問師天團總覽連結、localStorage 發送授權追蹤、自訂產生器與新夥伴主動回填話術。">
+<meta name="description" content="227 位夥伴每人一鍵複製專屬 LINE 通知訊息（大樹教練一般版／離會老夥伴版／較熟朋友版／填表產生版／佩佩老師大師跟進版），內含顧問師天團總覽連結、localStorage 一鍵已發送追蹤、自訂產生器與新夥伴主動回填話術。">
 <meta property="og:title" content="顧問師天團・個人品牌頁通知授權與主動邀請 SOP">
 <meta property="og:description" content="227 位真實夥伴一鍵複製專屬 LINE 訊息、發送授權追蹤、新夥伴主動回填邀請全套工具。">
 <meta property="og:type" content="website">
@@ -391,10 +391,10 @@ p{margin:0 0 .75em}
   position:relative;
 }
 .p-card:hover{transform:translateY(-2px);box-shadow:0 14px 30px -16px rgba(28,20,16,.24);border-color:var(--line-strong)}
-.p-card[data-status="sent"]{border-color:var(--st-sent-bd);background:linear-gradient(180deg,#fff,#f6fafc)}
-.p-card[data-status="ok"]{border-color:var(--st-ok-bd);background:linear-gradient(180deg,#fff,#f3fbf6)}
-.p-card[data-status="edit"]{border-color:var(--st-edit-bd);background:linear-gradient(180deg,#fff,#fffaf0)}
-.p-card[data-status="off"]{border-color:var(--st-off-bd);background:linear-gradient(180deg,#fff,#fcf5f6);opacity:.88}
+.p-card[data-status="sent"]{border-color:#8cc0dd;border-left:5px solid #1a6b96;background:linear-gradient(180deg,#f9fdff,#ebf5fb)}
+.p-card[data-status="ok"]{border-color:#86c7a2;border-left:5px solid #1f7a4c;background:linear-gradient(180deg,#f8fefa,#e8f7ee)}
+.p-card[data-status="edit"]{border-color:#e2bd6a;border-left:5px solid #b57609;background:linear-gradient(180deg,#fffdf8,#fcf3dc)}
+.p-card[data-status="off"]{border-color:#dfa5b0;border-left:5px solid #9e263b;background:linear-gradient(180deg,#fffafb,#f8eaed);opacity:.88}
 
 .p-head{display:flex;gap:12px;align-items:flex-start}
 .avatar{
@@ -428,6 +428,11 @@ p{margin:0 0 .75em}
 .chip.unlisted-chip.active{background:#9b352a;border-color:#9b352a;color:#fff}
 .badge.gov{background:var(--brass-soft);color:#7e5207}
 .badge.cat{background:#f2eee7;color:var(--ink3)}
+.badge.st-stamp{font-weight:900;letter-spacing:.01em}
+.badge.st-stamp.sent{background:#1a6b96;color:#fff}
+.badge.st-stamp.ok{background:#1f7a4c;color:#fff}
+.badge.st-stamp.edit{background:#b57609;color:#fff}
+.badge.st-stamp.off{background:#9e263b;color:#fff}
 
 .p-title{
   font-size:13.5px;color:var(--ink2);line-height:1.45;margin:0;
@@ -460,15 +465,37 @@ p{margin:0 0 .75em}
 .st-pill.on[data-v="edit"]{background:var(--st-edit-bg);color:var(--st-edit-fg);border-color:var(--st-edit-bd)}
 .st-pill.on[data-v="off"]{background:var(--st-off-bg);color:var(--st-off-fg);border-color:var(--st-off-bd)}
 
+.card-primary-actions{
+  display:grid;grid-template-columns:1.35fr 1fr;gap:8px;align-items:stretch;
+}
 .copy-cta{
-  width:100%;border:0;border-radius:11px;padding:11px 14px;
+  width:100%;border:0;border-radius:11px;padding:11px 12px;
   background:linear-gradient(135deg,var(--obsidian2),var(--obsidian));
-  color:var(--brass-soft);font-size:14.5px;font-weight:700;
-  display:flex;align-items:center;justify-content:center;gap:7px;
+  color:var(--brass-soft);font-size:14px;font-weight:700;
+  display:flex;align-items:center;justify-content:center;gap:6px;
   transition:transform .15s var(--ease),background .2s ease,box-shadow .2s ease;
+  white-space:nowrap;
 }
 .copy-cta:hover{background:linear-gradient(135deg,var(--accent-hi),var(--accent));color:#fff;transform:translateY(-1px)}
 .copy-cta.copied{background:linear-gradient(135deg,#25734b,#1b5b3a);color:#fff}
+
+.sent-cta{
+  width:100%;border:1.5px solid #7ab3d4;border-radius:11px;padding:10px 10px;
+  background:#e9f4fb;color:#145073;font-size:14px;font-weight:900;
+  display:flex;align-items:center;justify-content:center;gap:6px;
+  transition:transform .15s var(--ease),background .2s ease,color .2s ease,border-color .2s ease,box-shadow .2s ease;
+  white-space:nowrap;
+}
+.sent-cta:hover{background:#1a6b96;border-color:#1a6b96;color:#fff;transform:translateY(-1px)}
+.sent-cta.is-sent{
+  background:linear-gradient(135deg,#1d74a3,#14567a);border-color:#14567a;color:#fff;
+  box-shadow:0 6px 14px -6px rgba(20,86,122,.55);
+}
+.sent-cta.is-sent:hover{background:linear-gradient(135deg,#175f87,#0f4360);border-color:#0f4360}
+.sent-cta.is-ok{background:#ddefe4;border-color:#86c7a2;color:#1f5e3e}
+.sent-cta.is-edit{background:#faeccb;border-color:#e2bd6a;color:#845507}
+.sent-cta.is-off{background:#f7e0e4;border-color:#dfa5b0;color:#8b1b2e}
+.sent-cta.is-ok:hover,.sent-cta.is-edit:hover,.sent-cta.is-off:hover{transform:none;filter:brightness(.97)}
 
 .p-foot{display:flex;gap:7px;align-items:center}
 .p-foot .btn-sm{flex:1}
@@ -814,8 +841,9 @@ footer a{font-weight:700}
           </div>
           <div class="filter-row" id="statusFilters" aria-label="狀態篩選">
             <button type="button" class="chip active" data-status="all">全部狀態</button>
-            <button type="button" class="chip st-pending" data-status="pending">只看還沒問 <span class="cnt" id="sc-pending">227</span></button>
+            <button type="button" class="chip st-pending" data-status="pending">還沒發過 <span class="cnt" id="sc-pending">227</span></button>
             <button type="button" class="chip st-sent" data-status="sent">已發送 <span class="cnt" id="sc-sent">0</span></button>
+            <button type="button" class="chip st-sent" data-status="contacted">全部已發過 <span class="cnt" id="sc-contacted">0</span></button>
             <button type="button" class="chip st-ok" data-status="ok">已授權 OK <span class="cnt" id="sc-ok">0</span></button>
             <button type="button" class="chip st-edit" data-status="edit">需修改 <span class="cnt" id="sc-edit">0</span></button>
             <button type="button" class="chip st-off" data-status="off">已下架 <span class="cnt" id="sc-off">0</span></button>
@@ -832,7 +860,7 @@ footer a{font-weight:700}
             <select id="sortOrder" class="select-field" aria-label="排序方式">
               <option value="default">預設順序（含未上架／曾下架與最新補齊，共 227 位）</option>
               <option value="newest">最新補入優先（卡斯伯等曾下架／新夥伴）</option>
-              <option value="pending_first">還沒問的排最前面</option>
+              <option value="pending_first">還沒發過的排最前面</option>
               <option value="star_first">★ 熟顧問師排最前面</option>
             </select>
             <button type="button" class="btn btn-outline btn-sm" id="resetFiltersBtn">重設篩選</button>
@@ -1284,6 +1312,7 @@ function defaultState(){
   return {
     activeScript: "coach_a",
     statuses: {},
+    sentAt: {},
     stars: {},
     notes: {},
     customTemplates: {},
@@ -1299,7 +1328,7 @@ function loadState(){
     const raw = localStorage.getItem(STORAGE_KEY);
     if(!raw) return defaultState();
     const parsed = JSON.parse(raw);
-    return { ...defaultState(), ...parsed, statuses: parsed.statuses || {}, stars: parsed.stars || {}, notes: parsed.notes || {}, customTemplates: parsed.customTemplates || {}, gen: { ...defaultState().gen, ...(parsed.gen || {}) } };
+    return { ...defaultState(), ...parsed, statuses: parsed.statuses || {}, sentAt: parsed.sentAt || {}, stars: parsed.stars || {}, notes: parsed.notes || {}, customTemplates: parsed.customTemplates || {}, gen: { ...defaultState().gen, ...(parsed.gen || {}) } };
   } catch (e) {
     return defaultState();
   }
@@ -1341,17 +1370,70 @@ function getPersonStatus(key){
   return state.statuses[key] || "pending";
 }
 
+function formatShortTime(iso){
+  if(!iso) return "";
+  try {
+    const d = new Date(iso);
+    if(Number.isNaN(d.getTime())) return "";
+    const mm = String(d.getMonth() + 1).padStart(2, "0");
+    const dd = String(d.getDate()).padStart(2, "0");
+    const hh = String(d.getHours()).padStart(2, "0");
+    const mi = String(d.getMinutes()).padStart(2, "0");
+    return `${mm}/${dd} ${hh}:${mi}`;
+  } catch (e) {
+    return "";
+  }
+}
+
+function statusStampHtml(key, status){
+  const t = formatShortTime(state.sentAt[key]);
+  if(status === "sent") return `<span class="badge st-stamp sent">✓ 已發送${t ? `・${t}` : ""}</span>`;
+  if(status === "ok") return `<span class="badge st-stamp ok">✓ 已授權 OK</span>`;
+  if(status === "edit") return `<span class="badge st-stamp edit">✎ 需修改</span>`;
+  if(status === "off") return `<span class="badge st-stamp off">✕ 已下架</span>`;
+  return "";
+}
+
+function sentBtnHtml(status){
+  if(status === "sent") return `${CHECK_SVG}<span>已發送</span>`;
+  if(status === "ok") return `${CHECK_SVG}<span>已授權 OK</span>`;
+  if(status === "edit") return `<span>✎ 需修改</span>`;
+  if(status === "off") return `<span>✕ 已下架</span>`;
+  return `${SEND_SVG}<span>標記已發送</span>`;
+}
+
+function patchCardStatusUI(card, key, status){
+  card.dataset.status = status;
+  card.querySelectorAll(".st-pill").forEach(btn => btn.classList.toggle("on", btn.dataset.v === status));
+  const stampSlot = card.querySelector(".st-stamp-slot");
+  if(stampSlot) stampSlot.innerHTML = statusStampHtml(key, status);
+  const sBtn = card.querySelector("[data-toggle-sent]");
+  if(sBtn){
+    sBtn.className = `sent-cta${status === "sent" ? " is-sent" : status === "ok" ? " is-ok" : status === "edit" ? " is-edit" : status === "off" ? " is-off" : ""}`;
+    sBtn.setAttribute("aria-pressed", String(status === "sent"));
+    sBtn.title = status === "sent" ? "已標記為已發送（再點一次可取消改回待通知）" : status === "pending" ? "點一下標記為已發送" : "已在更進階狀態，可從下方狀態列調整";
+    sBtn.innerHTML = sentBtnHtml(status);
+  }
+}
+
 function setPersonStatus(key, status, quiet = false){
-  if(status === "pending") delete state.statuses[key];
-  else state.statuses[key] = status;
+  if(status === "pending"){
+    delete state.statuses[key];
+    delete state.sentAt[key];
+  } else {
+    state.statuses[key] = status;
+    if(status === "sent" && !state.sentAt[key]){
+      state.sentAt[key] = new Date().toISOString();
+    }
+  }
   saveState(true);
   updateStatsUI();
   // Patch card in place for zero scroll jump
   const card = document.querySelector(`.p-card[data-key="${CSS.escape(key)}"]`);
   if(card){
-    card.dataset.status = status;
-    card.querySelectorAll(".st-pill").forEach(btn => btn.classList.toggle("on", btn.dataset.v === status));
-    if(filterStatus !== "all" && filterStatus !== status){
+    patchCardStatusUI(card, key, status);
+    const shouldHide = (filterStatus === "contacted" && status === "pending") || (filterStatus !== "all" && filterStatus !== "contacted" && filterStatus !== status);
+    if(shouldHide){
       renderCards();
     }
   } else {
@@ -1476,6 +1558,7 @@ function updateStatsUI(){
 
   document.getElementById("sc-pending").textContent = c.pending;
   document.getElementById("sc-sent").textContent = c.sent;
+  const scCon = document.getElementById("sc-contacted"); if(scCon) scCon.textContent = contacted;
   document.getElementById("sc-ok").textContent = c.ok;
   document.getElementById("sc-edit").textContent = c.edit;
   document.getElementById("sc-off").textContent = c.off;
@@ -1520,7 +1603,8 @@ function getFilteredPeople(){
     if(filterGroup === "skyteam" && p.id !== "顧問師天團") return false;
     if(filterGroup === "partner" && p.id !== "合作夥伴") return false;
     if(filterGroup === "unlisted" && !p.offList) return false;
-    if(filterStatus !== "all" && getPersonStatus(p.k) !== filterStatus) return false;
+    if(filterStatus === "contacted" && getPersonStatus(p.k) === "pending") return false;
+    if(filterStatus !== "all" && filterStatus !== "contacted" && getPersonStatus(p.k) !== filterStatus) return false;
     if(filterDomain !== "all" && p.g !== filterDomain) return false;
     if(q){
       const hay = `${p.n} ${p.t} ${p.c} ${p.g} ${p.co} ${p.id} ${p.u} ${p.gov || ""} ${p.offList ? "未上架 曾下架 僅供聯絡" : ""} ${state.notes[p.k] || ""}`.toLowerCase();
@@ -1555,6 +1639,7 @@ function idBadgeHtml(id){
 
 const COPY_SVG = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>';
 const CHECK_SVG = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0"><polyline points="20 6 9 17 4 12"/></svg>';
+const SEND_SVG = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>';
 
 function renderCards(){
   const grid = document.getElementById("cardsGrid");
@@ -1584,6 +1669,7 @@ function renderCards(){
               <button type="button" class="star-btn ${starred ? "on" : ""}" data-star="${escapeHtml(p.k)}" aria-label="標記熟顧問師" aria-pressed="${starred}" title="加入／移出 ★ 熟顧問師">${starred ? "★" : "☆"}</button>
             </div>
             <div class="p-badges">
+              <span class="st-stamp-slot" style="display:contents">${statusStampHtml(p.k, st)}</span>
               ${idBadgeHtml(p.id)}
               ${p.offList ? `<span class="badge unlisted" title="此夥伴目前未公開上架於顧問師天團大廳，僅收錄於本 SOP 方便聯絡">未上架・僅供聯絡</span>` : ""}
               ${p.gov ? `<span class="badge gov">政府標案</span>` : ""}
@@ -1594,10 +1680,13 @@ function renderCards(){
         <p class="p-title" title="${escapeHtml(p.t)}">${escapeHtml(p.t || p.co)}</p>
         <div class="p-url">個人頁：<a href="${escapeHtml(p.u)}" target="_blank" rel="noopener">${escapeHtml(shortUrl)}</a></div>
         <div class="p-note-preview ${note ? "show" : ""}">📝 ${escapeHtml(note)}</div>
+        <div class="card-primary-actions">
+          <button type="button" class="copy-cta" data-copy-person="${escapeHtml(p.k)}">${COPY_SVG}<span>一鍵複製訊息</span></button>
+          <button type="button" class="sent-cta${st === "sent" ? " is-sent" : st === "ok" ? " is-ok" : st === "edit" ? " is-edit" : st === "off" ? " is-off" : ""}" data-toggle-sent="${escapeHtml(p.k)}" aria-pressed="${st === "sent"}" title="${st === "sent" ? "已標記為已發送（再點一次可取消改回待通知）" : st === "pending" ? "點一下標記為已發送" : "已在更進階狀態，可從下方狀態列調整"}">${sentBtnHtml(st)}</button>
+        </div>
         <div class="st-group" role="group" aria-label="${escapeHtml(p.n)} 發送狀態">
           ${STATUS_DEFS.map(d => `<button type="button" class="st-pill ${st === d.v ? "on" : ""}" data-set-status="${d.v}" data-k="${escapeHtml(p.k)}" data-v="${d.v}">${d.label}</button>`).join("")}
         </div>
-        <button type="button" class="copy-cta" data-copy-person="${escapeHtml(p.k)}">${COPY_SVG}<span>一鍵複製專屬 LINE 訊息</span></button>
         <div class="p-foot">
           <button type="button" class="btn btn-soft btn-sm" data-preview="${escapeHtml(p.k)}">預覽／微調文案</button>
           <a class="btn btn-outline btn-sm" href="${escapeHtml(p.u)}" target="_blank" rel="noopener">看個人頁 ↗</a>
@@ -1656,7 +1745,7 @@ function renderScriptOverview(){
             <p style="font-size:14px;color:var(--ink2);margin:4px 0 0">適用對象：${m.audience}</p>
           </div>
           <div style="display:flex;gap:8px;flex-wrap:wrap">
-            <button type="button" class="btn btn-primary btn-sm" data-use-script="${id}">套用到 175 位名單</button>
+            <button type="button" class="btn btn-primary btn-sm" data-use-script="${id}">套用到 227 位名單</button>
             <button type="button" class="btn btn-outline btn-sm" data-copy-tpl="${id}">複製公版文字</button>
           </div>
         </div>
@@ -1769,6 +1858,7 @@ function importBackup(file){
         ...defaultState(),
         ...data,
         statuses: data.statuses || {},
+        sentAt: data.sentAt || {},
         stars: data.stars || {},
         notes: data.notes || {},
         customTemplates: data.customTemplates || {},
@@ -1913,10 +2003,10 @@ function bindEvents(){
       const ok = await copyText(msg);
       if(ok){
         copyBtn.classList.add("copied");
-        copyBtn.innerHTML = `${CHECK_SVG}<span>已複製 ✓（可直接貼到 LINE）</span>`;
+        copyBtn.innerHTML = `${CHECK_SVG}<span>已複製 ✓</span>`;
         setTimeout(() => {
           copyBtn.classList.remove("copied");
-          copyBtn.innerHTML = `${COPY_SVG}<span>一鍵複製專屬 LINE 訊息</span>`;
+          copyBtn.innerHTML = `${COPY_SVG}<span>一鍵複製訊息</span>`;
         }, 2400);
         const curSt = getPersonStatus(key);
         if(curSt === "pending"){
@@ -1927,6 +2017,24 @@ function bindEvents(){
       } else {
         openMsgModal(key);
         showToast("瀏覽器限制自動複製，已幫您打開全文方便長按複製");
+      }
+      return;
+    }
+
+    const toggleSentBtn = e.target.closest("[data-toggle-sent]");
+    if(toggleSentBtn){
+      const key = toggleSentBtn.dataset.toggleSent;
+      const p = PEOPLE.find(x => x.k === key);
+      const curSt = getPersonStatus(key);
+      if(curSt === "pending"){
+        setPersonStatus(key, "sent", true);
+        showToast(`已將「${p ? p.n : key}」標記為「已發送」（再點一次可取消）`);
+      } else if(curSt === "sent"){
+        setPersonStatus(key, "pending", true);
+        showToast(`已取消「${p ? p.n : key}」的已發送標記，改回「待通知」`);
+      } else {
+        const lbl = STATUS_DEFS.find(d => d.v === curSt)?.label || curSt;
+        showToast(`「${p ? p.n : key}」目前狀態為「${lbl}」，如需調整請點下方狀態列`);
       }
       return;
     }
@@ -1955,7 +2063,7 @@ function bindEvents(){
     if(useBtn){
       setActiveScript(useBtn.dataset.useScript);
       switchTab("roster");
-      showToast(`已套用「${SCRIPT_META[useBtn.dataset.useScript].short}」到 175 位名單`);
+      showToast(`已套用「${SCRIPT_META[useBtn.dataset.useScript].short}」到 227 位名單`);
       return;
     }
     const copyBtn = e.target.closest("[data-copy-tpl]");
