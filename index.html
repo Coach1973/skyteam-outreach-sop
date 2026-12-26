@@ -646,6 +646,71 @@ p{margin:0 0 .75em}
 .reveal{opacity:0;transform:translateY(14px);transition:opacity .5s var(--ease),transform .5s var(--ease)}
 .reveal.in{opacity:1;transform:none}
 
+/* Tab counter badge */
+.tab .tab-badge{
+  display:inline-flex;align-items:center;justify-content:center;min-width:20px;height:20px;
+  padding:0 6px;margin-left:5px;border-radius:999px;font-size:11.5px;font-weight:900;
+  background:#dfedf5;color:#145073;
+}
+.tab[aria-selected="true"] .tab-badge{background:var(--brass-soft);color:var(--obsidian)}
+
+/* Cloud sync pill in Hero */
+.cloud-pill{
+  display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:4px 10px;
+  font-size:12px;font-weight:700;border:1px solid rgba(250,246,240,.22);
+  background:rgba(250,246,240,.08);color:var(--on-dark2);cursor:pointer;
+  transition:all .18s ease;white-space:nowrap;
+}
+.cloud-pill:hover{background:rgba(250,246,240,.18);color:#fff}
+.cloud-pill.on{background:rgba(72,184,125,.2);border-color:rgba(126,224,173,.45);color:#b7f5d2}
+
+/* Follow-up (Sent) view */
+.followup-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.followup-section-title{
+  font-size:18px;font-weight:900;margin:20px 0 12px;display:flex;align-items:center;gap:8px;
+}
+.followup-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.f-card{
+  background:var(--card);border:1.5px solid #8cc0dd;border-left:5px solid #1a6b96;
+  border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:10px;
+  box-shadow:var(--shadow);
+}
+.f-card.replied{border-color:#86c7a2;border-left-color:#1f7a4c;background:linear-gradient(180deg,#f9fefa,#edf8f1)}
+.f-card.st-edit{border-color:#e2bd6a;border-left-color:#b57609;background:linear-gradient(180deg,#fffdf8,#fcf3dc)}
+.f-card.st-off{border-color:#dfa5b0;border-left-color:#9e263b;background:linear-gradient(180deg,#fffafb,#f8eaed)}
+.reply-cta{
+  border:1.5px solid #1f7a4c;background:#e8f7ee;color:#155836;
+  border-radius:10px;padding:8px 12px;font-size:13.5px;font-weight:900;
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  transition:all .16s ease;
+}
+.reply-cta:hover{background:#1f7a4c;color:#fff}
+.reply-choice-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:12px}
+.reply-choice{
+  border:1.5px solid var(--line-strong);background:var(--bg);color:var(--ink);
+  border-radius:12px;padding:10px 12px;font-size:14px;font-weight:700;text-align:left;
+  transition:all .15s ease;
+}
+.reply-choice:hover{border-color:var(--accent)}
+.reply-choice.active[data-rv="ok"]{background:#ddefe4;border-color:#1f7a4c;color:#155836}
+.reply-choice.active[data-rv="sent"]{background:#dfedf5;border-color:#1a6b96;color:#145073}
+.reply-choice.active[data-rv="edit"]{background:#faeccb;border-color:#b57609;color:#845507}
+.reply-choice.active[data-rv="off"]{background:#f7e0e4;border-color:#9e263b;color:#8b1b2e}
+
+/* Cloud key panel */
+.cloud-panel{
+  background:linear-gradient(135deg,#f6fafd,#eef6f2);
+  border:1.5px solid #b5d5e6;border-radius:18px;padding:20px;margin-bottom:18px;
+}
+.cloud-key-box{
+  display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px;
+}
+.cloud-key-display{
+  flex:1;min-width:200px;padding:9px 12px;border-radius:10px;
+  border:1.5px solid var(--line-strong);background:#fff;
+  font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13.5px;color:var(--ink);
+}
+
 /* ---------- Footer ---------- */
 footer{
   border-top:1px solid var(--line);background:var(--surface);
@@ -660,7 +725,7 @@ footer a{font-weight:700}
   .stat-row{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
 @media (max-width:860px){
-  .hero .wrap,.gen-grid,.invite-banner,.tips-grid,.link-card-grid,.backup-grid{grid-template-columns:1fr}
+  .hero .wrap,.gen-grid,.invite-banner,.tips-grid,.link-card-grid,.backup-grid,.followup-list{grid-template-columns:1fr}
   .script-switch{grid-template-columns:1fr}
   .search-row{grid-template-columns:1fr 1fr}
   .search-input-wrap{grid-column:1/-1}
@@ -710,6 +775,7 @@ footer a{font-weight:700}
     </a>
     <nav class="tabs" role="tablist" aria-label="功能分頁">
       <button class="tab" role="tab" data-tab="roster" aria-selected="true">夥伴名單一鍵發</button>
+      <button class="tab" role="tab" data-tab="followup" aria-selected="false">已發送跟進<span class="tab-badge" id="navFollowupBadge">0</span></button>
       <button class="tab" role="tab" data-tab="scripts" aria-selected="false">五款話術總覽</button>
       <button class="tab" role="tab" data-tab="invite" aria-selected="false">主動邀請回填</button>
       <button class="tab" role="tab" data-tab="backup" aria-selected="false">記錄與交接</button>
@@ -736,7 +802,7 @@ footer a{font-weight:700}
       </div>
       <div class="kpi-panel" aria-live="polite">
         <div class="kpi-title">
-          <span>目前追蹤進度（自動記憶）</span>
+          <span style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">目前追蹤進度 <button type="button" class="cloud-pill" id="heroCloudBtn" title="點擊管理跨裝置雲端鑰匙">☁️ 雲端同步</button></span>
           <span id="heroPct">0% 已聯絡</span>
         </div>
         <div class="kpi-grid">
@@ -874,6 +940,29 @@ footer a{font-weight:700}
       </div>
 
       <div class="cards-grid" id="cardsGrid" aria-live="polite"></div>
+    </div>
+  </main>
+</section>
+
+<!-- ==================== VIEW 1B: FOLLOW-UP (SENT & REPLIED) ==================== -->
+<section class="view" id="view-followup" role="tabpanel">
+  <main class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <h2>已發送跟進 ＆ 快速紀錄回覆</h2>
+          <p>專為已經發出的夥伴設計！直接按「💬 紀錄回覆」一秒填寫對方回饋與授權結果，不用在 227 位名單裡來回翻找。</p>
+        </div>
+        <button class="btn btn-outline btn-sm" type="button" data-go="roster">← 回 227 位名單繼續發</button>
+      </div>
+
+      <div class="followup-tabs" id="followupFilterRow">
+        <button type="button" class="chip active" data-fu="all">全部已接觸 <span class="cnt" id="fu-cnt-all">0</span></button>
+        <button type="button" class="chip st-sent" data-fu="waiting">⏳ 等待回覆 <span class="cnt" id="fu-cnt-waiting">0</span></button>
+        <button type="button" class="chip st-ok" data-fu="replied">💬 已有回覆／已結案 <span class="cnt" id="fu-cnt-replied">0</span></button>
+      </div>
+
+      <div id="followupContent"></div>
     </div>
   </main>
 </section>
@@ -1045,6 +1134,40 @@ footer a{font-weight:700}
         <div class="stat-box"><b id="st-off" style="color:var(--st-off-fg)">0</b><span>已下架</span></div>
       </div>
 
+      <div class="cloud-panel reveal in" id="cloudSyncPanel">
+        <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap">
+          <div>
+            <h3 style="font-size:20px;margin-bottom:4px">☁️ 跨裝置個人雲端鑰匙（手機／電腦／佩佩老師同步）</h3>
+            <p style="font-size:14px;color:var(--ink2);margin:0">免註冊、免密碼、零個資。資料只存在 Mac 伺服器本機私有資料庫（絕不寫入公開 GitHub）。備而不用，想換手機或讓佩佩老師一起看同一份進度時，複製綁定連結傳過去就能即時無損合併！</p>
+          </div>
+          <span class="badge" id="cloudStatusBadge" style="font-size:12.5px;padding:5px 10px;background:#efe8dc;color:#54473e">尚未啟用（僅存本機）</span>
+        </div>
+
+        <div id="cloudDisconnectedBox" style="margin-top:14px">
+          <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+            <button type="button" class="btn btn-primary" id="cloudCreateBtn">產生我的個人雲端鑰匙並備份</button>
+          </div>
+          <div class="cloud-key-box" style="margin-top:12px">
+            <input type="text" class="cloud-key-display" id="cloudBindInput" placeholder="已有鑰匙？貼上 sky_... 按右側「綁定並同步」">
+            <button type="button" class="btn btn-outline btn-sm" id="cloudBindBtn">綁定並同步</button>
+          </div>
+        </div>
+
+        <div id="cloudConnectedBox" style="display:none;margin-top:14px">
+          <div class="cloud-key-box">
+            <input type="text" class="cloud-key-display" id="cloudKeyDisplay" readonly aria-label="個人雲端鑰匙">
+            <button type="button" class="btn btn-outline btn-sm" id="cloudToggleMaskBtn">顯示／隱藏</button>
+            <button type="button" class="btn btn-primary btn-sm" id="cloudCopyLinkBtn">複製綁定連結</button>
+            <button type="button" class="btn btn-soft btn-sm" id="cloudCopyKeyBtn">只複製鑰匙</button>
+          </div>
+          <div style="display:flex;gap:9px;flex-wrap:wrap;align-items:center;margin-top:12px">
+            <button type="button" class="btn btn-outline btn-sm" id="cloudSyncNowBtn">立即雙向同步</button>
+            <button type="button" class="btn btn-soft btn-sm" id="cloudDisconnectBtn">解除此裝置綁定（不刪雲端）</button>
+            <span id="cloudLastSyncTxt" style="font-size:12.5px;color:var(--ink3)"></span>
+          </div>
+        </div>
+      </div>
+
       <div class="backup-grid reveal">
         <div class="panel" style="margin-bottom:0">
           <h3 style="font-size:20px;margin-bottom:6px">跨裝置同步（匯出 ／ 匯入）</h3>
@@ -1113,6 +1236,36 @@ footer a{font-weight:700}
   </div>
 </div>
 
+<!-- ==================== MODAL: QUICK REPLY ==================== -->
+<div class="modal-backdrop" id="replyModal" role="dialog" aria-modal="true" aria-labelledby="replyModalTitle">
+  <div class="modal" style="max-width:520px">
+    <div class="modal-head">
+      <div>
+        <h3 id="replyModalTitle" style="font-size:21px">紀錄對方回覆</h3>
+        <div id="replyModalSub" style="font-size:13.5px;color:var(--ink2);margin-top:3px"></div>
+      </div>
+      <button type="button" class="modal-close" id="replyCloseBtn" aria-label="關閉">✕</button>
+    </div>
+    <div class="field">
+      <label>1. 點選回覆結果</label>
+      <div class="reply-choice-grid" id="replyChoiceGrid">
+        <button type="button" class="reply-choice" data-rv="ok">🟢 已授權 OK</button>
+        <button type="button" class="reply-choice" data-rv="sent">💬 已回覆（留在已發送）</button>
+        <button type="button" class="reply-choice" data-rv="edit">🟡 需修改內容</button>
+        <button type="button" class="reply-choice" data-rv="off">🔴 暫不公開／已下架</button>
+      </div>
+    </div>
+    <div class="field">
+      <label for="replyNoteInput">2. 對方回覆重點（選填，會自動加上日期存進備註）</label>
+      <input type="text" id="replyNoteInput" placeholder="例：很喜歡、想換一張照片、下週再詳聊">
+    </div>
+    <div class="modal-actions">
+      <button type="button" class="btn btn-primary" id="replySaveBtn">儲存回覆紀錄</button>
+      <button type="button" class="btn btn-outline" id="replyCancelBtn">先取消</button>
+    </div>
+  </div>
+</div>
+
 <!-- ==================== MODAL: CONFIRM RESET ==================== -->
 <div class="modal-backdrop" id="confirmModal" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
   <div class="modal" style="max-width:440px">
@@ -1141,6 +1294,8 @@ footer a{font-weight:700}
 
 <script>
 const STORAGE_KEY = "skyteam-outreach-sop-v1";
+const CLOUD_KEY_STORAGE = "skyteam-outreach-cloud-key-v1";
+const CLOUD_API_URL = "https://event.bymyway.com/api/skyteam-sop/sync";
 const SKYTEAM_URL = "https://event.bymyway.com/curated/skyteam/";
 const PARTNER_FORM_URL = "https://event.bymyway.com/r/partner";
 const EVENT_PARTNER_URL = "https://event.bymyway.com/curated/event-partner-join/";
@@ -1312,10 +1467,14 @@ function defaultState(){
   return {
     activeScript: "coach_a",
     statuses: {},
+    statusTs: {},
     sentAt: {},
     stars: {},
+    starTs: {},
     notes: {},
+    noteTs: {},
     customTemplates: {},
+    tplTs: {},
     gen: { script: "coach_a", name: "", url: "" },
     inviteName: "",
     present: false,
@@ -1328,7 +1487,20 @@ function loadState(){
     const raw = localStorage.getItem(STORAGE_KEY);
     if(!raw) return defaultState();
     const parsed = JSON.parse(raw);
-    return { ...defaultState(), ...parsed, statuses: parsed.statuses || {}, sentAt: parsed.sentAt || {}, stars: parsed.stars || {}, notes: parsed.notes || {}, customTemplates: parsed.customTemplates || {}, gen: { ...defaultState().gen, ...(parsed.gen || {}) } };
+    return {
+      ...defaultState(),
+      ...parsed,
+      statuses: parsed.statuses || {},
+      statusTs: parsed.statusTs || {},
+      sentAt: parsed.sentAt || {},
+      stars: parsed.stars || {},
+      starTs: parsed.starTs || {},
+      notes: parsed.notes || {},
+      noteTs: parsed.noteTs || {},
+      customTemplates: parsed.customTemplates || {},
+      tplTs: parsed.tplTs || {},
+      gen: { ...defaultState().gen, ...(parsed.gen || {}) }
+    };
   } catch (e) {
     return defaultState();
   }
@@ -1338,13 +1510,129 @@ let state = loadState();
 let filterGroup = "all";
 let filterStatus = "all";
 let filterDomain = "all";
+let filterFollowup = "all";
 let sortOrder = "default";
 let searchQuery = "";
 let modalPersonKey = null;
+let replyPersonKey = null;
+let replySelectedStatus = "ok";
+let cloudKey = (() => { try { return localStorage.getItem(CLOUD_KEY_STORAGE) || ""; } catch (e) { return ""; } })();
+let cloudMasked = true;
+let cloudSyncTimer = null;
+let cloudLastSyncAt = "";
+let cloudSyncBusy = false;
+
+function scheduleCloudSync(){
+  if(!cloudKey) return;
+  clearTimeout(cloudSyncTimer);
+  cloudSyncTimer = setTimeout(() => { syncWithCloud(cloudKey, false); }, 1200);
+}
 
 function saveState(touchTime = false){
   if(touchTime) state.updatedAt = new Date().toISOString();
   try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+  if(touchTime && cloudKey) scheduleCloudSync();
+}
+
+function updateCloudUI(msg){
+  const heroBtn = document.getElementById("heroCloudBtn");
+  const badge = document.getElementById("cloudStatusBadge");
+  const discBox = document.getElementById("cloudDisconnectedBox");
+  const connBox = document.getElementById("cloudConnectedBox");
+  const keyDisp = document.getElementById("cloudKeyDisplay");
+  const lastTxt = document.getElementById("cloudLastSyncTxt");
+
+  if(cloudKey){
+    if(heroBtn){
+      heroBtn.classList.add("on");
+      heroBtn.textContent = cloudSyncBusy ? "☁️ 同步中…" : "🟢 已連線雲端";
+      heroBtn.title = cloudLastSyncAt ? `最近同步：${cloudLastSyncAt}` : "已啟用跨裝置同步";
+    }
+    if(badge){
+      badge.textContent = cloudSyncBusy ? "同步中…" : "🟢 已連線雲端鑰匙";
+      badge.style.background = "#ddefe4";
+      badge.style.color = "#1f5e3e";
+    }
+    if(discBox) discBox.style.display = "none";
+    if(connBox) connBox.style.display = "block";
+    if(keyDisp){
+      keyDisp.value = cloudMasked ? `${cloudKey.slice(0, 8)}••••••••••••${cloudKey.slice(-4)}` : cloudKey;
+    }
+    if(lastTxt){
+      lastTxt.textContent = msg || (cloudLastSyncAt ? `最近雲端同步：${cloudLastSyncAt}` : "已綁定雲端鑰匙，異動將自動同步。");
+    }
+  } else {
+    if(heroBtn){
+      heroBtn.classList.remove("on");
+      heroBtn.textContent = "☁️ 雲端同步";
+      heroBtn.title = "點擊啟用跨裝置個人雲端鑰匙";
+    }
+    if(badge){
+      badge.textContent = "尚未啟用（僅存本機）";
+      badge.style.background = "#efe8dc";
+      badge.style.color = "#54473e";
+    }
+    if(discBox) discBox.style.display = "block";
+    if(connBox) connBox.style.display = "none";
+    if(lastTxt) lastTxt.textContent = "";
+  }
+}
+
+async function syncWithCloud(keyToUse = "", userInitiated = false){
+  if(cloudSyncBusy) return;
+  cloudSyncBusy = true;
+  updateCloudUI("正在與雲端同步合併…");
+  try {
+    const payload = {
+      key: (keyToUse || "").trim(),
+      data: {
+        statuses: state.statuses || {},
+        statusTs: state.statusTs || {},
+        sentAt: state.sentAt || {},
+        stars: state.stars || {},
+        starTs: state.starTs || {},
+        notes: state.notes || {},
+        noteTs: state.noteTs || {},
+        customTemplates: state.customTemplates || {},
+        tplTs: state.tplTs || {}
+      }
+    };
+    const resp = await fetch(CLOUD_API_URL, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload)
+    });
+    const res = await resp.json();
+    if(!resp.ok || !res.ok) throw new Error(res.error || "雲端連線失敗");
+
+    cloudKey = res.key;
+    try { localStorage.setItem(CLOUD_KEY_STORAGE, cloudKey); } catch (e) {}
+    const d = res.data || {};
+    state.statuses = d.statuses || {};
+    state.statusTs = d.statusTs || {};
+    state.sentAt = d.sentAt || {};
+    state.stars = d.stars || {};
+    state.starTs = d.starTs || {};
+    state.notes = d.notes || {};
+    state.noteTs = d.noteTs || {};
+    state.customTemplates = d.customTemplates || {};
+    state.tplTs = d.tplTs || {};
+    state.updatedAt = new Date().toISOString();
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+
+    cloudLastSyncAt = new Date().toLocaleTimeString("zh-TW", { hour12: false });
+    updateStatsUI();
+    renderCards();
+    renderFollowup();
+    if(userInitiated){
+      showToast(keyToUse ? "已綁定並完成雙向同步！" : "已產生專屬雲端鑰匙並完成備份！");
+    }
+  } catch (err) {
+    if(userInitiated) showToast(`同步失敗：${err.message || "請稍後再試"}`);
+  } finally {
+    cloudSyncBusy = false;
+    updateCloudUI();
+  }
 }
 
 function getTemplate(scriptId){
@@ -1417,13 +1705,15 @@ function patchCardStatusUI(card, key, status){
 }
 
 function setPersonStatus(key, status, quiet = false){
+  const nowMs = Date.now();
+  state.statusTs[key] = nowMs;
   if(status === "pending"){
     delete state.statuses[key];
     delete state.sentAt[key];
   } else {
     state.statuses[key] = status;
     if(status === "sent" && !state.sentAt[key]){
-      state.sentAt[key] = new Date().toISOString();
+      state.sentAt[key] = new Date(nowMs).toISOString();
     }
   }
   saveState(true);
@@ -1439,6 +1729,7 @@ function setPersonStatus(key, status, quiet = false){
   } else {
     renderCards();
   }
+  if(document.getElementById("view-followup")?.classList.contains("on")) renderFollowup();
   if(!quiet){
     const lbl = STATUS_DEFS.find(d => d.v === status)?.label || status;
     showToast(`已更新狀態為「${lbl}」`);
@@ -1446,6 +1737,7 @@ function setPersonStatus(key, status, quiet = false){
 }
 
 function toggleStar(key){
+  state.starTs[key] = Date.now();
   if(state.stars[key]) delete state.stars[key];
   else state.stars[key] = true;
   saveState(true);
@@ -1559,6 +1851,7 @@ function updateStatsUI(){
   document.getElementById("sc-pending").textContent = c.pending;
   document.getElementById("sc-sent").textContent = c.sent;
   const scCon = document.getElementById("sc-contacted"); if(scCon) scCon.textContent = contacted;
+  const navBadge = document.getElementById("navFollowupBadge"); if(navBadge) navBadge.textContent = String(contacted);
   document.getElementById("sc-ok").textContent = c.ok;
   document.getElementById("sc-edit").textContent = c.edit;
   document.getElementById("sc-off").textContent = c.off;
@@ -1688,6 +1981,7 @@ function renderCards(){
           ${STATUS_DEFS.map(d => `<button type="button" class="st-pill ${st === d.v ? "on" : ""}" data-set-status="${d.v}" data-k="${escapeHtml(p.k)}" data-v="${d.v}">${d.label}</button>`).join("")}
         </div>
         <div class="p-foot">
+          ${st !== "pending" ? `<button type="button" class="reply-cta" data-reply="${escapeHtml(p.k)}" style="flex:1.15">💬 紀錄回覆</button>` : ""}
           <button type="button" class="btn btn-soft btn-sm" data-preview="${escapeHtml(p.k)}">預覽／微調文案</button>
           <a class="btn btn-outline btn-sm" href="${escapeHtml(p.u)}" target="_blank" rel="noopener">看個人頁 ↗</a>
         </div>
@@ -1785,6 +2079,90 @@ function updateCustomGenPreview(){
   document.getElementById("genPreview").value = buildMessage(s, n || "夥伴", u || "https://event.bymyway.com/curated/您的頁面/");
 }
 
+function hasReplyNote(key){
+  return String(state.notes[key] || "").includes("[已回覆]");
+}
+
+function renderFollowup(){
+  const box = document.getElementById("followupContent");
+  if(!box) return;
+  const contactedList = PEOPLE.filter(p => getPersonStatus(p.k) !== "pending")
+    .sort((a, b) => (state.statusTs[b.k] || 0) - (state.statusTs[a.k] || 0) || a.idx - b.idx);
+  const waitingList = contactedList.filter(p => getPersonStatus(p.k) === "sent" && !hasReplyNote(p.k));
+  const repliedList = contactedList.filter(p => !(getPersonStatus(p.k) === "sent" && !hasReplyNote(p.k)));
+
+  const cAll = document.getElementById("fu-cnt-all"); if(cAll) cAll.textContent = contactedList.length;
+  const cWait = document.getElementById("fu-cnt-waiting"); if(cWait) cWait.textContent = waitingList.length;
+  const cRep = document.getElementById("fu-cnt-replied"); if(cRep) cRep.textContent = repliedList.length;
+
+  if(!contactedList.length){
+    box.innerHTML = `<div class="empty-state"><strong>目前還沒有標記「已發送」的夥伴</strong><p style="margin:6px 0 12px">先回「夥伴名單一鍵發」，按「標記已發送」後，夥伴就會自動出現在這裡方便您統一追蹤與填寫回覆！</p><button type="button" class="btn btn-primary btn-sm" data-go-roster="1">去標記已發送夥伴 →</button></div>`;
+    box.querySelector("[data-go-roster]")?.addEventListener("click", () => switchTab("roster"));
+    return;
+  }
+
+  const cardHtml = (p) => {
+    const st = getPersonStatus(p.k);
+    const note = state.notes[p.k] || "";
+    const cls = st === "edit" ? "f-card st-edit" : st === "off" ? "f-card st-off" : (st === "ok" || hasReplyNote(p.k)) ? "f-card replied" : "f-card";
+    return `
+      <article class="${cls}" data-key="${escapeHtml(p.k)}">
+        <div class="p-head">
+          ${avatarHtml(p)}
+          <div class="p-info">
+            <div class="p-name-row">
+              <div class="card-name">${escapeHtml(p.n)}</div>
+              <span class="st-stamp-slot" style="display:contents">${statusStampHtml(p.k, st)}</span>
+            </div>
+            <div class="p-badges">
+              ${idBadgeHtml(p.id)}
+              ${hasReplyNote(p.k) && st === "sent" ? `<span class="badge st-stamp ok">💬 已回覆</span>` : ""}
+              <span class="badge cat">${escapeHtml(p.c || p.g)}</span>
+            </div>
+          </div>
+        </div>
+        <div class="p-note-preview ${note ? "show" : ""}">📝 ${escapeHtml(note)}</div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button type="button" class="reply-cta" data-reply="${escapeHtml(p.k)}" style="flex:1.2">💬 ${hasReplyNote(p.k) || st !== "sent" ? "更新回覆內容" : "已回覆／紀錄回覆"}</button>
+          <a class="btn btn-outline btn-sm" href="${escapeHtml(p.u)}" target="_blank" rel="noopener">看個人頁 ↗</a>
+          <button type="button" class="btn btn-soft btn-sm" data-fu-unsend="${escapeHtml(p.k)}" title="改回待通知">撤回標記</button>
+        </div>
+      </article>
+    `;
+  };
+
+  let html = "";
+  if(filterFollowup === "all" || filterFollowup === "waiting"){
+    html += `<div class="followup-section-title">⏳ 等待回覆（${waitingList.length}）</div>`;
+    html += waitingList.length ? `<div class="followup-list">${waitingList.map(cardHtml).join("")}</div>` : `<p style="color:var(--ink3);font-size:14.5px">太棒了！目前沒有等待回覆的夥伴。</p>`;
+  }
+  if(filterFollowup === "all" || filterFollowup === "replied"){
+    html += `<div class="followup-section-title" style="margin-top:26px">💬 已有回覆 ／ 已結案（${repliedList.length}）</div>`;
+    html += repliedList.length ? `<div class="followup-list">${repliedList.map(cardHtml).join("")}</div>` : `<p style="color:var(--ink3);font-size:14.5px">尚未紀錄任何回覆，點上面「已回覆／紀錄回覆」就能一秒填好。</p>`;
+  }
+  box.innerHTML = html;
+}
+
+function openReplyModal(key){
+  const p = PEOPLE.find(x => x.k === key);
+  if(!p) return;
+  replyPersonKey = key;
+  const curSt = getPersonStatus(key);
+  replySelectedStatus = curSt === "pending" ? "ok" : (curSt === "sent" ? "ok" : curSt);
+  document.getElementById("replyModalTitle").textContent = `紀錄回覆｜${p.n}`;
+  document.getElementById("replyModalSub").textContent = `${p.id}｜${p.t || p.c}`;
+  const rawNote = String(state.notes[key] || "").replace(/^\[已回覆\]\s*\d{2}\/\d{2}\s*\d{2}:\d{2}\s*[｜|]?\s*/, "");
+  document.getElementById("replyNoteInput").value = rawNote;
+  document.querySelectorAll("#replyChoiceGrid .reply-choice").forEach(b => b.classList.toggle("active", b.dataset.rv === replySelectedStatus));
+  document.getElementById("replyModal").classList.add("open");
+  setTimeout(() => document.getElementById("replyNoteInput").focus(), 60);
+}
+
+function closeReplyModal(){
+  document.getElementById("replyModal").classList.remove("open");
+  replyPersonKey = null;
+}
+
 function switchTab(tabId, scrollToId = null){
   const rail = document.getElementById("topProgress");
   rail.classList.add("active");
@@ -1794,9 +2172,10 @@ function switchTab(tabId, scrollToId = null){
 
   document.querySelectorAll(".tab").forEach(b => b.setAttribute("aria-selected", String(b.dataset.tab === tabId)));
   document.querySelectorAll(".view").forEach(v => v.classList.toggle("on", v.id === `view-${tabId}`));
+  if(tabId === "followup") renderFollowup();
   if(tabId === "scripts") renderScriptOverview();
   if(tabId === "invite") renderInviteScripts();
-  if(tabId === "backup") updateStatsUI();
+  if(tabId === "backup") { updateStatsUI(); updateCloudUI(); }
 
   if(scrollToId){
     setTimeout(() => {
@@ -1858,10 +2237,14 @@ function importBackup(file){
         ...defaultState(),
         ...data,
         statuses: data.statuses || {},
+        statusTs: data.statusTs || {},
         sentAt: data.sentAt || {},
         stars: data.stars || {},
+        starTs: data.starTs || {},
         notes: data.notes || {},
+        noteTs: data.noteTs || {},
         customTemplates: data.customTemplates || {},
+        tplTs: data.tplTs || {},
         gen: { ...defaultState().gen, ...(data.gen || {}) }
       };
       saveState(true);
@@ -1950,7 +2333,8 @@ function bindEvents(){
   });
   document.getElementById("tplEditorArea").addEventListener("input", e => {
     state.customTemplates[state.activeScript] = e.target.value;
-    saveState(false);
+    state.tplTs[state.activeScript] = Date.now();
+    saveState(true);
   });
   document.getElementById("resetTplBtn").addEventListener("click", () => {
     delete state.customTemplates[state.activeScript];
@@ -2054,7 +2438,94 @@ function bindEvents(){
     const prevBtn = e.target.closest("[data-preview]");
     if(prevBtn){
       openMsgModal(prevBtn.dataset.preview);
+      return;
     }
+
+    const repBtn = e.target.closest("[data-reply]");
+    if(repBtn){
+      openReplyModal(repBtn.dataset.reply);
+    }
+  });
+
+  // Follow-up view events
+  document.querySelectorAll("#followupFilterRow .chip").forEach(b => b.addEventListener("click", () => {
+    filterFollowup = b.dataset.fu;
+    document.querySelectorAll("#followupFilterRow .chip").forEach(x => x.classList.toggle("active", x === b));
+    renderFollowup();
+  }));
+  document.getElementById("followupContent").addEventListener("click", e => {
+    const repBtn = e.target.closest("[data-reply]");
+    if(repBtn){
+      openReplyModal(repBtn.dataset.reply);
+      return;
+    }
+    const unsendBtn = e.target.closest("[data-fu-unsend]");
+    if(unsendBtn){
+      setPersonStatus(unsendBtn.dataset.fuUnsend, "pending", true);
+      renderFollowup();
+      showToast("已撤回標記，移回待通知");
+    }
+  });
+
+  // Quick reply modal events
+  document.querySelectorAll("#replyChoiceGrid .reply-choice").forEach(b => b.addEventListener("click", () => {
+    replySelectedStatus = b.dataset.rv;
+    document.querySelectorAll("#replyChoiceGrid .reply-choice").forEach(x => x.classList.toggle("active", x === b));
+  }));
+  document.getElementById("replyCloseBtn").addEventListener("click", closeReplyModal);
+  document.getElementById("replyCancelBtn").addEventListener("click", closeReplyModal);
+  document.getElementById("replyModal").addEventListener("click", e => { if(e.target.id === "replyModal") closeReplyModal(); });
+  document.getElementById("replySaveBtn").addEventListener("click", () => {
+    if(!replyPersonKey) return;
+    const key = replyPersonKey;
+    const p = PEOPLE.find(x => x.k === key);
+    const noteText = document.getElementById("replyNoteInput").value.trim();
+    const stamp = formatShortTime(new Date().toISOString());
+    state.notes[key] = noteText ? `[已回覆] ${stamp}｜${noteText}` : `[已回覆] ${stamp}`;
+    state.noteTs[key] = Date.now();
+    setPersonStatus(key, replySelectedStatus, true);
+    renderCards();
+    renderFollowup();
+    closeReplyModal();
+    const lbl = STATUS_DEFS.find(d => d.v === replySelectedStatus)?.label || replySelectedStatus;
+    showToast(`已紀錄「${p ? p.n : key}」回覆（${lbl}）`);
+  });
+
+  // Cloud sync events
+  document.getElementById("heroCloudBtn").addEventListener("click", () => switchTab("backup", "cloudSyncPanel"));
+  document.getElementById("cloudCreateBtn").addEventListener("click", () => syncWithCloud("", true));
+  document.getElementById("cloudBindBtn").addEventListener("click", () => {
+    const val = document.getElementById("cloudBindInput").value.trim();
+    if(!/^[A-Za-z0-9_-]{16,48}$/.test(val)){
+      showToast("請貼上完整的個人雲端鑰匙（sky_...）");
+      return;
+    }
+    syncWithCloud(val, true);
+  });
+  document.getElementById("cloudToggleMaskBtn").addEventListener("click", () => {
+    cloudMasked = !cloudMasked;
+    updateCloudUI();
+  });
+  document.getElementById("cloudCopyKeyBtn").addEventListener("click", async () => {
+    if(!cloudKey) return;
+    const ok = await copyText(cloudKey);
+    showToast(ok ? "已複製個人雲端鑰匙！" : "複製失敗");
+  });
+  document.getElementById("cloudCopyLinkBtn").addEventListener("click", async () => {
+    if(!cloudKey) return;
+    const url = `${location.origin}${location.pathname}?sync=${encodeURIComponent(cloudKey)}`;
+    const ok = await copyText(url);
+    showToast(ok ? "已複製綁定連結！傳到手機或佩佩老師點開就自動同步" : "複製失敗");
+  });
+  document.getElementById("cloudSyncNowBtn").addEventListener("click", () => {
+    if(cloudKey) syncWithCloud(cloudKey, true);
+  });
+  document.getElementById("cloudDisconnectBtn").addEventListener("click", () => {
+    cloudKey = "";
+    cloudLastSyncAt = "";
+    try { localStorage.removeItem(CLOUD_KEY_STORAGE); } catch (e) {}
+    updateCloudUI();
+    showToast("已解除此裝置的雲端綁定（雲端資料完整保留）");
   });
 
   // Script overview delegated actions
@@ -2119,6 +2590,7 @@ function bindEvents(){
   document.getElementById("modalNoteInput").addEventListener("input", e => {
     if(!modalPersonKey) return;
     const val = e.target.value.trim();
+    state.noteTs[modalPersonKey] = Date.now();
     if(val) state.notes[modalPersonKey] = val;
     else delete state.notes[modalPersonKey];
     saveState(true);
@@ -2181,6 +2653,7 @@ function bindEvents(){
   document.addEventListener("keydown", e => {
     if(e.key === "Escape"){
       closeMsgModal();
+      closeReplyModal();
       confirmModal.classList.remove("open");
     }
   });
@@ -2196,14 +2669,28 @@ function init(){
   updateCustomGenPreview();
   updateStatsUI();
   renderCards();
+  renderFollowup();
   renderScriptOverview();
   renderInviteScripts();
   bindEvents();
   initReveal();
+  updateCloudUI();
+
+  // Auto-bind via ?sync=sky_... URL parameter
+  const sp = new URLSearchParams(location.search);
+  const urlSyncKey = (sp.get("sync") || "").trim();
+  if(/^[A-Za-z0-9_-]{16,48}$/.test(urlSyncKey)){
+    sp.delete("sync");
+    const cleanUrl = `${location.pathname}${sp.toString() ? "?" + sp.toString() : ""}${location.hash || ""}`;
+    history.replaceState(null, "", cleanUrl);
+    syncWithCloud(urlSyncKey, true);
+  } else if(cloudKey){
+    syncWithCloud(cloudKey, false);
+  }
 
   // Restore hash tab
   const h = (location.hash || "").replace("#", "");
-  if(["roster", "scripts", "invite", "backup"].includes(h) && h !== "roster"){
+  if(["roster", "followup", "scripts", "invite", "backup"].includes(h) && h !== "roster"){
     switchTab(h);
   }
 }
