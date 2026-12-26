@@ -288,7 +288,7 @@ p{margin:0 0 .75em}
   display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;
   background:var(--accent);color:#fff;font-size:13px;font-weight:900;
 }
-.script-switch{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.script-switch{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px}
 .sw-card{
   text-align:left;background:var(--bg);border:2px solid var(--line);
   border-radius:14px;padding:14px 15px;
@@ -683,7 +683,7 @@ footer a{font-weight:700}
     </a>
     <nav class="tabs" role="tablist" aria-label="功能分頁">
       <button class="tab" role="tab" data-tab="roster" aria-selected="true">夥伴名單一鍵發</button>
-      <button class="tab" role="tab" data-tab="scripts" aria-selected="false">三款話術總覽</button>
+      <button class="tab" role="tab" data-tab="scripts" aria-selected="false">五款話術總覽</button>
       <button class="tab" role="tab" data-tab="invite" aria-selected="false">主動邀請回填</button>
       <button class="tab" role="tab" data-tab="backup" aria-selected="false">記錄與交接</button>
     </nav>
@@ -742,20 +742,32 @@ footer a{font-weight:700}
       <div class="panel reveal">
         <div class="panel-step">
           <div class="step-label"><span class="step-badge">1</span> 先選這次要用的話術版本</div>
-          <button class="btn btn-soft btn-sm" type="button" data-go="scripts">看三款完整比較與接話撇步</button>
+          <button class="btn btn-soft btn-sm" type="button" data-go="scripts">看五款完整比較與接話撇步</button>
         </div>
         <div class="script-switch" role="radiogroup" aria-label="選擇話術版本">
           <button type="button" class="sw-card active" data-script="coach_a" aria-pressed="true">
             <span class="sw-check">✓</span>
             <span class="sw-tag">稿一 A｜大樹教練親發</span>
             <h3>一般已深聊夥伴／顧問</h3>
-            <p>帶出「不讓實力派被埋沒」初心，附個人頁與總覽連結，請對方過目回 OK。</p>
+            <p>帶出「讓有才華、有資源的人彼此被看見」初心，附個人頁與總覽連結，請對方過目回 OK。</p>
           </button>
           <button type="button" class="sw-card" data-script="coach_b" aria-pressed="false">
             <span class="sw-check">✓</span>
             <span class="sw-tag">稿一 B｜大樹教練親發</span>
             <h3>已離會老夥伴</h3>
             <p>溫柔致敬舊情誼，不強求回會、純粹幫忙曝光，語氣輕鬆無壓力。</p>
+          </button>
+          <button type="button" class="sw-card" data-script="coach_c" aria-pressed="false">
+            <span class="sw-check">✓</span>
+            <span class="sw-tag">稿一 C｜大樹教練親發</span>
+            <h3>較熟的朋友版</h3>
+            <p>感謝一路支持與協助，為表感恩幫好友做專屬品牌頁，親切自然無距離。</p>
+          </button>
+          <button type="button" class="sw-card" data-script="coach_d" aria-pressed="false">
+            <span class="sw-check">✓</span>
+            <span class="sw-tag">稿一 D｜大樹教練親發</span>
+            <h3>資料較少／填表產生版</h3>
+            <p>頁面資料尚不多的夥伴，改附夥伴登錄表連結（填寫後自動產生專屬頁）＋軍火庫總覽。</p>
           </button>
           <button type="button" class="sw-card" data-script="peipei" aria-pressed="false">
             <span class="sw-check">✓</span>
@@ -844,7 +856,7 @@ footer a{font-weight:700}
     <div class="wrap">
       <div class="section-head">
         <div>
-          <h2>三款定稿話術總覽 ＆ 接話心法</h2>
+          <h2>五款定稿話術總覽 ＆ 接話心法</h2>
           <p>保留大樹教練親改原味語氣（已修細微錯字並自然帶入個人品牌頁與總覽連結），可一鍵複製公版或直接切回名單套用。</p>
         </div>
         <button class="btn btn-primary" type="button" data-go="roster">回 227 位名單一鍵發 →</button>
@@ -903,6 +915,8 @@ footer a{font-weight:700}
               <select id="genScript">
                 <option value="coach_a">稿一 A｜大樹教練親發（一般已深聊夥伴／顧問）</option>
                 <option value="coach_b">稿一 B｜大樹教練親發（已離會老夥伴）</option>
+                <option value="coach_c">稿一 C｜大樹教練親發（較熟的朋友版）</option>
+                <option value="coach_d">稿一 D｜大樹教練親發（資料較少／填表產生版）</option>
                 <option value="peipei">稿二｜佩佩老師專用（大師級／顧問級人物）</option>
               </select>
             </div>
@@ -1050,6 +1064,8 @@ footer a{font-weight:700}
       <select id="modalScriptSwitch">
         <option value="coach_a">稿一 A｜大樹教練親發（一般已深聊夥伴／顧問）</option>
         <option value="coach_b">稿一 B｜大樹教練親發（已離會老夥伴）</option>
+        <option value="coach_c">稿一 C｜大樹教練親發（較熟的朋友版）</option>
+        <option value="coach_d">稿一 D｜大樹教練親發（資料較少／填表產生版）</option>
         <option value="peipei">稿二｜佩佩老師專用（大師級／顧問級人物）</option>
       </select>
     </div>
@@ -1120,6 +1136,22 @@ const SCRIPT_META = {
     audience: "雖然已經離開分會，但專業紮實、彼此留有情誼的老夥伴。",
     cls: ""
   },
+  coach_c: {
+    id: "coach_c",
+    short: "稿一 C｜較熟的朋友版",
+    tag: "稿一 C｜大樹教練親發",
+    title: "較熟的朋友版",
+    audience: "一路支持與協助大樹教練的熟識好友與合作夥伴，表達感恩並協助曝光。",
+    cls: ""
+  },
+  coach_d: {
+    id: "coach_d",
+    short: "稿一 D｜資料較少（填表產生頁）",
+    tag: "稿一 D｜大樹教練親發",
+    title: "資料較少／邀請補資料版",
+    audience: "目前頁面上還沒有太多公開資料的夥伴，改傳登錄表單，填完自動產生個人頁。",
+    cls: ""
+  },
   peipei: {
     id: "peipei",
     short: "稿二｜佩佩老師專用大師跟進版",
@@ -1132,7 +1164,7 @@ const SCRIPT_META = {
 
 const DEFAULT_TEMPLATES = {
   coach_a: `{姓名}您好，我是大樹教練！
-很感恩先前有機緣與您線上深聊，讓我有機會更多認識您。回到我做這件事最單純的初心——「這世界有太多被埋沒的實力派，我想讓有才華、有資源的人彼此被看見，當夥伴們要找顧問或專家，不用繞遠路或踩坑，真正找得到有實力的顧問及專家。」
+很感恩先前有機緣與您線上深聊，讓我有機會更多認識您。回到我做這件事最單純的初心——「我想讓有才華、有資源的人彼此被看見，當夥伴們要找顧問或專家，不用繞遠路或踩坑，真正找得到有實力的顧問及專家。」
 
 所以我用 AI 整理了您在網路上公開的介紹，幫您做了一個專屬個人品牌頁，放在我們的「顧問師天團・人才軍火庫」裡，讓需要找專業合作的人能看見您（對方可直接找您，也能透過我引薦）：
 👉 您的專屬個人品牌頁：{個人頁面網址}
@@ -1148,6 +1180,24 @@ const DEFAULT_TEMPLATES = {
 👉 顧問師天團・人才軍火庫總覽：https://event.bymyway.com/curated/skyteam/
 
 給您過目看看！資料如果有任何想補充、修改，或者暫時不方便公開的地方，直接跟我說就行；如果覺得沒問題，回我一聲「OK」，我就放心幫您繼續宣傳曝光喔！祝事業順心！`,
+
+  coach_c: `{姓名}您好，我是大樹教練！
+感謝您一路支持與協助。為了感恩，同時呼應我做這件事最單純的初心——「我想讓有才華、有資源的人彼此被看見，當夥伴們要找顧問或專家，不用繞遠路或踩坑，真正找得到有實力的顧問及專家。」
+
+所以我用 AI 整理了您在網路上公開的介紹，幫您做了一個專屬個人品牌頁，放在我們的「顧問師天團・人才軍火庫」裡，讓需要找專業合作的人能看見您（對方可直接找您，也能透過我引薦）：
+👉 您的專屬個人品牌頁：{個人頁面網址}
+👉 顧問師天團・人才軍火庫總覽：https://event.bymyway.com/curated/skyteam/
+
+基於對您品牌的尊重，請您先幫我過目一下——內容若有想增修、調整，或暫時不想公開的地方，請隨時跟我說，我 100% 尊重您的決定！如果覺得很棒沒問題，再麻煩回我一聲「OK」，我就放心留著繼續替您曝光推廣喔！謝謝您！`,
+
+  coach_d: `{姓名}您好，我是大樹教練。
+由於這大半年以來我很認真地在學習 AI，也在用 AI 來幫助夥伴們的品牌被曝光；雖然現在沒有特定的BNI分會，但在我印象裡，您一直是一位專業性夠強的好夥伴，這份情誼我一直都留著。
+
+最近我用 AI 幫區域夥伴做了一個夥伴專屬的個人品牌宣傳頁，放進我們的「顧問師天團・人才軍火庫」合作名單裡，希望以後大家找您這個領域的專家時，依然找得到您：
+👉 您的專屬個人品牌頁：https://event.bymyway.com/r/partner (填寫資料後就會產生)
+👉 顧問師天團・人才軍火庫總覽：https://event.bymyway.com/curated/skyteam/ (產生後上架的地方)
+
+方便的時候再花 5 分鐘填一下資料，做好後我會先給您過目確認才公開曝光；如果暫時不方便也沒關係，直接跟我說就行！祝事業順心！`,
 
   peipei: `{姓名}您好，我是佩佩老師！
 先前大樹教練跟您線上深聊完一直非常欣賞您，常跟我們說您是業界真正正派、有真功夫的顧問級前輩。
@@ -1595,7 +1645,7 @@ function highlightTemplate(text){
 
 function renderScriptOverview(){
   const box = document.getElementById("scriptOverviewList");
-  box.innerHTML = ["coach_a", "coach_b", "peipei"].map(id => {
+  box.innerHTML = ["coach_a", "coach_b", "coach_c", "coach_d", "peipei"].map(id => {
     const m = SCRIPT_META[id];
     return `
       <article class="script-card reveal in">
