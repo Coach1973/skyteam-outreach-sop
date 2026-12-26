@@ -1192,6 +1192,15 @@ footer a{font-weight:700}
         </div>
       </div>
 
+      <div class="panel reveal" style="margin-top:18px" id="archiveQueuePanel">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:8px">
+          <h3 style="font-size:19px;margin:0">📦 待封存登記清單（絕不刪檔・變私有可恢復）</h3>
+          <button type="button" class="btn btn-soft btn-sm" id="refreshArchiveQueueBtn">重新整理</button>
+        </div>
+        <p style="font-size:13.5px;color:var(--ink2);margin:0 0 10px">在卡片上按「已下架」時，選擇「登記待封存」就會列在這裡（零 AI 額度消耗）。下次跟 AI 說一聲「處理待封存」，就能一次把名單裡的人全部設成私有、公開網址找不到，原始檔案全部完整留著。</p>
+        <div id="archiveQueueList" style="font-size:14.5px;color:var(--ink2)">目前沒有待封存登記項目。</div>
+      </div>
+
       <div class="panel reveal" style="margin-top:18px">
         <h3 style="font-size:19px;margin-bottom:8px">目前「需修改」與「已下架」名單快速檢視</h3>
         <div id="actionNeededList" style="font-size:14.5px;color:var(--ink2)">目前沒有需要修改或已下架的夥伴。</div>
@@ -1266,6 +1275,30 @@ footer a{font-weight:700}
   </div>
 </div>
 
+<!-- ==================== MODAL: ARCHIVE CONFIRM (NON-DESTRUCTIVE) ==================== -->
+<div class="modal-backdrop" id="archiveConfirmModal" role="dialog" aria-modal="true" aria-labelledby="archiveModalTitle">
+  <div class="modal" style="max-width:500px">
+    <div class="modal-head">
+      <div>
+        <h3 id="archiveModalTitle" style="font-size:20px">登記待封存（絕不刪檔）</h3>
+        <div id="archiveModalSub" style="font-size:13.5px;color:var(--ink2);margin-top:3px"></div>
+      </div>
+      <button type="button" class="modal-close" id="archiveCloseBtn" aria-label="關閉">✕</button>
+    </div>
+    <p style="font-size:14.5px;color:var(--ink2);margin:0 0 12px">
+      我們<strong>永遠不會刪除</strong>夥伴的資料！登記「待封存」後，公開網址會改為找不到、總覽移除、倉庫鎖私有；哪天對方準備好了，隨時一句話就能恢復上架。
+    </p>
+    <div class="field">
+      <label for="archiveReasonInput">封存原因（選填，方便日後查閱）</label>
+      <input type="text" id="archiveReasonInput" placeholder="例：當事人表示目前還沒準備好、想先修改內容">
+    </div>
+    <div class="modal-actions">
+      <button type="button" class="btn btn-primary" id="archiveSubmitBtn">確定登記待封存</button>
+      <button type="button" class="btn btn-outline" id="archiveLocalOnlyBtn">只做本機記號（不登記）</button>
+    </div>
+  </div>
+</div>
+
 <!-- ==================== MODAL: CONFIRM RESET ==================== -->
 <div class="modal-backdrop" id="confirmModal" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
   <div class="modal" style="max-width:440px">
@@ -1296,6 +1329,8 @@ footer a{font-weight:700}
 const STORAGE_KEY = "skyteam-outreach-sop-v1";
 const CLOUD_KEY_STORAGE = "skyteam-outreach-cloud-key-v1";
 const CLOUD_API_URL = "https://event.bymyway.com/api/skyteam-sop/sync";
+const ARCHIVE_REQ_URL = "https://event.bymyway.com/api/skyteam-sop/archive-request";
+const ARCHIVE_LIST_URL = "https://event.bymyway.com/api/skyteam-sop/archive-requests";
 const SKYTEAM_URL = "https://event.bymyway.com/curated/skyteam/";
 const PARTNER_FORM_URL = "https://event.bymyway.com/r/partner";
 const EVENT_PARTNER_URL = "https://event.bymyway.com/curated/event-partner-join/";
@@ -1516,6 +1551,8 @@ let searchQuery = "";
 let modalPersonKey = null;
 let replyPersonKey = null;
 let replySelectedStatus = "ok";
+let archiveTargetKey = null;
+let archiveQueueItems = [];
 let cloudKey = (() => { try { return localStorage.getItem(CLOUD_KEY_STORAGE) || ""; } catch (e) { return ""; } })();
 let cloudMasked = true;
 let cloudSyncTimer = null;
@@ -2163,6 +2200,83 @@ function closeReplyModal(){
   replyPersonKey = null;
 }
 
+function renderArchiveQueue(){
+  const box = document.getElementById("archiveQueueList");
+  if(!box) return;
+  if(!cloudKey){
+    box.innerHTML = '尚未啟用雲端鑰匙，無法送出待封存登記（可到上方按「產生我的個人雲端鑰匙並備份」即可啟用）。';
+    return;
+  }
+  const active = (archiveQueueItems || []).filter(it => it.status === "pending");
+  if(!active.length){
+    box.innerHTML = "目前沒有待封存登記項目。";
+    return;
+  }
+  box.innerHTML = active.map(it => {
+    const rsn = it.reason ? `｜原因：${escapeHtml(it.reason)}` : "";
+    return `<div style="padding:9px 0;border-bottom:1px dashed var(--line);display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><span><span class="badge" style="background:var(--st-off-bg);color:var(--st-off-fg)">待封存</span> <strong>${escapeHtml(it.name || it.slug)}</strong>（<code>${escapeHtml(it.slug)}</code>）${rsn} <span style="font-size:12px;color:var(--ink3)">・${escapeHtml(it.requested_at || "")}</span></span><button type="button" class="btn btn-soft btn-sm" data-cancel-archive="${escapeHtml(it.slug)}">取消登記</button></div>`;
+  }).join("");
+}
+
+async function fetchArchiveQueue(){
+  if(!cloudKey){
+    archiveQueueItems = [];
+    renderArchiveQueue();
+    return;
+  }
+  try {
+    const resp = await fetch(`${ARCHIVE_LIST_URL}?key=${encodeURIComponent(cloudKey)}`);
+    const res = await resp.json();
+    if(resp.ok && res.ok){
+      archiveQueueItems = res.items || [];
+      renderArchiveQueue();
+    }
+  } catch (e) {}
+}
+
+async function submitArchiveRequest(key, action = "request", reason = ""){
+  const p = PEOPLE.find(x => x.k === key);
+  if(!cloudKey){
+    showToast("請先在「記錄與交接」啟用雲端鑰匙，才能送出待封存登記");
+    return false;
+  }
+  try {
+    const resp = await fetch(ARCHIVE_REQ_URL, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        key: cloudKey,
+        slug: key,
+        name: p ? p.n : key,
+        reason: reason,
+        action: action
+      })
+    });
+    const res = await resp.json();
+    if(!resp.ok || !res.ok) throw new Error(res.error || "登記失敗");
+    await fetchArchiveQueue();
+    return true;
+  } catch (err) {
+    showToast(`待封存登記失敗：${err.message || "請稍後再試"}`);
+    return false;
+  }
+}
+
+function openArchiveModal(key, presetReason = ""){
+  const p = PEOPLE.find(x => x.k === key);
+  if(!p) return;
+  archiveTargetKey = key;
+  document.getElementById("archiveModalTitle").textContent = `登記待封存｜${p.n}`;
+  document.getElementById("archiveModalSub").textContent = `${p.id}｜${p.u}`;
+  document.getElementById("archiveReasonInput").value = presetReason || "";
+  document.getElementById("archiveConfirmModal").classList.add("open");
+}
+
+function closeArchiveModal(){
+  document.getElementById("archiveConfirmModal").classList.remove("open");
+  archiveTargetKey = null;
+}
+
 function switchTab(tabId, scrollToId = null){
   const rail = document.getElementById("topProgress");
   rail.classList.add("active");
@@ -2175,7 +2289,7 @@ function switchTab(tabId, scrollToId = null){
   if(tabId === "followup") renderFollowup();
   if(tabId === "scripts") renderScriptOverview();
   if(tabId === "invite") renderInviteScripts();
-  if(tabId === "backup") { updateStatsUI(); updateCloudUI(); }
+  if(tabId === "backup") { updateStatsUI(); updateCloudUI(); fetchArchiveQueue(); }
 
   if(scrollToId){
     setTimeout(() => {
@@ -2425,7 +2539,11 @@ function bindEvents(){
 
     const stBtn = e.target.closest("[data-set-status]");
     if(stBtn){
-      setPersonStatus(stBtn.dataset.k, stBtn.dataset.setStatus);
+      if(stBtn.dataset.setStatus === "off"){
+        openArchiveModal(stBtn.dataset.k);
+      } else {
+        setPersonStatus(stBtn.dataset.k, stBtn.dataset.setStatus);
+      }
       return;
     }
 
@@ -2489,6 +2607,37 @@ function bindEvents(){
     closeReplyModal();
     const lbl = STATUS_DEFS.find(d => d.v === replySelectedStatus)?.label || replySelectedStatus;
     showToast(`已紀錄「${p ? p.n : key}」回覆（${lbl}）`);
+    if(replySelectedStatus === "off"){
+      openArchiveModal(key, noteText);
+    }
+  });
+
+  // Archive confirm modal & queue events
+  document.getElementById("archiveCloseBtn").addEventListener("click", closeArchiveModal);
+  document.getElementById("archiveConfirmModal").addEventListener("click", e => { if(e.target.id === "archiveConfirmModal") closeArchiveModal(); });
+  document.getElementById("archiveLocalOnlyBtn").addEventListener("click", () => {
+    if(!archiveTargetKey) return;
+    setPersonStatus(archiveTargetKey, "off", false);
+    closeArchiveModal();
+  });
+  document.getElementById("archiveSubmitBtn").addEventListener("click", async () => {
+    if(!archiveTargetKey) return;
+    const key = archiveTargetKey;
+    const reason = document.getElementById("archiveReasonInput").value.trim();
+    setPersonStatus(key, "off", true);
+    const ok = await submitArchiveRequest(key, "request", reason);
+    closeArchiveModal();
+    if(ok) showToast("已標記並登記進「待封存清單」（絕不刪檔）");
+  });
+  document.getElementById("refreshArchiveQueueBtn").addEventListener("click", () => {
+    fetchArchiveQueue();
+    showToast("已重新整理待封存清單");
+  });
+  document.getElementById("archiveQueueList").addEventListener("click", async e => {
+    const cancelBtn = e.target.closest("[data-cancel-archive]");
+    if(!cancelBtn) return;
+    const ok = await submitArchiveRequest(cancelBtn.dataset.cancelArchive, "cancel", "");
+    if(ok) showToast("已取消待封存登記");
   });
 
   // Cloud sync events
@@ -2654,6 +2803,7 @@ function bindEvents(){
     if(e.key === "Escape"){
       closeMsgModal();
       closeReplyModal();
+      closeArchiveModal();
       confirmModal.classList.remove("open");
     }
   });
