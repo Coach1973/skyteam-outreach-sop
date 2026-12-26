@@ -1,0 +1,2048 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>顧問師天團・個人品牌頁通知授權與主動邀請 SOP</title>
+<meta name="description" content="175 位夥伴每人一鍵複製專屬 LINE 通知訊息（大樹教練一般版／離會老夥伴版／佩佩老師大師跟進版），內含顧問師天團總覽連結、localStorage 發送授權追蹤、自訂產生器與新夥伴主動回填話術。">
+<meta property="og:title" content="顧問師天團・個人品牌頁通知授權與主動邀請 SOP">
+<meta property="og:description" content="175 位真實夥伴一鍵複製專屬 LINE 訊息、發送授權追蹤、新夥伴主動回填邀請全套工具。">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://event.bymyway.com/curated/skyteam-outreach-sop/images/og.webp">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%239e4722'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-size='34' font-family='serif' font-weight='900' fill='%23f1c468'%3E%E5%A4%A9%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@600;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:light;
+  /* 暖陽合作高級質感（Warm Cooperative Editorial，對齊 talent-match-1225 / demolab） */
+  --bg:#fcfaf6;
+  --surface:#f4eee4;
+  --surface2:#e9dfd0;
+  --card:#ffffff;
+  --obsidian:#1c1410;
+  --obsidian2:#261b15;
+  --obsidian3:#36271e;
+  --ink:#1f1814;
+  --ink2:#54473e;
+  --ink3:#75675d;
+  --on-dark:#faf6f0;
+  --on-dark2:#cfc2b4;
+  --accent:#9e4722;
+  --accent-hi:#b8562b;
+  --accent-soft:#f7e4db;
+  --brass:#c48b28;
+  --brass-soft:#f7ead0;
+  --line:rgba(31,24,20,.12);
+  --line-strong:rgba(31,24,20,.22);
+  --line-dark:rgba(250,246,240,.14);
+
+  /* Status colors */
+  --st-pending-bg:#efe8dc; --st-pending-fg:#54473e; --st-pending-bd:#d8cbb8;
+  --st-sent-bg:#dfedf5;    --st-sent-fg:#1a4f6e;    --st-sent-bd:#b4d2e2;
+  --st-ok-bg:#ddefe4;      --st-ok-fg:#1f5e3e;      --st-ok-bd:#a9d4bb;
+  --st-edit-bg:#faeccb;    --st-edit-fg:#845507;    --st-edit-bd:#e5c884;
+  --st-off-bg:#f7e0e4;     --st-off-fg:#8b1b2e;     --st-off-bd:#e3b3bc;
+
+  --serif:"Noto Serif TC","Songti TC",serif;
+  --sans:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+  --r:16px;
+  --r-sm:11px;
+  --shadow:0 1px 2px rgba(28,20,16,.04),0 10px 28px -14px rgba(28,20,16,.14);
+  --shadow-lg:0 20px 50px -20px rgba(28,20,16,.28);
+  --max:1240px;
+  --ease:cubic-bezier(.22,1,.36,1);
+}
+
+/* Present mode (比照 business-bni 簡報放大模式) */
+body.present{font-size:20px}
+body.present .card-name{font-size:22px}
+body.present .script-body{font-size:19.5px;line-height:1.95}
+body.present .tpl-preview-mini{font-size:17px}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:88px}
+body{
+  margin:0;
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+  background:var(--bg);
+  color:var(--ink);
+  font:400 16px/1.65 var(--sans);
+  -webkit-font-smoothing:antialiased;
+  background-image:radial-gradient(rgba(158,71,34,.055) 1px,transparent 1px);
+  background-size:24px 24px;
+  overflow-x:hidden;
+}
+img{max-width:100%;display:block}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+h1,h2,h3,h4{font-family:var(--serif);line-height:1.25;margin:0;letter-spacing:-.01em}
+p{margin:0 0 .75em}
+:focus-visible{outline:3px solid var(--brass);outline-offset:2px;border-radius:8px}
+
+.wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+
+/* ---------- Scroll / View switch progress ---------- */
+.progress-rail{
+  position:fixed;top:0;left:0;right:0;height:3px;z-index:120;pointer-events:none;
+}
+.progress-rail i{
+  display:block;height:100%;width:0%;
+  background:linear-gradient(90deg,var(--accent),var(--brass-soft));
+  transition:width .35s var(--ease),opacity .35s ease;
+  opacity:0;
+}
+.progress-rail i.active{opacity:1}
+
+/* ---------- Sticky top bar ---------- */
+.topbar{
+  position:sticky;top:0;z-index:70;
+  background:rgba(252,250,246,.9);
+  backdrop-filter:blur(12px);
+  -webkit-backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line);
+  transition:box-shadow .25s ease,background .25s ease;
+}
+.topbar.scrolled{
+  background:rgba(252,250,246,.97);
+  box-shadow:0 8px 24px -18px rgba(28,20,16,.28);
+}
+.topbar .wrap{
+  display:flex;align-items:center;gap:16px;min-height:70px;
+}
+.brand{
+  display:flex;align-items:center;gap:11px;color:var(--ink);
+  text-decoration:none;white-space:nowrap;flex-shrink:0;
+}
+.brand:hover{text-decoration:none}
+.brand b{
+  display:grid;place-items:center;width:40px;height:40px;border-radius:11px;
+  background:linear-gradient(135deg,var(--obsidian),var(--accent));
+  color:var(--brass-soft);font:900 19px var(--serif);
+  box-shadow:0 4px 12px -4px rgba(158,71,34,.45);
+}
+.brand .b-text{display:flex;flex-direction:column;line-height:1.15}
+.brand .b-text strong{font:900 16.5px var(--serif);color:var(--ink)}
+.brand .b-text small{font-size:11.5px;color:var(--ink3);font-weight:500}
+
+.tabs{
+  display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;flex:1;
+  padding:4px 0;
+}
+.tabs::-webkit-scrollbar{display:none}
+.tab{
+  border:0;background:transparent;padding:9px 14px;border-radius:999px;
+  font-size:14.5px;font-weight:700;color:var(--ink2);white-space:nowrap;
+  transition:background .2s ease,color .2s ease,transform .15s ease;
+}
+.tab:hover{background:var(--surface)}
+.tab[aria-selected="true"]{
+  background:var(--obsidian);color:var(--on-dark);
+}
+.topbar-actions{display:flex;align-items:center;gap:8px;flex-shrink:0}
+.present-btn{
+  border:1.5px solid var(--line-strong);background:var(--card);
+  border-radius:999px;padding:7px 13px;font-size:13.5px;font-weight:700;
+  white-space:nowrap;transition:all .2s ease;color:var(--ink2);
+}
+.present-btn:hover{border-color:var(--accent);color:var(--accent)}
+.present-btn[aria-pressed="true"]{
+  background:var(--accent);border-color:var(--accent);color:#fff;
+}
+
+/* ---------- Views ---------- */
+.view{display:none;animation:fadeView .35s var(--ease)}
+.view.on{display:block;flex:1}
+@keyframes fadeView{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+/* ---------- Hero ---------- */
+.hero{
+  position:relative;overflow:hidden;
+  background:linear-gradient(155deg,var(--obsidian) 0%,var(--obsidian2) 56%,#3b2417 100%);
+  color:var(--on-dark);
+  padding:46px 0 42px;
+}
+.hero::before,.hero::after{
+  content:"";position:absolute;border-radius:50%;filter:blur(70px);pointer-events:none;
+  animation:glowPulse 9s ease-in-out infinite alternate;
+}
+.hero::before{
+  width:460px;height:460px;right:-100px;top:-140px;
+  background:rgba(214,132,54,.30);
+}
+.hero::after{
+  width:380px;height:380px;left:-100px;bottom:-160px;
+  background:rgba(168,78,42,.26);animation-delay:-4s;
+}
+@keyframes glowPulse{
+  0%{transform:translate(0,0) scale(1);opacity:.78}
+  100%{transform:translate(-18px,14px) scale(1.08);opacity:1}
+}
+.hero .wrap{position:relative;z-index:2;display:grid;grid-template-columns:1.25fr .95fr;gap:32px;align-items:center}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:8px;
+  background:rgba(241,196,104,.14);border:1px solid rgba(241,196,104,.35);
+  color:var(--brass-soft);padding:5px 13px;border-radius:999px;
+  font-size:13px;font-weight:700;margin-bottom:14px;
+}
+.hero h1{
+  font-size:clamp(28px,3.6vw,44px);font-weight:900;color:var(--on-dark);
+  margin-bottom:12px;line-height:1.2;
+}
+.hero h1 em{font-style:normal;color:var(--brass-soft)}
+.hero-lead{
+  color:var(--on-dark2);font-size:16.5px;line-height:1.7;margin:0 0 20px;max-width:600px;
+}
+.hero-ctas{display:flex;flex-wrap:wrap;gap:10px}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;
+  border-radius:12px;padding:11px 18px;font-size:15px;font-weight:700;
+  border:1.5px solid transparent;text-decoration:none;
+  transition:transform .16s var(--ease),box-shadow .2s ease,background .2s ease,border-color .2s ease;
+  white-space:nowrap;
+}
+.btn:hover{transform:translateY(-1px);text-decoration:none}
+.btn:active{transform:translateY(0)}
+.btn-primary{
+  background:linear-gradient(135deg,var(--accent-hi),var(--accent));
+  color:#fff;box-shadow:0 8px 20px -8px rgba(184,86,43,.65);
+}
+.btn-primary:hover{background:linear-gradient(135deg,#c96234,var(--accent-hi))}
+.btn-gold{
+  background:var(--brass-soft);color:var(--obsidian);
+}
+.btn-gold:hover{background:#f7d589}
+.btn-ghost-dark{
+  background:rgba(250,246,240,.08);color:var(--on-dark);
+  border-color:rgba(250,246,240,.25);
+}
+.btn-ghost-dark:hover{background:rgba(250,246,240,.16)}
+.btn-outline{
+  background:var(--card);color:var(--ink);border-color:var(--line-strong);
+}
+.btn-outline:hover{border-color:var(--accent);color:var(--accent)}
+.btn-soft{
+  background:var(--surface);color:var(--ink2);border-color:var(--line);
+}
+.btn-soft:hover{background:var(--surface2);color:var(--ink)}
+.btn-sm{padding:7px 12px;font-size:13.5px;border-radius:10px}
+.btn-danger{background:var(--st-off-bg);color:var(--st-off-fg);border-color:var(--st-off-bd)}
+.btn-danger:hover{background:#f0cfd5}
+
+.kpi-panel{
+  background:rgba(250,246,240,.07);border:1px solid var(--line-dark);
+  border-radius:18px;padding:20px;backdrop-filter:blur(8px);
+}
+.kpi-title{
+  display:flex;align-items:center;justify-content:space-between;
+  font-size:13px;color:var(--on-dark2);margin-bottom:14px;font-weight:700;
+}
+.kpi-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:14px}
+.kpi{
+  background:rgba(28,20,16,.45);border:1px solid rgba(250,246,240,.09);
+  border-radius:12px;padding:12px 14px;
+}
+.kpi .num{font:900 28px/1.1 var(--serif);color:var(--brass-soft);display:block}
+.kpi .num.ok{color:#7ee0ad}
+.kpi .num.sent{color:#94d0ee}
+.kpi .num.pending{color:#f2e7d8}
+.kpi .lbl{font-size:12.5px;color:var(--on-dark2);margin-top:3px;display:block}
+.hero-bar-wrap{font-size:12.5px;color:var(--on-dark2)}
+.hero-bar-track{
+  height:10px;border-radius:999px;background:rgba(250,246,240,.14);overflow:hidden;
+  display:flex;margin-top:7px;
+}
+.hero-bar-track span{height:100%;transition:width .45s var(--ease)}
+.hb-ok{background:#48b87d}
+.hb-sent{background:#5fa8d3}
+.hb-edit{background:#eab34e}
+.hb-off{background:#c95c71}
+
+/* ---------- Main section ---------- */
+.section{padding:28px 0 60px}
+.section-head{
+  display:flex;align-items:flex-end;justify-content:space-between;gap:16px;
+  flex-wrap:wrap;margin-bottom:16px;
+}
+.section-head h2{font-size:clamp(22px,2.5vw,30px);font-weight:900;color:var(--ink)}
+.section-head p{color:var(--ink2);font-size:15px;margin:4px 0 0}
+
+/* ---------- Step panel (script picker) ---------- */
+.panel{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--r);
+  padding:20px;box-shadow:var(--shadow);margin-bottom:18px;
+}
+.panel-step{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  flex-wrap:wrap;margin-bottom:14px;
+}
+.step-label{
+  display:inline-flex;align-items:center;gap:9px;font-weight:900;font-size:16px;
+}
+.step-badge{
+  display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;
+  background:var(--accent);color:#fff;font-size:13px;font-weight:900;
+}
+.script-switch{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.sw-card{
+  text-align:left;background:var(--bg);border:2px solid var(--line);
+  border-radius:14px;padding:14px 15px;
+  transition:all .2s var(--ease);position:relative;
+}
+.sw-card:hover{border-color:var(--brass);transform:translateY(-1px)}
+.sw-card.active{
+  background:linear-gradient(180deg,#fffdf9,#fcf2e3);
+  border-color:var(--accent);
+  box-shadow:0 8px 20px -12px rgba(158,71,34,.45);
+}
+.sw-card .sw-tag{
+  display:inline-block;font-size:12px;font-weight:700;padding:2px 8px;
+  border-radius:999px;background:var(--surface2);color:var(--ink2);margin-bottom:6px;
+}
+.sw-card.active .sw-tag{background:var(--accent);color:#fff}
+.sw-card h3{font-size:16.5px;font-weight:900;margin-bottom:4px;color:var(--ink)}
+.sw-card p{font-size:13px;color:var(--ink3);margin:0;line-height:1.45}
+.sw-card .sw-check{
+  position:absolute;right:12px;top:12px;width:22px;height:22px;border-radius:50%;
+  background:var(--accent);color:#fff;display:none;place-items:center;font-size:13px;font-weight:900;
+}
+.sw-card.active .sw-check{display:grid}
+
+.tpl-editor-toggle{
+  margin-top:12px;padding-top:12px;border-top:1px dashed var(--line);
+  display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+  font-size:13.5px;color:var(--ink2);
+}
+.tpl-editor-box{
+  display:none;margin-top:12px;background:var(--surface);border-radius:12px;padding:14px;
+  border:1px solid var(--line);
+}
+.tpl-editor-box.open{display:block}
+.tpl-editor-box textarea{
+  width:100%;min-height:210px;padding:12px;border-radius:10px;border:1.5px solid var(--line-strong);
+  background:#fff;line-height:1.7;font-size:14.5px;resize:vertical;
+}
+.tpl-hint{font-size:12.5px;color:var(--ink3);margin:6px 0 10px}
+.tpl-hint code{background:var(--card);border:1px solid var(--line);padding:1px 6px;border-radius:6px;font-size:12px;color:var(--accent)}
+
+/* ---------- Filter Toolbar ---------- */
+.filters{display:flex;flex-direction:column;gap:11px}
+.filter-row{display:flex;flex-wrap:wrap;gap:7px;align-items:center}
+.chip{
+  border:1.5px solid var(--line);background:var(--bg);color:var(--ink2);
+  padding:6px 12px;border-radius:999px;font-size:13.5px;font-weight:700;
+  transition:all .16s ease;white-space:nowrap;display:inline-flex;align-items:center;gap:5px;
+}
+.chip:hover{border-color:var(--accent);color:var(--accent)}
+.chip.active{background:var(--obsidian);border-color:var(--obsidian);color:var(--on-dark)}
+.chip.active .cnt{background:rgba(255,255,255,.18);color:#fff}
+.chip .cnt{
+  background:var(--surface2);color:var(--ink2);border-radius:999px;
+  padding:1px 6px;font-size:11.5px;font-weight:700;
+}
+.chip.st-ok.active{background:var(--st-ok-fg);border-color:var(--st-ok-fg)}
+.chip.st-sent.active{background:var(--st-sent-fg);border-color:var(--st-sent-fg)}
+.chip.st-edit.active{background:var(--st-edit-fg);border-color:var(--st-edit-fg)}
+.chip.st-off.active{background:var(--st-off-fg);border-color:var(--st-off-fg)}
+.chip.st-pending.active{background:var(--accent);border-color:var(--accent)}
+.chip.star.active{background:var(--brass);border-color:var(--brass);color:#fff}
+
+.search-row{
+  display:grid;grid-template-columns:1fr auto auto auto;gap:10px;align-items:center;
+}
+.search-input-wrap{position:relative}
+.search-input-wrap input{
+  width:100%;padding:10px 38px 10px 38px;border-radius:11px;
+  border:1.5px solid var(--line-strong);background:#fff;font-size:15px;
+}
+.search-input-wrap input:focus{border-color:var(--accent);outline:none;box-shadow:0 0 0 3px rgba(158,71,34,.12)}
+.search-ico{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--ink3);pointer-events:none;font-size:15px}
+.search-clear{
+  position:absolute;right:8px;top:50%;transform:translateY(-50%);
+  border:0;background:transparent;color:var(--ink3);font-size:16px;padding:4px 7px;display:none;
+}
+.search-clear.show{display:block}
+.select-field{
+  padding:10px 12px;border-radius:11px;border:1.5px solid var(--line-strong);
+  background:#fff;font-size:14px;font-weight:500;min-width:160px;
+}
+.result-meta{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+  margin-bottom:12px;font-size:14px;color:var(--ink2);
+}
+.result-meta strong{color:var(--ink)}
+
+/* ---------- Partner cards grid ---------- */
+.cards-grid{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;
+}
+.p-card{
+  background:var(--card);border:1.5px solid var(--line);border-radius:16px;
+  padding:16px;display:flex;flex-direction:column;gap:11px;
+  box-shadow:var(--shadow);
+  transition:transform .2s var(--ease),box-shadow .2s ease,border-color .2s ease;
+  content-visibility:auto;
+  contain-intrinsic-size:290px;
+  position:relative;
+}
+.p-card:hover{transform:translateY(-2px);box-shadow:0 14px 30px -16px rgba(28,20,16,.24);border-color:var(--line-strong)}
+.p-card[data-status="sent"]{border-color:var(--st-sent-bd);background:linear-gradient(180deg,#fff,#f6fafc)}
+.p-card[data-status="ok"]{border-color:var(--st-ok-bd);background:linear-gradient(180deg,#fff,#f3fbf6)}
+.p-card[data-status="edit"]{border-color:var(--st-edit-bd);background:linear-gradient(180deg,#fff,#fffaf0)}
+.p-card[data-status="off"]{border-color:var(--st-off-bd);background:linear-gradient(180deg,#fff,#fcf5f6);opacity:.88}
+
+.p-head{display:flex;gap:12px;align-items:flex-start}
+.avatar{
+  width:56px;height:56px;border-radius:50%;flex-shrink:0;overflow:hidden;
+  background:linear-gradient(135deg,var(--obsidian2),var(--accent));
+  display:grid;place-items:center;color:var(--brass-soft);
+  font:900 22px var(--serif);border:2px solid var(--surface2);
+}
+.avatar img{width:100%;height:100%;object-fit:cover;object-position:center top}
+.p-info{min-width:0;flex:1}
+.p-name-row{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.card-name{
+  font:900 17.5px/1.28 var(--serif);color:var(--ink);
+  word-break:break-word;
+}
+.star-btn{
+  border:0;background:transparent;font-size:19px;line-height:1;padding:3px 5px;
+  color:#c8bfb3;border-radius:8px;flex-shrink:0;transition:transform .15s ease,color .15s ease;
+}
+.star-btn:hover{transform:scale(1.15);color:var(--brass)}
+.star-btn.on{color:#d99a1e}
+.p-badges{display:flex;flex-wrap:wrap;gap:5px;margin-top:5px}
+.badge{
+  font-size:11.5px;font-weight:700;padding:2px 8px;border-radius:999px;
+  background:var(--surface);color:var(--ink2);white-space:nowrap;
+}
+.badge.core{background:#2d2018;color:var(--brass-soft)}
+.badge.sky{background:var(--accent-soft);color:var(--accent)}
+.badge.gov{background:var(--brass-soft);color:#7e5207}
+.badge.cat{background:#f2eee7;color:var(--ink3)}
+
+.p-title{
+  font-size:13.5px;color:var(--ink2);line-height:1.45;margin:0;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+  min-height:2.9em;
+}
+.p-url{
+  font-size:12px;color:var(--ink3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  padding:5px 9px;background:var(--bg);border-radius:8px;border:1px solid var(--line);
+}
+.p-url a{color:var(--accent);font-weight:500}
+
+.p-note-preview{
+  font-size:12.5px;color:#7c5208;background:#fdf4df;border-radius:8px;padding:5px 9px;
+  border:1px solid #ecd39c;display:none;word-break:break-word;
+}
+.p-note-preview.show{display:block}
+
+/* Status pills inside card */
+.st-group{display:flex;flex-wrap:wrap;gap:4px}
+.st-pill{
+  border:1px solid var(--line);background:var(--bg);color:var(--ink3);
+  border-radius:8px;padding:4px 7.5px;font-size:12px;font-weight:700;
+  transition:all .14s ease;flex:1 1 auto;text-align:center;min-width:52px;
+}
+.st-pill:hover{border-color:var(--line-strong);color:var(--ink)}
+.st-pill.on[data-v="pending"]{background:var(--st-pending-bg);color:var(--st-pending-fg);border-color:var(--st-pending-bd)}
+.st-pill.on[data-v="sent"]{background:var(--st-sent-bg);color:var(--st-sent-fg);border-color:var(--st-sent-bd)}
+.st-pill.on[data-v="ok"]{background:var(--st-ok-bg);color:var(--st-ok-fg);border-color:var(--st-ok-bd)}
+.st-pill.on[data-v="edit"]{background:var(--st-edit-bg);color:var(--st-edit-fg);border-color:var(--st-edit-bd)}
+.st-pill.on[data-v="off"]{background:var(--st-off-bg);color:var(--st-off-fg);border-color:var(--st-off-bd)}
+
+.copy-cta{
+  width:100%;border:0;border-radius:11px;padding:11px 14px;
+  background:linear-gradient(135deg,var(--obsidian2),var(--obsidian));
+  color:var(--brass-soft);font-size:14.5px;font-weight:700;
+  display:flex;align-items:center;justify-content:center;gap:7px;
+  transition:transform .15s var(--ease),background .2s ease,box-shadow .2s ease;
+}
+.copy-cta:hover{background:linear-gradient(135deg,var(--accent-hi),var(--accent));color:#fff;transform:translateY(-1px)}
+.copy-cta.copied{background:linear-gradient(135deg,#25734b,#1b5b3a);color:#fff}
+
+.p-foot{display:flex;gap:7px;align-items:center}
+.p-foot .btn-sm{flex:1}
+
+/* ---------- Empty state ---------- */
+.empty-state{
+  grid-column:1/-1;text-align:center;padding:48px 20px;
+  background:var(--card);border:1.5px dashed var(--line-strong);border-radius:16px;color:var(--ink2);
+}
+
+/* ---------- View 2: Scripts Overview ---------- */
+.script-card{
+  background:var(--card);border:1.5px solid var(--line);border-radius:18px;
+  padding:24px;box-shadow:var(--shadow);margin-bottom:20px;min-width:0;
+}
+.sc-head{
+  display:flex;align-items:flex-start;justify-content:space-between;gap:14px;
+  flex-wrap:wrap;margin-bottom:14px;padding-bottom:14px;border-bottom:1px solid var(--line);
+}
+.sc-head > div{min-width:0;max-width:100%}
+.sc-kicker{
+  display:inline-block;font-size:12.5px;font-weight:700;padding:3px 10px;
+  border-radius:999px;background:var(--accent-soft);color:var(--accent);margin-bottom:7px;
+}
+.sc-kicker.peipei{background:var(--brass-soft);color:#7e5207}
+.script-body{
+  background:var(--bg);border:1px solid var(--line);border-radius:14px;
+  padding:20px 22px;white-space:pre-wrap;font-size:16px;line-height:1.85;
+  color:var(--ink);overflow-wrap:anywhere;word-break:break-word;min-width:0;
+}
+.script-body .ph{
+  background:var(--brass-soft);color:#6e4704;padding:1px 6px;border-radius:6px;font-weight:700;
+}
+.script-body .lnk{color:var(--accent);font-weight:700;word-break:break-all;overflow-wrap:anywhere}
+
+.tips-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:16px}
+.tip-box{
+  background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 18px;
+}
+.tip-box h4{font-size:16.5px;margin-bottom:6px;color:var(--accent)}
+.tip-box p{font-size:14.5px;color:var(--ink2);margin:0;line-height:1.65}
+
+.flow-strip{
+  display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:14px;
+}
+.flow-step{
+  background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:14px;
+  position:relative;
+}
+.flow-step .fs-no{
+  font:900 12px var(--sans);color:var(--accent);letter-spacing:.05em;margin-bottom:4px;
+}
+.flow-step h4{font-size:15.5px;margin-bottom:5px}
+.flow-step p{font-size:13px;color:var(--ink2);margin:0;line-height:1.5}
+
+/* ---------- Custom Generator ---------- */
+.gen-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:18px;align-items:start}
+.gen-grid > *{min-width:0}
+.field{display:flex;flex-direction:column;gap:5px;margin-bottom:12px;min-width:0}
+.field label{font-size:13.5px;font-weight:700;color:var(--ink2)}
+.field input,.field select,.field textarea{
+  width:100%;max-width:100%;
+  padding:10px 12px;border-radius:10px;border:1.5px solid var(--line-strong);background:#fff;font-size:15px;
+}
+.field textarea{min-height:160px;resize:vertical;line-height:1.7}
+
+/* ---------- View 3: Self-Invite ---------- */
+.invite-banner{
+  background:linear-gradient(135deg,#fff8ec,#f7ead8);
+  border:1.5px solid #e2c89c;border-radius:18px;padding:24px;margin-bottom:20px;
+  display:grid;grid-template-columns:1.2fr .8fr;gap:22px;align-items:center;
+}
+.link-card-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-bottom:20px}
+.link-card{
+  background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:18px;
+  box-shadow:var(--shadow);display:flex;flex-direction:column;gap:9px;
+}
+.link-card .lc-tag{
+  align-self:flex-start;font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px;
+  background:var(--st-ok-bg);color:var(--st-ok-fg);
+}
+.link-card .lc-tag.alt{background:var(--st-sent-bg);color:var(--st-sent-fg)}
+.link-card h3{font-size:19px}
+.link-card p{font-size:14px;color:var(--ink2);margin:0}
+.link-card .lc-url{
+  font-size:13px;background:var(--bg);border:1px solid var(--line);padding:8px 10px;
+  border-radius:9px;word-break:break-all;color:var(--accent);font-weight:700;
+}
+
+/* ---------- View 4: Backup ---------- */
+.stat-row{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin-bottom:18px}
+.stat-box{
+  background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:15px 12px;text-align:center;
+}
+.stat-box b{display:block;font:900 28px/1.1 var(--serif);color:var(--ink)}
+.stat-box span{font-size:12.5px;color:var(--ink2);font-weight:700}
+.backup-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+
+/* ---------- Modal ---------- */
+.modal-backdrop{
+  position:fixed;inset:0;z-index:110;background:rgba(28,20,16,.58);
+  backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;padding:18px;
+}
+.modal-backdrop.open{display:flex;animation:fadeIn .18s ease}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.modal{
+  background:var(--card);border-radius:20px;max-width:680px;width:100%;
+  max-height:90vh;overflow-y:auto;padding:24px;box-shadow:var(--shadow-lg);
+  border:1px solid var(--line);
+}
+.modal-head{
+  display:flex;align-items:flex-start;justify-content:space-between;gap:12px;
+  margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid var(--line);
+}
+.modal-close{
+  border:0;background:var(--surface);width:34px;height:34px;border-radius:50%;
+  font-size:18px;font-weight:700;color:var(--ink2);flex-shrink:0;
+}
+.modal-close:hover{background:var(--surface2);color:var(--ink)}
+.modal textarea{
+  width:100%;min-height:300px;padding:14px;border-radius:12px;border:1.5px solid var(--line-strong);
+  background:var(--bg);font-size:15px;line-height:1.75;resize:vertical;
+}
+.modal-actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:14px}
+
+/* ---------- Toast ---------- */
+.toast-wrap{
+  position:fixed;bottom:22px;left:50%;transform:translateX(-50%);z-index:140;
+  display:flex;flex-direction:column;align-items:center;gap:8px;pointer-events:none;
+  width:calc(100% - 32px);max-width:460px;
+}
+.toast{
+  pointer-events:auto;
+  background:var(--obsidian);color:var(--on-dark);
+  padding:11px 16px;border-radius:12px;font-size:14.5px;font-weight:700;
+  box-shadow:0 16px 36px -12px rgba(28,20,16,.45);
+  display:flex;align-items:center;gap:10px;justify-content:space-between;width:100%;
+  border:1px solid rgba(241,196,104,.35);
+  animation:toastUp .25s var(--ease);
+}
+.toast button{
+  background:var(--brass-soft);color:var(--obsidian);border:0;border-radius:8px;
+  padding:5px 10px;font-size:12.5px;font-weight:900;white-space:nowrap;
+}
+@keyframes toastUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+/* ---------- Reveal (subtle IntersectionObserver) ---------- */
+.reveal{opacity:0;transform:translateY(14px);transition:opacity .5s var(--ease),transform .5s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+
+/* ---------- Footer ---------- */
+footer{
+  border-top:1px solid var(--line);background:var(--surface);
+  padding:26px 0;color:var(--ink2);font-size:13.5px;text-align:center;
+}
+footer a{font-weight:700}
+
+/* ---------- Responsive ---------- */
+@media (max-width:1080px){
+  .cards-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .flow-strip{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .stat-row{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media (max-width:860px){
+  .hero .wrap,.gen-grid,.invite-banner,.tips-grid,.link-card-grid,.backup-grid{grid-template-columns:1fr}
+  .script-switch{grid-template-columns:1fr}
+  .search-row{grid-template-columns:1fr 1fr}
+  .search-input-wrap{grid-column:1/-1}
+  .topbar .wrap{flex-wrap:wrap;padding:10px 16px 8px;gap:8px 12px;min-height:auto}
+  .brand{min-width:0;flex:1 1 auto}
+  .brand .b-text{min-width:0}
+  .brand .b-text strong{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .topbar-actions{margin-left:auto;flex-shrink:0}
+  .tabs{order:3;flex:0 0 100%;width:100%;padding:2px 0 2px;border-top:1px solid rgba(31,24,20,.07);gap:6px}
+}
+@media (max-width:600px){
+  .wrap{padding:0 14px}
+  .cards-grid{grid-template-columns:1fr}
+  .flow-strip{grid-template-columns:1fr}
+  .stat-row{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .search-row{grid-template-columns:1fr}
+  .hero{padding:30px 0 28px}
+  .hero h1{font-size:26px}
+  .panel{padding:15px}
+  .script-card{padding:17px}
+  .script-body{padding:14px 15px;font-size:15px}
+  .brand .b-text small{display:none}
+  .tab{padding:7px 12px;font-size:13.5px}
+  .present-btn{padding:6px 11px;font-size:12.5px}
+  .modal{padding:18px}
+  .p-foot{flex-wrap:wrap}
+  .kpi-grid{grid-template-columns:repeat(2,1fr)}
+}
+
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<div class="progress-rail"><i id="topProgress"></i></div>
+
+<header class="topbar" id="topbar">
+  <div class="wrap">
+    <a href="#roster" class="brand" data-go="roster">
+      <b>天</b>
+      <span class="b-text">
+        <strong>顧問師天團・品牌頁 SOP</strong>
+        <small>175 位一鍵通知授權 ＆ 主動回填工具</small>
+      </span>
+    </a>
+    <nav class="tabs" role="tablist" aria-label="功能分頁">
+      <button class="tab" role="tab" data-tab="roster" aria-selected="true">夥伴名單一鍵發</button>
+      <button class="tab" role="tab" data-tab="scripts" aria-selected="false">三款話術總覽</button>
+      <button class="tab" role="tab" data-tab="invite" aria-selected="false">主動邀請回填</button>
+      <button class="tab" role="tab" data-tab="backup" aria-selected="false">記錄與交接</button>
+    </nav>
+    <div class="topbar-actions">
+      <button class="present-btn" id="presentBtn" aria-pressed="false" title="放大字體方便開會或手機閱讀">大字模式</button>
+    </div>
+  </div>
+</header>
+
+<!-- ==================== VIEW 1: ROSTER ==================== -->
+<section class="view on" id="view-roster" role="tabpanel">
+  <div class="hero">
+    <div class="wrap">
+      <div>
+        <span class="eyebrow">暖陽合作標準作業・大樹教練 ＆ 佩佩老師專用</span>
+        <h1>顧問師天團<br><em>個人品牌頁通知授權</em> SOP</h1>
+        <p class="hero-lead">175 位真實夥伴的姓名、專屬個人品牌頁與「顧問師天團・人才軍火庫」總覽連結都已自動拼好。點一下複製就能貼到 LINE，發送狀態自動存在這台裝置。</p>
+        <div class="hero-ctas">
+          <a class="btn btn-gold" href="https://event.bymyway.com/curated/skyteam/" target="_blank" rel="noopener">打開人才軍火庫總覽 ↗</a>
+          <button class="btn btn-ghost-dark" type="button" data-go="invite">邀請新夥伴主動回填</button>
+          <button class="btn btn-ghost-dark" type="button" id="openCustomGenBtn">臨時自訂姓名與網址</button>
+        </div>
+      </div>
+      <div class="kpi-panel" aria-live="polite">
+        <div class="kpi-title">
+          <span>目前追蹤進度（自動記憶）</span>
+          <span id="heroPct">0% 已聯絡</span>
+        </div>
+        <div class="kpi-grid">
+          <div class="kpi"><span class="num" id="kpiTotal">175</span><span class="lbl">夥伴總人數</span></div>
+          <div class="kpi"><span class="num pending" id="kpiPending">175</span><span class="lbl">待通知（還沒問）</span></div>
+          <div class="kpi"><span class="num sent" id="kpiSent">0</span><span class="lbl">已發送（等待回覆）</span></div>
+          <div class="kpi"><span class="num ok" id="kpiOk">0</span><span class="lbl">已授權 OK</span></div>
+        </div>
+        <div class="hero-bar-wrap">
+          <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap">
+            <span>🟢 已授權 <b id="barOkTxt">0</b></span>
+            <span>🔵 已發送 <b id="barSentTxt">0</b></span>
+            <span>🟡 需修改 <b id="barEditTxt">0</b></span>
+            <span>🔴 已下架 <b id="barOffTxt">0</b></span>
+          </div>
+          <div class="hero-bar-track" aria-hidden="true">
+            <span class="hb-ok" id="barOk" style="width:0%"></span>
+            <span class="hb-sent" id="barSent" style="width:0%"></span>
+            <span class="hb-edit" id="barEdit" style="width:0%"></span>
+            <span class="hb-off" id="barOff" style="width:0%"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <main class="section">
+    <div class="wrap">
+      <!-- Step 1: Script Selector -->
+      <div class="panel reveal">
+        <div class="panel-step">
+          <div class="step-label"><span class="step-badge">1</span> 先選這次要用的話術版本</div>
+          <button class="btn btn-soft btn-sm" type="button" data-go="scripts">看三款完整比較與接話撇步</button>
+        </div>
+        <div class="script-switch" role="radiogroup" aria-label="選擇話術版本">
+          <button type="button" class="sw-card active" data-script="coach_a" aria-pressed="true">
+            <span class="sw-check">✓</span>
+            <span class="sw-tag">稿一 A｜大樹教練親發</span>
+            <h3>一般已深聊夥伴／顧問</h3>
+            <p>帶出「不讓實力派被埋沒」初心，附個人頁與總覽連結，請對方過目回 OK。</p>
+          </button>
+          <button type="button" class="sw-card" data-script="coach_b" aria-pressed="false">
+            <span class="sw-check">✓</span>
+            <span class="sw-tag">稿一 B｜大樹教練親發</span>
+            <h3>已離會老夥伴</h3>
+            <p>溫柔致敬舊情誼，不強求回會、純粹幫忙曝光，語氣輕鬆無壓力。</p>
+          </button>
+          <button type="button" class="sw-card" data-script="peipei" aria-pressed="false">
+            <span class="sw-check">✓</span>
+            <span class="sw-tag">稿二｜佩佩老師專用</span>
+            <h3>大師級／顧問級人物</h3>
+            <p>高規格尊榮口吻，強調年輕人少踩坑，明言不合適立即刪除、尊重至上。</p>
+          </button>
+        </div>
+        <div class="tpl-editor-toggle">
+          <span>所有卡片按鈕會自動帶入上方選中的版本，並自動填入「對方姓名＋個人品牌頁＋人才軍火庫總覽連結」。</span>
+          <button class="btn btn-outline btn-sm" type="button" id="toggleTplEditor">微調目前公版文案</button>
+        </div>
+        <div class="tpl-editor-box" id="tplEditorBox">
+          <label for="tplEditorArea" style="display:block;font-weight:700;font-size:14px;margin-bottom:6px">
+            編輯「<span id="tplEditorLabel">稿一 A｜一般已深聊夥伴／顧問</span>」公版（改動會自動存在這台裝置）
+          </label>
+          <textarea id="tplEditorArea"></textarea>
+          <div class="tpl-hint">可用自動替換標記：<code>{姓名}</code> 會換成對方姓名、<code>{個人頁面網址}</code> 會換成專屬網址（建議保留總覽網址 <code>https://event.bymyway.com/curated/skyteam/</code>）。</div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button class="btn btn-outline btn-sm" type="button" id="resetTplBtn">恢復這一款的原始定稿</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 2: Filter & Search -->
+      <div class="panel reveal">
+        <div class="panel-step">
+          <div class="step-label"><span class="step-badge">2</span> 挑選名單分類或直接搜尋姓名</div>
+          <div style="display:flex;gap:7px;flex-wrap:wrap">
+            <button class="btn btn-soft btn-sm" type="button" id="quickExportBtn">匯出備份</button>
+            <button class="btn btn-soft btn-sm" type="button" id="quickImportBtn">匯入備份</button>
+            <input type="file" id="importFileInput" accept=".json,application/json" hidden>
+          </div>
+        </div>
+        <div class="filters">
+          <div class="filter-row" id="groupFilters" aria-label="分類篩選">
+            <button type="button" class="chip active" data-group="all">全部 <span class="cnt" id="cnt-all">175</span></button>
+            <button type="button" class="chip" data-group="core">核心隊員 <span class="cnt" id="cnt-core">10</span></button>
+            <button type="button" class="chip" data-group="gov">政府標案 <span class="cnt" id="cnt-gov">10</span></button>
+            <button type="button" class="chip star" data-group="star">★ 熟顧問師 <span class="cnt" id="cnt-star">0</span></button>
+            <button type="button" class="chip" data-group="skyteam">顧問師天團 <span class="cnt" id="cnt-skyteam">70</span></button>
+            <button type="button" class="chip" data-group="partner">合作夥伴 <span class="cnt" id="cnt-partner">95</span></button>
+          </div>
+          <div class="filter-row" id="statusFilters" aria-label="狀態篩選">
+            <button type="button" class="chip active" data-status="all">全部狀態</button>
+            <button type="button" class="chip st-pending" data-status="pending">只看還沒問 <span class="cnt" id="sc-pending">175</span></button>
+            <button type="button" class="chip st-sent" data-status="sent">已發送 <span class="cnt" id="sc-sent">0</span></button>
+            <button type="button" class="chip st-ok" data-status="ok">已授權 OK <span class="cnt" id="sc-ok">0</span></button>
+            <button type="button" class="chip st-edit" data-status="edit">需修改 <span class="cnt" id="sc-edit">0</span></button>
+            <button type="button" class="chip st-off" data-status="off">已下架 <span class="cnt" id="sc-off">0</span></button>
+          </div>
+          <div class="search-row">
+            <div class="search-input-wrap">
+              <span class="search-ico" aria-hidden="true">🔍</span>
+              <input type="search" id="searchInput" placeholder="搜尋姓名、頭銜、專業領域（例：劉品辰、陳芊諾、補助、行銷）" aria-label="搜尋夥伴">
+              <button type="button" class="search-clear" id="searchClear" aria-label="清除搜尋">✕</button>
+            </div>
+            <select id="domainFilter" class="select-field" aria-label="依七大領域篩選">
+              <option value="all">全部領域（7 大類）</option>
+            </select>
+            <select id="sortOrder" class="select-field" aria-label="排序方式">
+              <option value="default">預設順序（含最新 174–175）</option>
+              <option value="newest">最新加入優先（陳芊諾／劉品辰）</option>
+              <option value="pending_first">還沒問的排最前面</option>
+              <option value="star_first">★ 熟顧問師排最前面</option>
+            </select>
+            <button type="button" class="btn btn-outline btn-sm" id="resetFiltersBtn">重設篩選</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="result-meta">
+        <span>目前顯示 <strong id="visibleCount">175</strong> / 175 位夥伴｜目前套用話術：<strong id="activeScriptName">稿一 A｜一般已深聊夥伴／顧問</strong></span>
+        <span style="font-size:12.5px;color:var(--ink3)">小技巧：點卡片右上角的「☆」就能把常聯繫的夥伴加進「★ 熟顧問師」清單。</span>
+      </div>
+
+      <div class="cards-grid" id="cardsGrid" aria-live="polite"></div>
+    </div>
+  </main>
+</section>
+
+<!-- ==================== VIEW 2: SCRIPTS OVERVIEW ==================== -->
+<section class="view" id="view-scripts" role="tabpanel">
+  <main class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <h2>三款定稿話術總覽 ＆ 接話心法</h2>
+          <p>保留大樹教練親改原味語氣（已修細微錯字並自然帶入個人品牌頁與總覽連結），可一鍵複製公版或直接切回名單套用。</p>
+        </div>
+        <button class="btn btn-primary" type="button" data-go="roster">回 175 位名單一鍵發 →</button>
+      </div>
+
+      <!-- Flow Strip -->
+      <div class="panel reveal" style="margin-bottom:22px">
+        <h3 style="font-size:19px;margin-bottom:4px">五階段授權與下架 SOP</h3>
+        <p style="font-size:14px;color:var(--ink2);margin:0">對品牌的尊重，是我們跟外面亂抄資料最大的差別。</p>
+        <div class="flow-strip">
+          <div class="flow-step"><div class="fs-no">STEP 01｜待通知</div><h4>選定版本</h4><p>一般深聊選稿一 A、離會老友選稿一 B、重量級大師交給佩佩老師用稿二。</p></div>
+          <div class="flow-step"><div class="fs-no">STEP 02｜已發送</div><h4>一鍵貼 LINE</h4><p>複製專屬訊息貼給對方，把卡片切到「已發送」避免重複打擾。</p></div>
+          <div class="flow-step"><div class="fs-no">STEP 03｜已授權 OK</div><h4>安心曝光</h4><p>對方回覆 OK 或說喜歡，立刻標為「已授權 OK」，放心留著替他引薦曝光。</p></div>
+          <div class="flow-step"><div class="fs-no">STEP 04｜需修改</div><h4>記下微調</h4><p>對方有想改的照片或文字，先謝謝他過目，記進卡片備註並請團隊更新。</p></div>
+          <div class="flow-step"><div class="fs-no">STEP 05｜已下架</div><h4>立刻撤除</h4><p>若對方希望暫不公開，絕不強求，立即撤下網頁並標記「已下架」。</p></div>
+        </div>
+      </div>
+
+      <!-- Three scripts rendered dynamically -->
+      <div id="scriptOverviewList"></div>
+
+      <!-- Peipei tips -->
+      <div class="panel reveal">
+        <h3 style="font-size:21px;margin-bottom:6px">佩佩老師接話小撇步（大師級／顧問級專用）</h3>
+        <p style="font-size:14.5px;color:var(--ink2);margin:0">高價值前輩最在意「被尊重」與「主導權在自己手上」，掌握這四個細節回覆率最高：</p>
+        <div class="tips-grid">
+          <div class="tip-box">
+            <h4>1. 先給總覽頁面，讓對方看見「同溫層水準」</h4>
+            <p>話術裡同時附上個人頁與 <b>skyteam 總覽</b>，讓前輩一看就知道自己是與 175 位各領域實力派並肩，感到與有榮焉，而不是被隨便放上陌生網頁。</p>
+          </div>
+          <div class="tip-box">
+            <h4>2. 開門見山說「不合適立刻刪除」</h4>
+            <p>把決定權 100% 交回對方手上，零壓力、零綁架。反而會讓前輩覺得我們團隊正派、講規矩，大幅提升回覆「OK」的意願。</p>
+          </div>
+          <div class="tip-box">
+            <h4>3. 遇到想修改，順手邀他補資料</h4>
+            <p>若前輩回「照片想換一張」或「想補新頭銜」，馬上接一句：「太好了！我傳一個 5 分鐘表單給您，您填好我們立刻幫您換到最新最帥的版本」並貼上主動回填連結。</p>
+          </div>
+          <div class="tip-box">
+            <h4>4. 回 OK 後，趁熱補一句暖心互動</h4>
+            <p>「謝謝老師信任！之後如果有想幫哪位朋友找合作或需要推廣什麼活動，隨時跟教練或我說一聲，我們一起互相幫襯！」把一次通知變成長期關係。</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Custom Generator -->
+      <div class="panel reveal" id="customGenSection">
+        <div class="panel-step">
+          <div class="step-label"><span class="step-badge">＋</span> 臨時自訂任意新姓名與網址即時生成器</div>
+          <span style="font-size:13px;color:var(--ink3)">不在 175 位名單內也沒關係，輸入就能秒生成（自動記憶上次輸入）</span>
+        </div>
+        <div class="gen-grid">
+          <div>
+            <div class="field">
+              <label for="genScript">選擇話術版本</label>
+              <select id="genScript">
+                <option value="coach_a">稿一 A｜大樹教練親發（一般已深聊夥伴／顧問）</option>
+                <option value="coach_b">稿一 B｜大樹教練親發（已離會老夥伴）</option>
+                <option value="peipei">稿二｜佩佩老師專用（大師級／顧問級人物）</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="genName">對方姓名／稱呼</label>
+              <input type="text" id="genName" placeholder="例：陳總、林老師、王小明">
+            </div>
+            <div class="field">
+              <label for="genUrl">對方的個人品牌頁網址</label>
+              <input type="url" id="genUrl" placeholder="https://event.bymyway.com/curated/...">
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              <button type="button" class="btn btn-primary" id="genCopyBtn">一鍵複製這段 LINE 訊息</button>
+              <button type="button" class="btn btn-soft" id="genClearBtn">清除</button>
+            </div>
+          </div>
+          <div>
+            <div class="field">
+              <label for="genPreview">即時預覽（也可直接微調後複製）</label>
+              <textarea id="genPreview"></textarea>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+</section>
+
+<!-- ==================== VIEW 3: SELF-INVITE ==================== -->
+<section class="view" id="view-invite" role="tabpanel">
+  <main class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <h2>邀請新夥伴「主動回填資料」專區</h2>
+          <p>對方親自填表送照片、故事與連結過來，我們幫他免費製作個人品牌頁 100% 名正言順、零授權疑慮！</p>
+        </div>
+      </div>
+
+      <div class="invite-banner reveal">
+        <div>
+          <span class="badge gov" style="margin-bottom:8px;display:inline-block">為什麼以後優先用「主動回填」？</span>
+          <h3 style="font-size:24px;margin-bottom:8px">讓對方主動把舞台交給我們，而不是猜測公開資料</h3>
+          <p style="font-size:15px;color:var(--ink2);margin:0">既有的 175 位夥伴，我們用「夥伴名單一鍵發」禮貌通知過目授權；接下來認識的每一位新朋友、講師、贊助商，直接貼下面任一段話術請他花 5 分鐘填表，照片更好看、經歷更精準，做起來也完全正大光明！</p>
+        </div>
+        <div style="background:rgba(255,255,255,.78);border-radius:14px;padding:16px;border:1px solid #e2c89c">
+          <div style="font-size:13px;font-weight:700;color:var(--ink2);margin-bottom:8px">選填稱呼（自動帶入以下全部邀請話術）</div>
+          <input type="text" id="inviteNameInput" placeholder="例：張老師、王經理（留空顯示「您」）" style="width:100%;padding:10px 12px;border-radius:10px;border:1.5px solid #d7be92;background:#fff;font-size:15px">
+          <div style="font-size:12px;color:var(--ink3);margin-top:6px">會同時帶入「登錄表單網址」＋「skyteam 總覽網址」</div>
+        </div>
+      </div>
+
+      <div class="link-card-grid reveal">
+        <div class="link-card">
+          <span class="lc-tag">主力推薦・個人品牌頁專用</span>
+          <h3>夥伴資料登錄（填一次，打造專屬品牌頁）</h3>
+          <p>約 5 分鐘、手機就能填，含照片、一句話介紹、專長與故事；填完會拿到專屬修改連結，以後想改隨時改。</p>
+          <div class="lc-url">https://event.bymyway.com/r/partner</div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:4px">
+            <a class="btn btn-primary btn-sm" href="https://event.bymyway.com/r/partner" target="_blank" rel="noopener">打開表單看看 ↗</a>
+            <button type="button" class="btn btn-outline btn-sm" data-copy-raw="https://event.bymyway.com/r/partner">只複製連結</button>
+          </div>
+        </div>
+        <div class="link-card">
+          <span class="lc-tag alt">活動講師／工作人員／贊助商專用</span>
+          <h3>活動夥伴資料登錄（三種身分一張表）</h3>
+          <p>適合即將來演講、協助場控攝影或贊助資源的新夥伴，選身分自動展開專屬欄位，做完活動也能銜接進軍火庫。</p>
+          <div class="lc-url">https://event.bymyway.com/curated/event-partner-join/</div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:4px">
+            <a class="btn btn-outline btn-sm" href="https://event.bymyway.com/curated/event-partner-join/" target="_blank" rel="noopener">打開表單看看 ↗</a>
+            <button type="button" class="btn btn-outline btn-sm" data-copy-raw="https://event.bymyway.com/curated/event-partner-join/">只複製連結</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="inviteScriptsList"></div>
+    </div>
+  </main>
+</section>
+
+<!-- ==================== VIEW 4: BACKUP ==================== -->
+<section class="view" id="view-backup" role="tabpanel">
+  <main class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <h2>發送記錄總覽與備份交接</h2>
+          <p>所有狀態、★ 熟顧問標記、個人備註與公版微調都自動保存在這台裝置的瀏覽器（localStorage）中。</p>
+        </div>
+      </div>
+
+      <div class="stat-row reveal">
+        <div class="stat-box"><b id="st-total">175</b><span>總夥伴數</span></div>
+        <div class="stat-box"><b id="st-pending" style="color:var(--accent)">175</b><span>待通知</span></div>
+        <div class="stat-box"><b id="st-sent" style="color:var(--st-sent-fg)">0</b><span>已發送</span></div>
+        <div class="stat-box"><b id="st-ok" style="color:var(--st-ok-fg)">0</b><span>已授權 OK</span></div>
+        <div class="stat-box"><b id="st-edit" style="color:var(--st-edit-fg)">0</b><span>需修改</span></div>
+        <div class="stat-box"><b id="st-off" style="color:var(--st-off-fg)">0</b><span>已下架</span></div>
+      </div>
+
+      <div class="backup-grid reveal">
+        <div class="panel" style="margin-bottom:0">
+          <h3 style="font-size:20px;margin-bottom:6px">跨裝置同步（匯出 ／ 匯入）</h3>
+          <p style="font-size:14.5px;color:var(--ink2)">換電腦（Mac ⇄ 聯想 ⇄ 手機）或交給佩佩老師接力發送時，先按「匯出備份檔」存成 .json 檔，對方再按「匯入還原」即可無縫接手！</p>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px">
+            <button type="button" class="btn btn-primary" id="backupExportBtn">下載 JSON 備份檔</button>
+            <button type="button" class="btn btn-outline" id="backupImportBtn">匯入備份檔還原</button>
+          </div>
+          <p id="lastUpdatedInfo" style="font-size:12.5px;color:var(--ink3);margin:12px 0 0">尚未有發送異動紀錄。</p>
+        </div>
+
+        <div class="panel" style="margin-bottom:0">
+          <h3 style="font-size:20px;margin-bottom:6px">一鍵回報進度摘要</h3>
+          <p style="font-size:14.5px;color:var(--ink2)">想在 LINE 群組快速同步進度給教練或佩佩老師？按一下就複製精簡戰報。</p>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px">
+            <button type="button" class="btn btn-outline" id="copySummaryBtn">複製文字進度戰報</button>
+            <button type="button" class="btn btn-danger" id="resetAllBtn">清空並重設紀錄</button>
+          </div>
+          <div style="font-size:12.5px;color:var(--ink3);margin-top:12px">
+            ※ 隱私安心說明：本頁只記憶您的發送狀態與備註於您的瀏覽器本機，不會把資料上傳到外部伺服器。
+          </div>
+        </div>
+      </div>
+
+      <div class="panel reveal" style="margin-top:18px">
+        <h3 style="font-size:19px;margin-bottom:8px">目前「需修改」與「已下架」名單快速檢視</h3>
+        <div id="actionNeededList" style="font-size:14.5px;color:var(--ink2)">目前沒有需要修改或已下架的夥伴。</div>
+      </div>
+    </div>
+  </main>
+</section>
+
+<!-- ==================== MODAL: PREVIEW / EDIT PER PERSON ==================== -->
+<div class="modal-backdrop" id="msgModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div class="modal">
+    <div class="modal-head">
+      <div>
+        <h3 id="modalTitle" style="font-size:21px">預覽與微調專屬訊息</h3>
+        <div id="modalSub" style="font-size:13.5px;color:var(--ink2);margin-top:3px"></div>
+      </div>
+      <button type="button" class="modal-close" id="modalCloseBtn" aria-label="關閉">✕</button>
+    </div>
+    <div class="field">
+      <label for="modalScriptSwitch">切換這一位要套用的話術版本</label>
+      <select id="modalScriptSwitch">
+        <option value="coach_a">稿一 A｜大樹教練親發（一般已深聊夥伴／顧問）</option>
+        <option value="coach_b">稿一 B｜大樹教練親發（已離會老夥伴）</option>
+        <option value="peipei">稿二｜佩佩老師專用（大師級／顧問級人物）</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="modalMsgArea">專屬訊息內容（可直接改成「陳哥您好」「Diane 您好」再複製）</label>
+      <textarea id="modalMsgArea"></textarea>
+    </div>
+    <div class="field">
+      <label for="modalNoteInput">內部備註（自動記憶在這台裝置，例如：12/26 已傳 LINE／想換大頭照）</label>
+      <input type="text" id="modalNoteInput" placeholder="選填，只有這台裝置看得到">
+    </div>
+    <div class="modal-actions">
+      <button type="button" class="btn btn-primary" id="modalCopyMarkBtn">複製並標記「已發送」</button>
+      <button type="button" class="btn btn-outline" id="modalCopyOnlyBtn">只複製文案</button>
+      <a class="btn btn-soft" id="modalOpenPage" href="#" target="_blank" rel="noopener">看他的個人頁 ↗</a>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== MODAL: CONFIRM RESET ==================== -->
+<div class="modal-backdrop" id="confirmModal" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
+  <div class="modal" style="max-width:440px">
+    <div class="modal-head">
+      <h3 id="confirmTitle" style="font-size:20px">確定要重設全部紀錄嗎？</h3>
+      <button type="button" class="modal-close" id="confirmCloseBtn" aria-label="關閉">✕</button>
+    </div>
+    <p style="color:var(--ink2);font-size:15px">這會清除這台裝置上所有 175 位夥伴的發送狀態、★ 熟顧問標記、備註與公版微調，恢復成初始空白狀態。建議先下載 JSON 備份檔再重設。</p>
+    <div class="modal-actions">
+      <button type="button" class="btn btn-danger" id="confirmYesBtn">確定清空重設</button>
+      <button type="button" class="btn btn-outline" id="confirmCancelBtn">先取消</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast-wrap" id="toastWrap" aria-live="polite"></div>
+
+<footer>
+  <div class="wrap">
+    顧問師天團・個人品牌頁通知授權與主動邀請 SOP ｜ 
+    <a href="https://event.bymyway.com/curated/skyteam/" target="_blank" rel="noopener">人才軍火庫總覽</a> · 
+    <a href="https://event.bymyway.com/r/partner" target="_blank" rel="noopener">夥伴資料登錄表</a> · 
+    <a href="https://event.bymyway.com/curated/event-partner-join/" target="_blank" rel="noopener">活動夥伴登錄表</a>
+  </div>
+</footer>
+
+<script>
+const STORAGE_KEY = "skyteam-outreach-sop-v1";
+const SKYTEAM_URL = "https://event.bymyway.com/curated/skyteam/";
+const PARTNER_FORM_URL = "https://event.bymyway.com/r/partner";
+const EVENT_PARTNER_URL = "https://event.bymyway.com/curated/event-partner-join/";
+
+const PEOPLE = [{"k":"li-meifen","idx":1,"n":"李美芬","id":"合作夥伴","c":"政府補助顧問","g":"政府資源與協會","t":"政府與企業間最堅實的橋樑","co":"可合作政府補助／資源媒合與企業申請輔導引薦（政府與企業間最堅實的橋樑）","u":"https://event.bymyway.com/curated/li-meifen/","p":"images/people/p001.webp","gov":"政府與企業間的橋樑，補助資源媒合"},{"k":"wang-tong","idx":2,"n":"王彤","id":"合作夥伴","c":"政府補助顧問","g":"政府資源與協會","t":"雲智永續發展顧問專案經理・政府補助 × AI 落地陪跑","co":"協助近百間中小企業參與政府補助計畫，政府補助申請與 AI 工具導入引薦","u":"https://event.bymyway.com/curated/wang-tong/","p":"images/people/p002.webp"},{"k":"vicky-chung","idx":3,"n":"鍾小惠 Vicky","id":"顧問師天團","c":"政府補助顧問","g":"政府資源與協會","t":"台中市數位知識經濟協會 秘書長","co":"可合作政府補助／資源媒合與企業申請輔導引薦（台中市數位知識經濟協會 秘書長）","u":"https://event.bymyway.com/curated/vicky-chung/","p":"images/people/p003.webp","gov":"20 年以上政府補助申請經驗"},{"k":"zhang-jiaren","idx":4,"n":"張嘉仁顧問","id":"顧問師天團","c":"政府補助顧問","g":"政府資源與協會","t":"iSquare 愛斯奎科技管理顧問工作室","co":"科技管理顧問與企業經營諮詢","u":"https://event.bymyway.com/curated/zhang-jiaren/","p":"images/people/p004.webp","gov":"30 年研發創新與補助計畫輔導"},{"k":"li-wen-cai","idx":5,"n":"李文財","id":"顧問師天團","c":"政府補助顧問","g":"政府資源與協會","t":"點亮青年創業的高雄青創推手","co":"青年創業輔導與創業資源串接","u":"https://event.bymyway.com/curated/li-wen-cai/","p":"images/people/p005.webp","gov":"高雄青年創業輔導與資源串接"},{"k":"lee-chungmin","idx":6,"n":"李中閔","id":"核心隊員","c":"政府補助顧問","g":"政府資源與協會","t":"高雄市長明商圈總幹事・高雄市職能發展協會常務理事","co":"商圈與協會運作、AI 影音講座合作","u":"https://event.bymyway.com/curated/lee-chungmin/","p":"images/people/p006.webp","gov":"高雄商圈總幹事、職能發展協會"},{"k":"xu-jiacheng-muse","idx":7,"n":"徐嘉成","id":"顧問師天團","c":"政府補助顧問","g":"政府資源與協會","t":"舜晉股份有限公司負責人兼執行長","co":"AI青年議事與地方創生合作","u":"https://event.bymyway.com/curated/xu-jiacheng-muse/","p":"images/people/p007.webp","gov":"臺中市青年諮詢委員會組長"},{"k":"wu-juncheng-muse","idx":8,"n":"吳俊誠","id":"顧問師天團","c":"商圈・產業協會","g":"政府資源與協會","t":"全美戲院經理・赤嵌朋派商圈創會理事長","co":"可合作協會資源串聯與活動引薦（全美戲院經理・赤嵌朋派創會理事長）","u":"https://event.bymyway.com/curated/wu-juncheng-muse/","p":"images/people/p008.webp"},{"k":"zhou-ruiqi","idx":9,"n":"周睿麒","id":"顧問師天團","c":"商圈・產業協會","g":"政府資源與協會","t":"永樂市場資深布商・永樂商圈發展協會創會理事長・布思綠創辦人","co":"商圈發展協會串接與布料產業合作","u":"https://event.bymyway.com/curated/zhou-ruiqi/","p":"images/people/p009.webp"},{"k":"zhaoxian","idx":10,"n":"賴昭賢","id":"顧問師天團","c":"商圈・產業協會","g":"政府資源與協會","t":"高雄臨海產業園區廠商協進會 理事長・永覲工業股份有限公司 董事長","co":"產業園區廠商協會串接與工業企業合作","u":"https://event.bymyway.com/curated/zhaoxian/","p":"images/people/p010.webp"},{"k":"lin-jiayu","idx":11,"n":"林家羽","id":"顧問師天團","c":"商圈・產業協會","g":"政府資源與協會","t":"中華新媒體影音發展協會秘書長","co":"可合作協會資源串聯與活動引薦（中華新媒體影音發展協會秘書長）","u":"https://event.bymyway.com/curated/lin-jiayu/","p":"images/people/p011.webp"},{"k":"shi-zheng-yi","idx":12,"n":"施正益","id":"合作夥伴","c":"商圈・產業協會","g":"政府資源與協會","t":"第 10 級 Google 在地嚮導・彰化網購職業工會理事長","co":"與施正益的專業互補合作、互相引薦客戶","u":"https://event.bymyway.com/curated/shi-zheng-yi/","p":"images/people/p012.webp"},{"k":"peng-yijia","idx":13,"n":"彭益家","id":"合作夥伴","c":"商圈・產業協會","g":"政府資源與協會","t":"合作夥伴・大台南南區","co":"合作夥伴・引薦合作","u":"https://event.bymyway.com/curated/peng-yijia/","p":"images/people/p013.webp"},{"k":"claire-zhengui","idx":14,"n":"Claire","id":"合作夥伴","c":"商圈・產業協會","g":"政府資源與協會","t":"合作夥伴・大台南南區","co":"合作夥伴・引薦合作","u":"https://event.bymyway.com/curated/claire-zhengui/","p":"images/people/p014.webp"},{"k":"yang-xiaoxi","idx":15,"n":"楊曉熹博士","id":"顧問師天團","c":"公益・社團・信仰","g":"政府資源與協會","t":"從實驗室、職場到禾場的牧者","co":"教會與社群關懷資源串接","u":"https://event.bymyway.com/curated/yang-xiaoxi/","p":"images/people/p015.webp"},{"k":"zhong-junrong","idx":16,"n":"鍾俊榮長老","id":"顧問師天團","c":"公益・社團・信仰","g":"政府資源與協會","t":"從長樂村出發的利他人生","co":"教會與利他社群人脈串接","u":"https://event.bymyway.com/curated/zhong-junrong/","p":"images/people/p016.webp"},{"k":"chen-junhong-muse","idx":17,"n":"陳俊宏","id":"顧問師天團","c":"公益・社團・信仰","g":"政府資源與協會","t":"大臺南生命線協會理事長","co":"生命線公益與心理支持資源連結","u":"https://event.bymyway.com/curated/chen-junhong-muse/","p":"images/people/p017.webp"},{"k":"ruifeng","idx":18,"n":"何瑞峰牧師","id":"合作夥伴","c":"公益・社團・信仰","g":"政府資源與協會","t":"德生堂教會牧師・福音公益推動者","co":"公益慈善、社區關懷與協會資源串接","u":"https://event.bymyway.com/curated/ruifeng/","p":"images/people/p018.webp"},{"k":"xiaonan","idx":19,"n":"邱南寅","id":"顧問師天團","c":"公益・社團・信仰","g":"政府資源與協會","t":"龍益宗教文物 — 一面牌位，一部家族的故事","co":"可合作專業服務轉介與企業客戶引薦（龍益宗教文物 — 一面牌位，一部家族的故事）","u":"https://event.bymyway.com/curated/xiaonan/","p":"images/people/p019.webp"},{"k":"xue-dimin","idx":20,"n":"薛德民 Seven","id":"顧問師天團","c":"公益・社團・信仰","g":"政府資源與協會","t":"金門扶輪社第29屆社長","co":"扶輪社人脈與公益社群串接","u":"https://event.bymyway.com/curated/xue-dimin/","p":"images/people/p020.webp"},{"k":"helen","idx":21,"n":"鄒祥星 CP Helen","id":"顧問師天團","c":"公益・社團・信仰","g":"政府資源與協會","t":"亞勃華騰國際商業董事長・竹夢扶輪社創社社長","co":"扶輪社與國際商業人脈串接","u":"https://event.bymyway.com/curated/helen/","p":"images/people/p021.webp"},{"k":"kunting","idx":22,"n":"鄒昆廷","id":"核心隊員","c":"企業 AI 導入","g":"AI 與科技","t":"朋昶數位科技總監・企業 AI 導入顧問","co":"企業 AI 導入、ERP／CRM 與數位轉型顧問","u":"https://event.bymyway.com/curated/kunting/","p":"images/people/p022.webp"},{"k":"wangyu","idx":23,"n":"王鈺","id":"顧問師天團","c":"企業 AI 導入","g":"AI 與科技","t":"新局藍圖 AI 商業架構師｜AI 獲客・銷售轉化・自動化・降本增效","co":"可合作AI導入、數位轉型專案與企業內訓引薦（新局藍圖 AI 商業架構師｜AI 獲客・銷售轉化・自動化・降本增效）","u":"https://event.bymyway.com/curated/wangyu/","p":"images/people/p023.webp"},{"k":"wang-junfu","idx":24,"n":"王俊甫","id":"合作夥伴","c":"企業 AI 導入","g":"AI 與科技","t":"AI 與數位轉型・萬加 ONE+ 智能 AI 系統平台","co":"可合作AI導入、數位轉型專案與企業內訓引薦（AI 與數位轉型・萬加 ONE+ 智能 AI 系統平台）","u":"https://event.bymyway.com/curated/wang-junfu/","p":"images/people/p024.webp"},{"k":"scott-dr","idx":25,"n":"曾志雄博士","id":"顧問師天團","c":"企業 AI 導入","g":"AI 與科技","t":"傑飛特科技創辦人・成大資工博士","co":"科技研發與 AI 技術導入諮詢","u":"https://event.bymyway.com/curated/scott-dr/","p":"images/people/p025.webp","gov":"成大資工博士、科技研發導入"},{"k":"liu-huihua","idx":26,"n":"劉惠華 博士","id":"顧問師天團","c":"企業 AI 導入","g":"AI 與科技","t":"從茶席到雲端 — AI 創新應用專家","co":"可合作AI導入、數位轉型專案與企業內訓引薦（從茶席到雲端 — AI 創新應用專家）","u":"https://event.bymyway.com/curated/liu-huihua/","p":"images/people/p026.webp"},{"k":"yang-smart","idx":27,"n":"楊健一","id":"合作夥伴","c":"企業 AI 導入","g":"AI 與科技","t":"數位轉型顧問・次世代 SaaS 智慧選務系統","co":"與楊健一的專業互補合作、互相引薦客戶","u":"https://event.bymyway.com/curated/yang-smart/","p":"images/people/p027.webp"},{"k":"yu-shang-en","idx":28,"n":"余尚恩博士","id":"核心隊員","c":"AI 教學・雲端網站","g":"AI 與科技","t":"余尚恩博士・國立屏東科技大學助理教授・經濟部雙中級 AI 應用規劃師","co":"AI 財商教學與 AI 應用規劃諮詢","u":"https://event.bymyway.com/curated/yu-shang-en/","p":"images/people/p028.webp"},{"k":"fu-chante-muse","idx":29,"n":"傅鎮德","id":"合作夥伴","c":"AI 教學・雲端網站","g":"AI 與科技","t":"崑山科技大學資訊工程系兼任講師・人工智慧與資料庫管理","co":"可合作AI導入、數位轉型專案與企業內訓引薦（崑山科技大學資訊工程系兼任講師・人工智慧與資料庫管理）","u":"https://event.bymyway.com/curated/fu-chante-muse/","p":"images/people/p029.webp"},{"k":"jiang-ruixiang","idx":30,"n":"江睿翔","id":"合作夥伴","c":"AI 教學・雲端網站","g":"AI 與科技","t":"手機公益 AI 技術總監・AI 應用實戰導師","co":"AI 應用教學、企業 AI 講座與數位轉型輔導","u":"https://event.bymyway.com/curated/jiang-ruixiang/","p":"images/people/p030.webp"},{"k":"li-donglin","idx":31,"n":"李東霖","id":"合作夥伴","c":"AI 教學・雲端網站","g":"AI 與科技","t":"GCP 實戰講師・雲端架構顧問・雲上星辰創辦人","co":"Google Cloud 架構顧問與雲端實戰培訓","u":"https://event.bymyway.com/curated/li-donglin/","p":"images/people/p031.webp"},{"k":"ye-jianwei","idx":32,"n":"葉建葳","id":"合作夥伴","c":"AI 教學・雲端網站","g":"AI 與科技","t":"你的網站顧問好幫手","co":"可合作AI導入、數位轉型專案與企業內訓引薦（你的網站顧問好幫手）","u":"https://event.bymyway.com/curated/ye-jianwei/","p":"images/people/p032.webp"},{"k":"suchin","idx":33,"n":"蘇秦","id":"顧問師天團","c":"AI 教學・雲端網站","g":"AI 與科技","t":"AI 創意教學專家","co":"AI 創意教學課程與講座合作","u":"https://event.bymyway.com/curated/suchin/","p":"images/people/p033.webp"},{"k":"dr-soonlin-tw","idx":34,"n":"孫林宏証博士","id":"核心隊員","c":"AI 教學・雲端網站","g":"AI 與科技","t":"孫林宏証博士・教育科技與 AI 教學專家","co":"可合作課程、講座與企業培訓引薦（教學進化學院創辦人・講師教練）","u":"https://event.bymyway.com/curated/dr-soonlin-tw/","p":"images/people/p034.webp"},{"k":"you-junzhe","idx":35,"n":"尤濬哲博士","id":"顧問師天團","c":"AI 教學・雲端網站","g":"AI 與科技","t":"夜市小霸王科技教學品牌創辦人・小霸王有限公司負責人","co":"可合作AI導入、數位轉型專案與企業內訓引薦（夜市小霸王 — 生生有 Token）","u":"https://event.bymyway.com/curated/you-junzhe/","p":"images/people/p035.webp"},{"k":"li-yuyan","idx":36,"n":"李羽妍","id":"合作夥伴","c":"AI 教學・雲端網站","g":"AI 與科技","t":"以科技連結美學，讓學習成為生命轉型的力量","co":"可合作AI導入、數位轉型專案與企業內訓引薦（以科技連結美學，讓學習成為生命轉型的力量）","u":"https://event.bymyway.com/curated/li-yuyan/","p":"images/people/p036.webp"},{"k":"chen-jianqing-muse","idx":37,"n":"陳建清","id":"合作夥伴","c":"科技產品・技術研發","g":"AI 與科技","t":"亞諾系統科技・電信系統整合與智能弱電","co":"可合作AI導入、數位轉型專案與企業內訓引薦（亞諾系統科技・電信系統整合與智能弱電）","u":"https://event.bymyway.com/curated/chen-jianqing-muse/","p":"images/people/p037.webp"},{"k":"yang-fengyi","idx":38,"n":"楊豐憶","id":"核心隊員","c":"科技產品・技術研發","g":"AI 與科技","t":"楊豐憶 Howard・DPPA Taiwan 第一屆理事長・觸覺科技執行長","co":"數位產品護照與永續合規諮詢","u":"https://event.bymyway.com/curated/yang-fengyi/","p":"images/people/p038.webp"},{"k":"inventor","idx":39,"n":"黃國彰","id":"顧問師天團","c":"科技產品・技術研發","g":"AI 與科技","t":"跨領域能源發明人","co":"能源發明與跨領域產品開發合作","u":"https://event.bymyway.com/curated/inventor/","p":""},{"k":"lidie","idx":40,"n":"張麗蝶","id":"顧問師天團","c":"科技產品・技術研發","g":"AI 與科技","t":"T1科技 ‧ 元照科技照明 董事長 — 讓每一盞燈照亮健康，也照亮社會","co":"照明科技產品與通路合作","u":"https://event.bymyway.com/curated/lidie/","p":"images/people/p040.webp"},{"k":"huang-jieying-muse","idx":41,"n":"黃玠瑛","id":"合作夥伴","c":"科技產品・技術研發","g":"AI 與科技","t":"舞台燈光音控總監・昇億嚮度國際有限公司負責人","co":"可合作通路銷售、經銷與客戶引薦（舞台燈光音控總監・昇億嚮度國際有限公司負責人）","u":"https://event.bymyway.com/curated/huang-jieying-muse/","p":"images/people/p041.webp"},{"k":"zeng-siyuan-muse","idx":42,"n":"曾思遠","id":"合作夥伴","c":"科技產品・技術研發","g":"AI 與科技","t":"產品開發者 Giga・把複雜做成用得起的產品","co":"可合作AI導入、數位轉型專案與企業內訓引薦（把 AI Agent 放進企業的日常工作流）","u":"https://event.bymyway.com/curated/zeng-siyuan-muse/","p":"images/people/p042.webp"},{"k":"yin-yanting","idx":43,"n":"殷嬿婷","id":"合作夥伴","c":"品牌策略・搜尋行銷","g":"品牌行銷","t":"莫象文集創辦人・品牌顧問，17 年品牌與廣告資歷、300+ 品牌實戰案例","co":"品牌策略與品牌故事發掘、品牌顧問引薦","u":"https://event.bymyway.com/curated/yin-yanting/","p":"images/people/p043.webp"},{"k":"lianchiyu","idx":44,"n":"連啓佑","id":"核心隊員","c":"品牌策略・搜尋行銷","g":"品牌行銷","t":"將能數位行銷創辦人／執行長・台灣搜尋產業先驅","co":"SEO／GEO 搜尋行銷，讓品牌在搜尋與 AI 答案中被看見","u":"https://event.bymyway.com/curated/lianchiyu/","p":"images/people/p044.webp"},{"k":"lingyushun","idx":45,"n":"凌榆舜","id":"核心隊員","c":"品牌策略・搜尋行銷","g":"品牌行銷","t":"iSmart 南區業務經理・跨領域數位轉型顧問","co":"AI 落地、在地行銷與 GEO 品牌曝光合作","u":"https://event.bymyway.com/curated/lingyushun/","p":"images/people/p045.webp"},{"k":"charles-lin","idx":46,"n":"林家旭博士","id":"核心隊員","c":"品牌策略・搜尋行銷","g":"品牌行銷","t":"台灣形象設計發展協會理事長・博士","co":"品牌形象設計與設計決策諮詢","u":"https://event.bymyway.com/curated/charles-lin/","p":"images/people/p046.webp"},{"k":"qiu-yurong-muse","idx":47,"n":"邱裕榮","id":"核心隊員","c":"品牌策略・搜尋行銷","g":"品牌行銷","t":"當 AI 遇上農業｜從媒體到使命的跨界行者","co":"可合作AI導入、數位轉型專案與企業內訓引薦（當 AI 遇上農業｜從媒體到使命的跨界行者）","u":"https://event.bymyway.com/curated/qiu-yurong-muse/","p":"images/people/p047.webp"},{"k":"zheng-lisi-muse","idx":48,"n":"鄭儷絲 Christian","id":"顧問師天團","c":"品牌策略・搜尋行銷","g":"品牌行銷","t":"中華網紅協會創會理事長・直播教母 Christian","co":"可合作協會資源串聯與活動引薦（中華網紅協會創會理事長・台灣網紅直播界教母）","u":"https://event.bymyway.com/curated/zheng-lisi-muse/","p":"images/people/p048.webp"},{"k":"yang-zhifan-muse","idx":49,"n":"楊智帆","id":"合作夥伴","c":"品牌策略・搜尋行銷","g":"品牌行銷","t":"感情語錄作家・網路行銷 @me26cc","co":"可合作品牌行銷、內容與曝光專案引薦（感情語錄作家・網路行銷 @me26cc）","u":"https://event.bymyway.com/curated/yang-zhifan-muse/","p":"images/people/p049.webp"},{"k":"chen-rouxuan","idx":50,"n":"陳柔璇","id":"合作夥伴","c":"品牌策略・搜尋行銷","g":"品牌行銷","t":"柔灃行銷有限公司負責人・短影音與社群行銷","co":"可合作AI導入、數位轉型專案與企業內訓引薦（柔灃行銷有限公司負責人・短影音與社群行銷）","u":"https://event.bymyway.com/curated/chen-rouxuan/","p":"images/people/p050.webp"},{"k":"roger-luo","idx":51,"n":"羅爵 Roger","id":"合作夥伴","c":"影音・Podcast・內容","g":"品牌行銷","t":"中華新媒體影音發展協會創會長・新媒體製作人","co":"新媒體影音製作、直播基地與品牌影音合作","u":"https://event.bymyway.com/curated/roger-luo/","p":"images/people/p051.webp"},{"k":"billy-nien","idx":52,"n":"粘瀚文 Billy Nien","id":"合作夥伴","c":"影音・Podcast・內容","g":"品牌行銷","t":"內容製作人・Podcast 製作人・《極簡生產力》電子報主理人","co":"Podcast 製作、內容品牌與電子報經營合作","u":"https://event.bymyway.com/curated/billy-nien/","p":"images/people/p052.webp"},{"k":"zhao-qixian-muse","idx":53,"n":"趙啟弦","id":"合作夥伴","c":"影音・Podcast・內容","g":"品牌行銷","t":"寫寫文字・Podcast《寫寫跟你說》","co":"可合作品牌行銷、內容與曝光專案引薦（寫寫文字｜把每一天寫下來，再把它說出口）","u":"https://event.bymyway.com/curated/zhao-qixian-muse/","p":"images/people/p053.webp"},{"k":"lin-hongcheng","idx":54,"n":"林泓丞","id":"顧問師天團","c":"影音・Podcast・內容","g":"品牌行銷","t":"鏡頭後面的人 — 台南應用科技大學兼任講師","co":"可合作課程、講座與企業培訓引薦（鏡頭後面的人 — 台南應用科技大學兼任講師）","u":"https://event.bymyway.com/curated/lin-hongcheng/","p":"images/people/p054.webp","gov":"大學兼任講師、影像導演"},{"k":"lai-yaojia","idx":55,"n":"賴耀嘉","id":"合作夥伴","c":"影音・Podcast・內容","g":"品牌行銷","t":"攝氏零度影像設計 — 把瞬間，凝結成永恆","co":"可合作品牌行銷、內容與曝光專案引薦（攝氏零度影像設計 — 把瞬間，凝結成永恆）","u":"https://event.bymyway.com/curated/lai-yaojia/","p":"images/people/p055.webp"},{"k":"hao-zhenping","idx":56,"n":"郝振平","id":"合作夥伴","c":"影音・Podcast・內容","g":"品牌行銷","t":"照相雞攝影工房創辦人・台南劇場攝影","co":"可合作課程、講座與企業培訓引薦（照相雞攝影工房創辦人・台南劇場攝影）","u":"https://event.bymyway.com/curated/hao-zhenping/","p":"images/people/p056.webp"},{"k":"wufan","idx":57,"n":"吳梵","id":"顧問師天團","c":"影音・Podcast・內容","g":"品牌行銷","t":"華語・台語雙棲詞曲創作人・豪記唱片製作人","co":"華語／台語詞曲創作與唱片製作合作","u":"https://event.bymyway.com/curated/wufan/","p":"images/people/p057.webp"},{"k":"sendstudio","idx":58,"n":"鄭憲聰","id":"顧問師天團","c":"影音・Podcast・內容","g":"品牌行銷","t":"憲樂錄音室創辦人・錄音製作人","co":"錄音製作與音樂錄製合作","u":"https://event.bymyway.com/curated/sendstudio/","p":"images/people/p058.webp"},{"k":"zhou-yuwei-muse","idx":59,"n":"周語薇","id":"合作夥伴","c":"設計・形象・造型","g":"品牌行銷","t":"惟爾莉媒體設計工作室・台南品牌設計","co":"可合作品牌行銷、內容與曝光專案引薦（惟爾莉媒體設計工作室・台南品牌設計）","u":"https://event.bymyway.com/curated/zhou-yuwei-muse/","p":"images/people/p059.webp"},{"k":"bai-sheng","idx":60,"n":"許朝竣","id":"顧問師天團","c":"設計・形象・造型","g":"品牌行銷","t":"百聖廣告設計工程・主理人","co":"廣告設計工程與品牌視覺合作","u":"https://event.bymyway.com/curated/bai-sheng/","p":"images/people/p060.webp"},{"k":"Lavi-Lin-muse","idx":61,"n":"林佳伶 Lavi","id":"顧問師天團","c":"設計・形象・造型","g":"品牌行銷","t":"荷緻形象創辦人・國際形象顧問 Lavi","co":"可合作品牌行銷、內容與曝光專案引薦（荷緻形象創辦人・國際形象顧問）","u":"https://event.bymyway.com/curated/Lavi-Lin-muse/","p":"images/people/p061.webp"},{"k":"xu-jingwen-yuyu-muse","idx":62,"n":"許瀞文","id":"合作夥伴","c":"設計・形象・造型","g":"品牌行銷","t":"明星造型師 yuyu","co":"可合作健康美學產品／服務通路與客戶引薦（明星造型師）","u":"https://event.bymyway.com/curated/xu-jingwen-yuyu-muse/","p":"images/people/p062.webp"},{"k":"flower-site","idx":63,"n":"張騰文","id":"顧問師天團","c":"設計・形象・造型","g":"品牌行銷","t":"柚式藝術(花藝設計)","co":"花藝設計與品牌活動佈置合作","u":"https://event.bymyway.com/curated/flower-site/","p":"images/people/p063.webp"},{"k":"xie-jingying","idx":64,"n":"謝京穎","id":"合作夥伴","c":"設計・形象・造型","g":"品牌行銷","t":"婚禮顧問・瑪樂法創辦人","co":"可合作品牌行銷、內容與曝光專案引薦（婚禮顧問・瑪樂法創辦人）","u":"https://event.bymyway.com/curated/xie-jingying/","p":"images/people/p064.webp"},{"k":"wu-riqin","idx":65,"n":"吳日勤","id":"合作夥伴","c":"設計・形象・造型","g":"品牌行銷","t":"台灣當代藝術家・東方抽象書寫","co":"可合作品牌行銷、內容與曝光專案引薦（台灣當代藝術家・東方抽象書寫）","u":"https://event.bymyway.com/curated/wu-riqin/","p":"images/people/p065.webp"},{"k":"zhou-liangdun","idx":66,"n":"周良敦","id":"合作夥伴","c":"設計・形象・造型","g":"品牌行銷","t":"一字一佛的國寶級書法家","co":"與周良敦的專業互補合作、互相引薦客戶","u":"https://event.bymyway.com/curated/zhou-liangdun/","p":"images/people/p066.webp"},{"k":"jacky-brand","idx":67,"n":"顧瀚鈞","id":"核心隊員","c":"經營策略・ESG 顧問","g":"顧問與專業服務","t":"顧瀚鈞 Jacky・宏富科技投資顧問創辦人・商業模式架構師","co":"可合作企業顧問、策略規劃與轉介諮詢（商業模式架構師）","u":"https://event.bymyway.com/curated/jacky-brand/","p":"images/people/p067.webp"},{"k":"yu-ruiming","idx":68,"n":"余瑞銘","id":"顧問師天團","c":"經營策略・ESG 顧問","g":"顧問與專業服務","t":"流通顧問・創業導師・AI 應用企業顧問","co":"可合作協會資源串聯與活動引薦（三十年陪台灣小店開店的創業顧問）","u":"https://event.bymyway.com/curated/yu-ruiming/","p":"images/people/p068.webp"},{"k":"patrick-chu","idx":69,"n":"朱元中","id":"顧問師天團","c":"經營策略・ESG 顧問","g":"顧問與專業服務","t":"天下顧問執行長・ESG 顧問","co":"ESG 顧問與企業永續策略規劃","u":"https://event.bymyway.com/curated/patrick-chu/","p":"images/people/p069.webp"},{"k":"zhu-zhicheng","idx":70,"n":"朱志成顧問","id":"顧問師天團","c":"經營策略・ESG 顧問","g":"顧問與專業服務","t":"連鎖品牌・加盟總部・HRM 經營顧問","co":"連鎖品牌、加盟總部與 HRM 經營顧問","u":"https://event.bymyway.com/curated/zhu-zhicheng/","p":"images/people/p070.webp"},{"k":"yang-brand","idx":71,"n":"楊聰榮博士","id":"顧問師天團","c":"經營策略・ESG 顧問","g":"顧問與專業服務","t":"國立臺灣師範大學 副教授・ESG 碳減量聯盟 理事長","co":"ESG 碳減量策略與永續顧問合作","u":"https://event.bymyway.com/curated/yang-brand/","p":"images/people/p071.webp"},{"k":"richrd-tsai","idx":72,"n":"蔡曜隆 Richard Tsai","id":"顧問師天團","c":"經營策略・ESG 顧問","g":"顧問與專業服務","t":"總工程師・企業教練・《結繩領導學》作者","co":"企業教練與領導力培訓合作","u":"https://event.bymyway.com/curated/richrd-tsai/","p":"images/people/p072.webp"},{"k":"wu-zhixiang","idx":73,"n":"伍志翔 Mike Wu","id":"合作夥伴","c":"經營策略・ESG 顧問","g":"顧問與專業服務","t":"服務設計博士・DreamVok 意集設計共同創辦人・ESG 轉型顧問","co":"服務設計、治理設計與 ESG 永續轉型顧問","u":"https://event.bymyway.com/curated/wu-zhixiang/","p":"images/people/p073.webp"},{"k":"roger-chou","idx":74,"n":"周龍鴻博士 Roger","id":"顧問師天團","c":"經營策略・ESG 顧問","g":"顧問與專業服務","t":"長宏專案創辦人・台灣首位 CST・Scrum Alliance 全球董事","co":"專案管理與 Scrum 敏捷培訓合作","u":"https://event.bymyway.com/curated/roger-chou/","p":"images/people/p074.webp"},{"k":"xie-wei-xiang","idx":75,"n":"謝緯翔","id":"顧問師天團","c":"保險・理賠・財富傳承","g":"顧問與專業服務","t":"理賠領航員 · 方碩方顧問有限公司 創辦人／執行長","co":"可合作企業顧問、策略規劃與轉介諮詢（理賠領航員 · 方碩方顧問有限公司 創辦人／執行長）","u":"https://event.bymyway.com/curated/xie-wei-xiang/","p":"images/people/p075.webp"},{"k":"liu-guoyuan","idx":76,"n":"劉國元","id":"合作夥伴","c":"保險・理賠・財富傳承","g":"顧問與專業服務","t":"安欣理賠顧問團隊代表人——理賠找安欣 有老劉最放心","co":"可合作企業顧問、策略規劃與轉介諮詢（安欣理賠顧問團隊代表人——理賠找安欣 有老劉最放心）","u":"https://event.bymyway.com/curated/liu-guoyuan/","p":"images/people/p076.webp"},{"k":"lin-xinhong-muse","idx":77,"n":"林信宏","id":"合作夥伴","c":"保險・理賠・財富傳承","g":"顧問與專業服務","t":"智匯保經行銷總監・真鑽鈦金分會產險代表","co":"可合作品牌行銷、內容與曝光專案引薦（智匯保經行銷總監・真鑽鈦金分會產險代表）","u":"https://event.bymyway.com/curated/lin-xinhong-muse/","p":"images/people/p077.webp"},{"k":"xiumei","idx":78,"n":"鄭綉美","id":"合作夥伴","c":"保險・理賠・財富傳承","g":"顧問與專業服務","t":"保險理賠顧問 — 理賠這條路，我陪你一起走","co":"可合作企業顧問、策略規劃與轉介諮詢（保險理賠顧問 — 理賠這條路，我陪你一起走）","u":"https://event.bymyway.com/curated/xiumei/","p":"images/people/p078.webp"},{"k":"chen-suiqing-muse","idx":79,"n":"陳穗青","id":"合作夥伴","c":"保險・理賠・財富傳承","g":"顧問與專業服務","t":"財富傳承顧問・錠嵂保險經紀人襄理","co":"可合作企業顧問、策略規劃與轉介諮詢（財富傳承顧問・錠嵂保險經紀人襄理）","u":"https://event.bymyway.com/curated/chen-suiqing-muse/","p":"images/people/p079.webp"},{"k":"mai-jia-li","idx":80,"n":"嘪佳莉","id":"合作夥伴","c":"保險・理賠・財富傳承","g":"顧問與專業服務","t":"金融理財／保險經紀人領域・曾任三商美邦人壽業務主任","co":"保險規劃與保單健診諮詢，不讓保單變孤兒","u":"https://event.bymyway.com/curated/mai-jia-li/","p":"images/people/p080.webp"},{"k":"lin-jiekang","idx":81,"n":"林杰慷","id":"合作夥伴","c":"保險・理賠・財富傳承","g":"顧問與專業服務","t":"生涯 × 職涯 × 財務諮詢師","co":"可合作課程、講座與企業培訓引薦（生涯 × 職涯 × 財務諮詢師）","u":"https://event.bymyway.com/curated/lin-jiekang/","p":"images/people/p081.webp"},{"k":"huang-zhihong-muse","idx":82,"n":"黃智宏","id":"合作夥伴","c":"保險・理賠・財富傳承","g":"顧問與專業服務","t":"台新新光金控・紅利點數與信用卡商戶服務","co":"信用卡商戶與點數整合合作","u":"https://event.bymyway.com/curated/huang-zhihong-muse/","p":"images/people/p082.webp"},{"k":"lin-fulang-muse","idx":83,"n":"林富郎","id":"合作夥伴","c":"法律・智財・財會・不動產","g":"顧問與專業服務","t":"千山律師事務所主持律師（退休法官）","co":"可合作專業服務轉介與企業客戶引薦（千山律師事務所主持律師）","u":"https://event.bymyway.com/curated/lin-fulang-muse/","p":"images/people/p083.webp"},{"k":"sbip","idx":84,"n":"楊仁豪","id":"顧問師天團","c":"法律・智財・財會・不動產","g":"顧問與專業服務","t":"聖橋國際專利商標事務所・第二代主持人","co":"專利商標申請與智財布局諮詢","u":"https://event.bymyway.com/curated/sbip/","p":"images/people/p084.webp"},{"k":"guo-xinwen-muse","idx":85,"n":"郭馨文","id":"合作夥伴","c":"法律・智財・財會・不動產","g":"顧問與專業服務","t":"萬臨聯合記帳士事務所・輔導 IPO 前整帳服務","co":"可合作專業服務轉介與企業客戶引薦（萬臨聯合記帳士事務所・輔導 IPO 前整帳服務）","u":"https://event.bymyway.com/curated/guo-xinwen-muse/","p":"images/people/p085.webp"},{"k":"angel-sister","idx":86,"n":"陳淑玲","id":"顧問師天團","c":"法律・智財・財會・不動產","g":"顧問與專業服務","t":"正和地政士事務所負責人・產權服務","co":"可合作專業服務轉介與企業客戶引薦（正和地政士事務所・產權服務）","u":"https://event.bymyway.com/curated/angel-sister/","p":"images/people/p086.webp"},{"k":"song-yingxuan-muse","idx":87,"n":"宋映璇","id":"合作夥伴","c":"法律・智財・財會・不動產","g":"顧問與專業服務","t":"昇陽資產管理董事長・永義房屋運河安平加盟店負責人","co":"可合作專業服務轉介與企業客戶引薦（昇陽資產管理董事長・永義房屋運河安平加盟店負責人）","u":"https://event.bymyway.com/curated/song-yingxuan-muse/","p":"images/people/p087.webp"},{"k":"rueihungma","idx":88,"n":"馬瑞鴻","id":"合作夥伴","c":"法律・智財・財會・不動產","g":"顧問與專業服務","t":"店面戰神小馬哥｜33 年，我在街頭幫夢想找一個門牌","co":"可合作通路銷售、經銷與客戶引薦（店面戰神小馬哥｜33 年，我在街頭幫夢想找一個門牌）","u":"https://event.bymyway.com/curated/rueihungma/","p":"images/people/p088.webp"},{"k":"fu-enping","idx":89,"n":"傅恩平","id":"顧問師天團","c":"法律・智財・財會・不動產","g":"顧問與專業服務","t":"榮益齋有限公司・商務英漢通譯","co":"可合作專業服務轉介與企業客戶引薦（商務英漢通譯・榮益齋有限公司）","u":"https://event.bymyway.com/curated/fu-enping/","p":"images/people/p089.webp"},{"k":"wu-tailiang-muse","idx":90,"n":"吳泰良","id":"合作夥伴","c":"法律・智財・財會・不動產","g":"顧問與專業服務","t":"南應大應英系助理教授・速意翻譯社顧問","co":"英語教學與翻譯合作","u":"https://event.bymyway.com/curated/wu-tailiang-muse/","p":"images/people/p090.webp"},{"k":"wu-fenqun-muse","idx":91,"n":"伍芬群","id":"合作夥伴","c":"室內裝修・工程","g":"顧問與專業服務","t":"朽木室內裝修負責人・木工裝潢","co":"室內裝修木工工程合作","u":"https://event.bymyway.com/curated/wu-fenqun-muse/","p":"images/people/p091.webp"},{"k":"guo-zhenghui-muse","idx":92,"n":"郭政輝","id":"合作夥伴","c":"室內裝修・工程","g":"顧問與專業服務","t":"左手拿電鑽，右手顧品牌（工程與品牌）","co":"工程施作與品牌合作","u":"https://event.bymyway.com/curated/guo-zhenghui-muse/","p":"images/people/p092.webp"},{"k":"chen-jianhua-muse","idx":93,"n":"陳建樺","id":"合作夥伴","c":"室內裝修・工程","g":"顧問與專業服務","t":"雨不漏有限公司 — 台南防水治漏，雨停在屋頂外","co":"可合作專業服務轉介與企業客戶引薦（雨不漏有限公司 — 台南防水治漏，雨停在屋頂外）","u":"https://event.bymyway.com/curated/chen-jianhua-muse/","p":"images/people/p093.webp"},{"k":"yan-chunfeng-muse","idx":94,"n":"顏淳峯","id":"合作夥伴","c":"室內裝修・工程","g":"顧問與專業服務","t":"沐森實木地板・台南木地板工程","co":"可合作專業服務轉介與企業客戶引薦（沐森實木地板・台南木地板工程）","u":"https://event.bymyway.com/curated/yan-chunfeng-muse/","p":"images/people/p094.webp"},{"k":"huang-dixuan","idx":95,"n":"黃笛軒","id":"合作夥伴","c":"室內裝修・工程","g":"顧問與專業服務","t":"沂盛裝修工程行・拆除工程與統包承接","co":"可合作專業服務轉介與企業客戶引薦（沂盛裝修工程行・拆除工程與統包承接）","u":"https://event.bymyway.com/curated/huang-dixuan/","p":"images/people/p095.webp"},{"k":"zheng-jianfeng-muse","idx":96,"n":"鄭樫峯","id":"合作夥伴","c":"室內裝修・工程","g":"顧問與專業服務","t":"古鎰統包工程負責人・鐵皮小丸子","co":"可合作品牌行銷、內容與曝光專案引薦（古鎰統包工程有限公司負責人）","u":"https://event.bymyway.com/curated/zheng-jianfeng-muse/","p":"images/people/p096.webp"},{"k":"chen-jialing-muse","idx":97,"n":"陳佳玲","id":"合作夥伴","c":"室內裝修・工程","g":"顧問與專業服務","t":"冷氣好媳婦・億生多有限公司空調規劃","co":"可合作品牌行銷、內容與曝光專案引薦（專業空調規劃，值得信賴的好夥伴）","u":"https://event.bymyway.com/curated/chen-jialing-muse/","p":"images/people/p097.webp"},{"k":"huang-zhaochen-muse","idx":98,"n":"黃兆臣","id":"合作夥伴","c":"室內裝修・工程","g":"顧問與專業服務","t":"一一空間製造所主理人","co":"可合作品牌行銷、內容與曝光專案引薦（一一空間製造所主理人）","u":"https://event.bymyway.com/curated/huang-zhaochen-muse/","p":"images/people/p098.webp"},{"k":"ye-tongli","idx":99,"n":"葉彤黎","id":"合作夥伴","c":"室內裝修・工程","g":"顧問與專業服務","t":"敦品窗飾・窗簾設計與居家軟裝規劃","co":"可合作品牌行銷、內容與曝光專案引薦（敦品窗飾・窗簾設計與居家軟裝規劃）","u":"https://event.bymyway.com/curated/ye-tongli/","p":"images/people/p099.webp"},{"k":"cai-chenghong-muse","idx":100,"n":"蔡丞弘","id":"合作夥伴","c":"室內裝修・工程","g":"顧問與專業服務","t":"台品飲水設備有限公司負責人・商用飲水設備","co":"可合作專業服務轉介與企業客戶引薦（商用飲水設備・台品飲水設備有限公司）","u":"https://event.bymyway.com/curated/cai-chenghong-muse/","p":"images/people/p100.webp"},{"k":"coachwu","idx":101,"n":"大樹教練","id":"顧問師天團","c":"企業培訓・講師","g":"教育培訓與藝文","t":"大樹教育顧問創辦人・海餅乾俱樂部創辦人","co":"企業培訓、演講與商務團隊組建合作","u":"https://event.bymyway.com/curated/coachwu/","p":"images/people/p101.webp"},{"k":"sunny","idx":102,"n":"陳瑋琳","id":"合作夥伴","c":"企業培訓・講師","g":"教育培訓與藝文","t":"大樹教育顧問 專案經理","co":"可合作課程、講座與企業培訓引薦（大樹教育顧問 專案經理）","u":"https://event.bymyway.com/curated/sunny/","p":"images/people/p102.webp"},{"k":"yang-zai-zhen","idx":103,"n":"楊在珍","id":"顧問師天團","c":"企業培訓・講師","g":"教育培訓與藝文","t":"陪伴退休教師知識創業，完成自己的線上課程","co":"可合作課程、講座與企業培訓引薦（陪伴退休教師知識創業，完成自己的線上課程）","u":"https://event.bymyway.com/curated/yang-zai-zhen/","p":"images/people/p103.webp"},{"k":"salina-hong","idx":104,"n":"洪繡巒老師 Salina Hong","id":"顧問師天團","c":"企業培訓・講師","g":"教育培訓與藝文","t":"歐遊女王・國際管理與禮儀專家","co":"國際禮儀培訓與歐洲旅遊講座合作","u":"https://event.bymyway.com/curated/salina-hong/","p":"images/people/p104.webp"},{"k":"zhan-xiangqin-muse","idx":105,"n":"詹翔欽","id":"合作夥伴","c":"企業培訓・講師","g":"教育培訓與藝文","t":"虎克船長","co":"演講與教育分享合作","u":"https://event.bymyway.com/curated/zhan-xiangqin-muse/","p":"images/people/p105.webp"},{"k":"da-a-brother","idx":106,"n":"大A師兄 陳杉榕","id":"顧問師天團","c":"企業培訓・講師","g":"教育培訓與藝文","t":"從銷售講台走進山林的種樹達人","co":"種樹與環境教育、銷售講座合作","u":"https://event.bymyway.com/curated/da-a-brother/","p":"images/people/p106.webp"},{"k":"yang-zhifang-muse","idx":107,"n":"楊志芳","id":"合作夥伴","c":"企業培訓・講師","g":"教育培訓與藝文","t":"台南應用科技大學應用英語系副教授","co":"英語導覽與國際交流合作","u":"https://event.bymyway.com/curated/yang-zhifang-muse/","p":"images/people/p107.webp"},{"k":"xu-shanben-meidaozi-muse","idx":108,"n":"許山本美道子","id":"合作夥伴","c":"企業培訓・講師","g":"教育培訓與藝文","t":"台南應用科技大學 — 現在開始，永遠不嫌晚","co":"可合作專業服務轉介與企業客戶引薦（台南應用科技大學 — 現在開始，永遠不嫌晚）","u":"https://event.bymyway.com/curated/xu-shanben-meidaozi-muse/","p":"images/people/p108.webp"},{"k":"huang-yuanmou-muse","idx":109,"n":"黃源謀","id":"顧問師天團","c":"企業培訓・講師","g":"教育培訓與藝文","t":"臺南市國際導覽解說協會理事長・歷史說書人","co":"可合作協會資源串聯與活動引薦（府城導覽．法律出身的歷史說書人）","u":"https://event.bymyway.com/curated/huang-yuanmou-muse/","p":"images/people/p109.webp"},{"k":"yang-shang-ru-muse","idx":110,"n":"楊尚儒博士","id":"顧問師天團","c":"音樂演奏・教學","g":"教育培訓與藝文","t":"從首席的椅子，走向指揮台．小提琴・中提琴 D.M.A.","co":"可合作課程、講座與企業培訓引薦（從首席的椅子，走向指揮台．小提琴・中提琴 D.M.A.）","u":"https://event.bymyway.com/curated/yang-shang-ru-muse/","p":"images/people/p110.webp"},{"k":"yang-shang-ru","idx":111,"n":"楊尚儒","id":"合作夥伴","c":"音樂演奏・教學","g":"教育培訓與藝文","t":"音樂家・小提琴中提琴 D.M.A.","co":"可合作課程、講座與企業培訓引薦（小提琴・中提琴・弦樂團訓練｜台南）","u":"https://event.bymyway.com/curated/yang-shang-ru/","p":"images/people/p111.webp"},{"k":"wang-xiali","idx":112,"n":"王夏儷","id":"顧問師天團","c":"音樂演奏・教學","g":"教育培訓與藝文","t":"音樂與藝術創意・EZ Player 執行長・音樂總監","co":"音樂教育、演出與音樂活動合作","u":"https://event.bymyway.com/curated/wang-xiali/","p":"images/people/p112.webp"},{"k":"xu-zhe-cheng","idx":113,"n":"許哲誠","id":"顧問師天團","c":"音樂演奏・教學","g":"教育培訓與藝文","t":"視障鋼琴家","co":"鋼琴演奏與音樂講座合作","u":"https://event.bymyway.com/curated/xu-zhe-cheng/","p":"images/people/p113.webp"},{"k":"peipei1983","idx":114,"n":"陳佩君","id":"顧問師天團","c":"音樂演奏・教學","g":"教育培訓與藝文","t":"鋼琴家・音樂教育家","co":"可合作課程、講座與企業培訓引薦（鋼琴家・音樂教育家）","u":"https://event.bymyway.com/curated/peipei1983/","p":"images/people/p114.webp"},{"k":"hsiuli","idx":115,"n":"黃秀麗","id":"合作夥伴","c":"音樂演奏・教學","g":"教育培訓與藝文","t":"全國古典音樂推廣版主","co":"可合作課程、講座與企業培訓引薦（全國古典音樂推廣版主）","u":"https://event.bymyway.com/curated/hsiuli/","p":"images/people/p115.webp"},{"k":"lin-hunang-yi","idx":116,"n":"林晃誼","id":"合作夥伴","c":"音樂演奏・教學","g":"教育培訓與藝文","t":"甜彩虹音樂藝術中心主持老師・音樂教育碩士","co":"音樂藝術教學、幼兒音樂教育與活動合作","u":"https://event.bymyway.com/curated/lin-hunang-yi/","p":"images/people/p116.webp"},{"k":"wu-shang-qian","idx":117,"n":"吳尚謙 Baptiste","id":"合作夥伴","c":"音樂演奏・教學","g":"教育培訓與藝文","t":"旅法小提琴家・作曲編曲家・小提琴老師","co":"小提琴教學、演出與品牌主題曲創作","u":"https://event.bymyway.com/curated/wu-shang-qian/","p":"images/people/p117.webp"},{"k":"jiang-yilun","idx":118,"n":"江宜倫","id":"合作夥伴","c":"音樂演奏・教學","g":"教育培訓與藝文","t":"鋼琴・歌唱老師・《音樂。人生。診聊室》主持人","co":"鋼琴歌唱教學、音樂課程與 Podcast 合作","u":"https://event.bymyway.com/curated/jiang-yilun/","p":"images/people/p118.webp"},{"k":"xu-shuqi","idx":119,"n":"許書綺","id":"合作夥伴","c":"音樂演奏・教學","g":"教育培訓與藝文","t":"台南韵律音樂中心創辦人・30 年音樂教學，鋼琴、長笛老師","co":"鋼琴與長笛教學、音樂課程合作引薦","u":"https://event.bymyway.com/curated/xu-shuqi/","p":"images/people/p119.webp"},{"k":"adia","idx":120,"n":"楊仟慧 Adia","id":"顧問師天團","c":"藝術・舞蹈・才藝","g":"教育培訓與藝文","t":"當代藝術家・南法藝術家莊園創辦人","co":"當代藝術展覽與美學課程合作","u":"https://event.bymyway.com/curated/adia/","p":"images/people/p120.webp"},{"k":"chen-yijing","idx":121,"n":"陳宜璟","id":"顧問師天團","c":"藝術・舞蹈・才藝","g":"教育培訓與藝文","t":"薩加瑪奇克創藝學院創辦人","co":"創藝學院課程與藝術教育合作","u":"https://event.bymyway.com/curated/chen-yijing/","p":"images/people/p121.webp"},{"k":"li-ziyu-muse","idx":122,"n":"李紫妤","id":"合作夥伴","c":"藝術・舞蹈・才藝","g":"教育培訓與藝文","t":"南豐表演藝術團團長・古典民俗舞蹈","co":"可合作課程、講座與企業培訓引薦（南豐表演藝術團團長・古典民俗舞蹈）","u":"https://event.bymyway.com/curated/li-ziyu-muse/","p":"images/people/p122.webp"},{"k":"art-lab","idx":123,"n":"林丁禾","id":"合作夥伴","c":"藝術・舞蹈・才藝","g":"教育培訓與藝文","t":"藝術孵化實驗室 創辦人","co":"可合作課程、講座與企業培訓引薦（藝術孵化實驗室 創辦人）","u":"https://event.bymyway.com/curated/art-lab/","p":""},{"k":"hong-jiahong-muse","idx":124,"n":"洪嘉鴻","id":"合作夥伴","c":"藝術・舞蹈・才藝","g":"教育培訓與藝文","t":"珠算九段、心算十段，高強珠心算數學創辦人","co":"可合作協會資源串聯與活動引薦（珠算九段、心算十段，高強珠心算數學創辦人）","u":"https://event.bymyway.com/curated/hong-jiahong-muse/","p":"images/people/p124.webp"},{"k":"chen-yifan-muse","idx":125,"n":"陳逸凡","id":"合作夥伴","c":"藝術・舞蹈・才藝","g":"教育培訓與藝文","t":"弈生圍棋負責人・四段圍棋講師","co":"可合作課程、講座與企業培訓引薦（弈生圍棋負責人・四段圍棋講師）","u":"https://event.bymyway.com/curated/chen-yifan-muse/","p":"images/people/p125.webp"},{"k":"li-minghuang-muse","idx":126,"n":"李明皇","id":"合作夥伴","c":"藝術・舞蹈・才藝","g":"教育培訓與藝文","t":"管樂工房負責人・樂器維修職人","co":"可合作通路銷售、經銷與客戶引薦（管樂工房負責人・樂器維修職人）","u":"https://event.bymyway.com/curated/li-minghuang-muse/","p":"images/people/p126.webp"},{"k":"wang-chunyi-muse","idx":127,"n":"王純藝","id":"合作夥伴","c":"美容・美髮・服飾","g":"健康美學與生活","t":"維納斯行動美學・行動美容師","co":"可合作健康美學產品／服務通路與客戶引薦（維納斯行動美學・行動美容師）","u":"https://event.bymyway.com/curated/wang-chunyi-muse/","p":"images/people/p127.webp"},{"k":"luo-lin","idx":128,"n":"羅琳","id":"合作夥伴","c":"美容・美髮・服飾","g":"健康美學與生活","t":"米蘭時尚髮型 A+ 設計師・區經理","co":"可合作健康美學產品／服務通路與客戶引薦（米蘭時尚髮型 A+ 設計師・區經理）","u":"https://event.bymyway.com/curated/luo-lin/","p":"images/people/p128.webp"},{"k":"xu-yiru-muse","idx":129,"n":"許怡如","id":"合作夥伴","c":"美容・美髮・服飾","g":"健康美學與生活","t":"鹿之心美學負責人・臉部皮膚管理","co":"可合作健康美學產品／服務通路與客戶引薦（鹿之心美學・臉部皮膚管理）","u":"https://event.bymyway.com/curated/xu-yiru-muse/","p":"images/people/p129.webp"},{"k":"ye-zongxian","idx":130,"n":"葉宗賢 BOSS","id":"顧問師天團","c":"美容・美髮・服飾","g":"健康美學與生活","t":"剪刀手造型美學會館創辦人・台中美髮","co":"可合作健康美學產品／服務通路與客戶引薦（剪刀手造型美學會館創辦人・台中美髮）","u":"https://event.bymyway.com/curated/ye-zongxian/","p":"images/people/p130.webp"},{"k":"tina-hsu","idx":131,"n":"許鳳翎 Tina","id":"顧問師天團","c":"美容・美髮・服飾","g":"健康美學與生活","t":"剪刀手造型美學會館 共同創辦人・執行長","co":"美髮造型品牌經營與門市合作","u":"https://event.bymyway.com/curated/tina-hsu/","p":"images/people/p131.webp"},{"k":"grand","idx":132,"n":"陳和平","id":"顧問師天團","c":"美容・美髮・服飾","g":"健康美學與生活","t":"格蘭訂製西服第二代主理人・設計總監","co":"訂製西服與專業形象穿搭合作","u":"https://event.bymyway.com/curated/grand/","p":"images/people/p132.webp"},{"k":"lin-yihong-muse","idx":133,"n":"林宜宏","id":"合作夥伴","c":"美容・美髮・服飾","g":"健康美學與生活","t":"明林蕾絲第三代・讓蕾絲成為主角","co":"可合作課程、講座與企業培訓引薦（明林蕾絲第三代・讓蕾絲成為主角）","u":"https://event.bymyway.com/curated/lin-yihong-muse/","p":"images/people/p133.webp"},{"k":"lin-renchao-muse","idx":134,"n":"林仁超","id":"合作夥伴","c":"美容・美髮・服飾","g":"健康美學與生活","t":"樂活繡創意刺繡創辦人・一件也繡的台南電腦刺繡","co":"可合作品牌行銷、內容與曝光專案引薦（樂活繡創意刺繡創辦人・一件也繡的台南電腦刺繡）","u":"https://event.bymyway.com/curated/lin-renchao-muse/","p":"images/people/p134.webp"},{"k":"hnv-cc","idx":135,"n":"楊境界博士","id":"顧問師天團","c":"健康養生・保健","g":"健康美學與生活","t":"漢諾威精密科技股份有限公司 高級技術顧問・漢諾威研發團隊・低氘水技術","co":"低氘水技術與健康科技合作","u":"https://event.bymyway.com/curated/hnv-cc/","p":"images/people/p135.webp"},{"k":"lin-ziqi-muse","idx":136,"n":"林子淇","id":"合作夥伴","c":"健康養生・保健","g":"健康美學與生活","t":"服飾店老闆×體重管理顧問 Amber","co":"體重管理與服飾零售合作","u":"https://event.bymyway.com/curated/lin-ziqi-muse/","p":"images/people/p136.webp"},{"k":"p137","idx":137,"n":"林貝羿","id":"合作夥伴","c":"健康養生・保健","g":"健康美學與生活","t":"逸心生技創辦人・「淳清淨」品牌主理人","co":"可合作健康美學產品／服務通路與客戶引薦（逸心生技創辦人・「淳清淨」品牌主理人）","u":"https://event.bymyway.com/lin-beiyi/","p":"images/people/p137.webp"},{"k":"hong-jiayun-muse","idx":138,"n":"洪嘉妘","id":"合作夥伴","c":"健康養生・保健","g":"健康美學與生活","t":"凱順草本科技・女人支持女人","co":"可合作協會資源串聯與活動引薦（凱順草本科技・女人支持女人）","u":"https://event.bymyway.com/curated/hong-jiayun-muse/","p":"images/people/p138.webp"},{"k":"zheng-liang","idx":139,"n":"鄭禮昂","id":"合作夥伴","c":"健康養生・保健","g":"健康美學與生活","t":"禮享家企業社・限量版燕窩經銷","co":"可合作健康美學產品／服務通路與客戶引薦（禮享家企業社・限量版燕窩經銷）","u":"https://event.bymyway.com/curated/zheng-liang/","p":"images/people/p139.webp"},{"k":"meihua","idx":140,"n":"李美花","id":"合作夥伴","c":"健康養生・保健","g":"健康美學與生活","t":"美麗樂生技翡翠星級董事・有機保健推廣","co":"有機保健食品與健康生活推廣合作","u":"https://event.bymyway.com/curated/meihua/","p":"images/people/p140.webp"},{"k":"li-mengzhe-muse","idx":141,"n":"李孟哲","id":"合作夥伴","c":"健康養生・保健","g":"健康美學與生活","t":"歐格睡眠館・佳里客製化床墊","co":"可合作健康美學產品／服務通路與客戶引薦（歐格睡眠館・佳里客製化床墊）","u":"https://event.bymyway.com/curated/li-mengzhe-muse/","p":"images/people/p141.webp"},{"k":"huang-shiheng-muse","idx":142,"n":"黃士恒","id":"合作夥伴","c":"健康養生・保健","g":"健康美學與生活","t":"毛飲樂 寵物飲料推廣・台南","co":"可合作健康美學產品／服務通路與客戶引薦（毛飲樂 寵物飲料推廣・台南）","u":"https://event.bymyway.com/curated/huang-shiheng-muse/","p":"images/people/p142.webp"},{"k":"liao-ziling","idx":143,"n":"廖紫鈴","id":"合作夥伴","c":"健康養生・保健","g":"健康美學與生活","t":"華笙廣告工程副理・美樂家會籍顧問","co":"可合作聯盟行銷通路與團隊招募引薦（華笙廣告工程副理・美樂家會籍顧問）","u":"https://event.bymyway.com/curated/liao-ziling/","p":"images/people/p143.webp"},{"k":"kong-ling-feng","idx":144,"n":"孔令峯","id":"顧問師天團","c":"身心靈・命理開運","g":"健康美學與生活","t":"華人愛心協談與健康家庭促進協會","co":"愛心協談與健康家庭推廣合作","u":"https://event.bymyway.com/curated/kong-ling-feng/","p":"images/people/p144.webp"},{"k":"zhang-qiongfang","idx":145,"n":"張瓊方","id":"顧問師天團","c":"身心靈・命理開運","g":"健康美學與生活","t":"中華身心平衡推廣協會 創會理事長","co":"身心平衡健康推廣與課程合作","u":"https://event.bymyway.com/curated/zhang-qiongfang/","p":"images/people/p145.webp"},{"k":"zou-kuo-su","idx":146,"n":"鄒國蘇醫師","id":"顧問師天團","c":"身心靈・命理開運","g":"健康美學與生活","t":"陪孩子把潛能找回來的早療推手","co":"兒童早期療育與潛能發展諮詢","u":"https://event.bymyway.com/curated/zou-kuo-su/","p":"images/people/p146.webp"},{"k":"chen-alice","idx":147,"n":"陳彥玲博士","id":"顧問師天團","c":"身心靈・命理開運","g":"健康美學與生活","t":"全球健康發展協會副理事長・心身醫學與整體心理學博士","co":"全球健康推廣與心身醫學講座合作","u":"https://event.bymyway.com/curated/chen-alice/","p":"images/people/p147.webp"},{"k":"chen-long","idx":148,"n":"陳龍","id":"顧問師天團","c":"身心靈・命理開運","g":"健康美學與生活","t":"姓名學教授師《改變今生》— 名中透玄機，字裡藏乾坤","co":"可合作課程、講座與企業培訓引薦（姓名學教授師《改變今生》— 名中透玄機，字裡藏乾坤）","u":"https://event.bymyway.com/curated/chen-long/","p":"images/people/p148.webp"},{"k":"cai-ruinong-muse","idx":149,"n":"蔡瑞穠","id":"合作夥伴","c":"身心靈・命理開運","g":"健康美學與生活","t":"台南命名專家・道家陰陽五術研究院","co":"可合作專業服務轉介與企業客戶引薦（台南命名專家・道家陰陽五術研究院）","u":"https://event.bymyway.com/curated/cai-ruinong-muse/","p":"images/people/p149.webp"},{"k":"zhang-yujia","idx":150,"n":"張羽家","id":"合作夥伴","c":"身心靈・命理開運","g":"健康美學與生活","t":"天籟工作室・占卜師與開運精油調配教學","co":"可合作課程、講座與企業培訓引薦（天籟工作室・占卜師與開運精油調配教學）","u":"https://event.bymyway.com/curated/zhang-yujia/","p":"images/people/p150.webp"},{"k":"8ccafe","idx":151,"n":"蕭蓓霖 Michelle","id":"顧問師天團","c":"餐飲・茶飲・咖啡","g":"通路與在地品牌","t":"8C咖啡創辦人・台灣國際咖啡證照協會創會理事長","co":"咖啡證照培訓與咖啡品牌合作","u":"https://event.bymyway.com/curated/8ccafe/","p":"images/people/p151.webp"},{"k":"qiu-weihuang","idx":152,"n":"邱偉晃","id":"合作夥伴","c":"餐飲・茶飲・咖啡","g":"通路與在地品牌","t":"卡堤咖啡有限公司負責人","co":"可合作課程、講座與企業培訓引薦（卡堤咖啡有限公司負責人）","u":"https://event.bymyway.com/curated/qiu-weihuang/","p":"images/people/p152.webp"},{"k":"lin-yanzhen","idx":153,"n":"林延蓁 Alin","id":"顧問師天團","c":"餐飲・茶飲・咖啡","g":"通路與在地品牌","t":"蓁湘雅苑執行長・首席茶藝師","co":"可合作健康美學產品／服務通路與客戶引薦（蓁湘雅苑執行長・首席茶藝師）","u":"https://event.bymyway.com/curated/lin-yanzhen/","p":"images/people/p153.webp"},{"k":"brian-blacktea","idx":154,"n":"莊政安 布萊恩","id":"顧問師天團","c":"餐飲・茶飲・咖啡","g":"通路與在地品牌","t":"布萊恩紅茶創辦人","co":"紅茶品牌通路與加盟合作","u":"https://event.bymyway.com/curated/brian-blacktea/","p":"images/people/p154.webp"},{"k":"zhang-yuzhan","idx":155,"n":"張玉盞","id":"合作夥伴","c":"餐飲・茶飲・咖啡","g":"通路與在地品牌","t":"把一鍋好湯，端到台南人的桌上","co":"可合作通路銷售、經銷與客戶引薦（把一鍋好湯，端到台南人的桌上）","u":"https://event.bymyway.com/curated/zhang-yuzhan/","p":"images/people/p155.webp"},{"k":"zhang-qiongwen","idx":156,"n":"張瓊文","id":"合作夥伴","c":"餐飲・茶飲・咖啡","g":"通路與在地品牌","t":"把台灣的好，端上桌（食品/餐桌品牌）","co":"可合作專業服務轉介與企業客戶引薦（把台灣的好，端上桌）","u":"https://event.bymyway.com/curated/zhang-qiongwen/","p":"images/people/p156.webp"},{"k":"du-yangjun-muse","idx":157,"n":"杜泱峻","id":"合作夥伴","c":"餐飲・茶飲・咖啡","g":"通路與在地品牌","t":"煦多甜點禮盒主理人・金城青商 2025 會長","co":"甜點禮盒通路與青商資源合作","u":"https://event.bymyway.com/curated/du-yangjun-muse/","p":"images/people/p157.webp"},{"k":"gu-yuze-muse","idx":158,"n":"古禹澤","id":"合作夥伴","c":"餐飲・茶飲・咖啡","g":"通路與在地品牌","t":"南方酒館創辦人・蘭花刀主唱 KU","co":"餐酒館場地與音樂演出合作","u":"https://event.bymyway.com/curated/gu-yuze-muse/","p":"images/people/p158.webp"},{"k":"wu-yilong-muse","idx":159,"n":"吳易隆","id":"顧問師天團","c":"餐飲・茶飲・咖啡","g":"通路與在地品牌","t":"rhalife 赤崁糖創辦人——四百年製糖世家第 23 代傳人","co":"可合作通路銷售、經銷與客戶引薦（rhalife 赤崁糖創辦人——四百年製糖世家第 23 代傳人）","u":"https://event.bymyway.com/curated/wu-yilong-muse/","p":"images/people/p159.webp"},{"k":"guo-yuming-muse","idx":160,"n":"郭育銘","id":"合作夥伴","c":"零售品牌・在地好物","g":"通路與在地品牌","t":"大風嶺茶業・梅山太和茶農","co":"茶葉產品通路與溯源合作","u":"https://event.bymyway.com/curated/guo-yuming-muse/","p":"images/people/p160.webp"},{"k":"chen-kuncheng-muse","idx":161,"n":"陳坤成","id":"合作夥伴","c":"零售品牌・在地好物","g":"通路與在地品牌","t":"新港社區合作社・蘇班長安心石斑品牌","co":"可合作品牌行銷、內容與曝光專案引薦（從台積電工程師到石斑魚復仇者聯盟）","u":"https://event.bymyway.com/curated/chen-kuncheng-muse/","p":"images/people/p161.webp"},{"k":"zhang-yu-ci","idx":162,"n":"張育慈","id":"合作夥伴","c":"零售品牌・在地好物","g":"通路與在地品牌","t":"順業肥料資材行 — 彰化溪州．有機肥料與農業資材","co":"與張育慈的專業互補合作、互相引薦客戶","u":"https://event.bymyway.com/curated/zhang-yu-ci/","p":"images/people/p162.webp"},{"k":"wei-gen","idx":163,"n":"賴維根","id":"合作夥伴","c":"零售品牌・在地好物","g":"通路與在地品牌","t":"維根蔬食倡導者・數位農產通路講者","co":"與賴維根的專業互補合作、互相引薦客戶","u":"https://event.bymyway.com/curated/wei-gen/","p":"images/people/p163.webp"},{"k":"yang-chihkai","idx":164,"n":"楊智凱","id":"顧問師天團","c":"零售品牌・在地好物","g":"通路與在地品牌","t":"蘭都觀光工廠副總經理・把台南市花種成一個品牌","co":"觀光工廠經營與品牌通路合作","u":"https://event.bymyway.com/curated/yang-chihkai/","p":"images/people/p164.webp"},{"k":"lovingfamily","idx":165,"n":"李忠儒","id":"顧問師天團","c":"零售品牌・在地好物","g":"通路與在地品牌","t":"戀家小舖創辦人・董事長","co":"品牌零售通路與經銷合作","u":"https://event.bymyway.com/curated/lovingfamily/","p":"images/people/p165.webp"},{"k":"linbaohua","idx":166,"n":"林寶華","id":"顧問師天團","c":"零售品牌・在地好物","g":"通路與在地品牌","t":"寶麗寶銀樓創辦人・府城志工中隊長","co":"銀樓珠寶零售與志工社群串接","u":"https://event.bymyway.com/curated/linbaohua/","p":"images/people/p166.webp"},{"k":"lin-mengkuan","idx":167,"n":"林孟寬","id":"顧問師天團","c":"零售品牌・在地好物","g":"通路與在地品牌","t":"把現場的需求，變成可以執行的計畫","co":"可合作健康美學產品／服務通路與客戶引薦（把現場的需求，變成可以執行的計畫）","u":"https://event.bymyway.com/curated/lin-mengkuan/","p":"images/people/p167.webp"},{"k":"wu-sangui-muse","idx":168,"n":"吳三貴","id":"合作夥伴","c":"汽車・實業通路","g":"通路與在地品牌","t":"南都汽車 TOYOTA 西台南銷售課長","co":"新車銷售通路合作","u":"https://event.bymyway.com/curated/wu-sangui-muse/","p":"images/people/p168.webp"},{"k":"yang-chaoqin-muse","idx":169,"n":"楊朝欽","id":"合作夥伴","c":"汽車・實業通路","g":"通路與在地品牌","t":"立野汽車服務中心・安南在地修護","co":"可合作通路銷售、經銷與客戶引薦（立野汽車服務中心・安南在地修護）","u":"https://event.bymyway.com/curated/yang-chaoqin-muse/","p":"images/people/p169.webp"},{"k":"guo-fengzhi-muse","idx":170,"n":"郭峯志","id":"合作夥伴","c":"汽車・實業通路","g":"通路與在地品牌","t":"峯億車業 FENGYI AUTO・嚴選中古車與高價收購","co":"可合作通路銷售、經銷與客戶引薦（峯億車業 FENGYI AUTO・嚴選中古車與高價收購）","u":"https://event.bymyway.com/curated/guo-fengzhi-muse/","p":"images/people/p170.webp"},{"k":"wei-jianghuang-muse","idx":171,"n":"魏江煌","id":"合作夥伴","c":"汽車・實業通路","g":"通路與在地品牌","t":"薑黃・高雄中古車｜只賣好車，讓時間證明一切","co":"可合作通路銷售、經銷與客戶引薦（薑黃・高雄中古車｜只賣好車，讓時間證明一切）","u":"https://event.bymyway.com/curated/wei-jianghuang-muse/","p":"images/people/p171.webp"},{"k":"chuanfeng","idx":172,"n":"陳川豐","id":"顧問師天團","c":"汽車・實業通路","g":"通路與在地品牌","t":"凱景實業股份有限公司 總經理・董事","co":"實業經營與企業通路合作交流","u":"https://event.bymyway.com/curated/chuanfeng/","p":"images/people/p172.webp"},{"k":"wu-jinchang","idx":173,"n":"吳錦昌","id":"顧問師天團","c":"汽車・實業通路","g":"通路與在地品牌","t":"順發電腦創辦人暨董事長・Run for Future 公益路跑發起人","co":"電腦零售通路合作與公益路跑串接","u":"https://event.bymyway.com/curated/wu-jinchang/","p":"images/people/p173.webp"},{"k":"liu-pinchen","idx":174,"n":"劉品辰 Diane Liu","id":"顧問師天團","c":"政府補助顧問","g":"政府資源與協會","t":"理理創意行銷行銷總監・政府補助與 AI 網站行銷顧問","co":"協助中小企業申請政府補助標案、AI 網站建置與數位行銷資源整合","u":"https://event.bymyway.com/curated/liu-pinchen/","p":"images/people/p174.webp","gov":"中小企業政府補助與 AI 網站行銷整合"},{"k":"chen-qiannuo","idx":175,"n":"陳芊諾（思安）","id":"顧問師天團","c":"政府補助顧問","g":"政府資源與協會","t":"政府標案帶路人・紫銨整合行銷創辦人・QBid 標案軍師共同創辦人","co":"20 年政府標案實戰經驗，選案、寫案、評選簡報到履約驗收一條龍輔導","u":"https://event.bymyway.com/curated/chen-qiannuo/","p":"images/people/p175.webp","gov":"20 年政府標案實戰，選案寫案到履約帶路"}];
+
+const SCRIPT_META = {
+  coach_a: {
+    id: "coach_a",
+    short: "稿一 A｜一般已深聊夥伴／顧問",
+    tag: "稿一 A｜大樹教練親發",
+    title: "一般已深聊夥伴／顧問",
+    audience: "先前已跟大樹教練線上深聊過、熟悉彼此理念的夥伴與顧問。",
+    cls: ""
+  },
+  coach_b: {
+    id: "coach_b",
+    short: "稿一 B｜已離會老夥伴",
+    tag: "稿一 B｜大樹教練親發",
+    title: "已離會老夥伴",
+    audience: "雖然已經離開分會，但專業紮實、彼此留有情誼的老夥伴。",
+    cls: ""
+  },
+  peipei: {
+    id: "peipei",
+    short: "稿二｜佩佩老師專用大師跟進版",
+    tag: "稿二｜佩佩老師專用",
+    title: "大師級／顧問級人物",
+    audience: "業界前輩、重量級顧問或高影響力人物，由佩佩老師出面尊榮邀請。",
+    cls: "peipei"
+  }
+};
+
+const DEFAULT_TEMPLATES = {
+  coach_a: `{姓名}您好，我是大樹教練！
+很感恩先前有機緣與您線上深聊，讓我有機會更多認識您。回到我做這件事最單純的初心——「這世界有太多被埋沒的實力派，我想讓有才華、有資源的人彼此被看見，當夥伴們要找顧問或專家，不用繞遠路或踩坑，真正找得到有實力的顧問及專家。」
+
+所以我用 AI 整理了您在網路上公開的介紹，幫您做了一個專屬個人品牌頁，放在我們的「顧問師天團・人才軍火庫」裡，讓需要找專業合作的人能看見您（對方可直接找您，也能透過我引薦）：
+👉 您的專屬個人品牌頁：{個人頁面網址}
+👉 顧問師天團・人才軍火庫總覽：https://event.bymyway.com/curated/skyteam/
+
+基於對您品牌的尊重，請您先幫我過目一下——內容若有想增修、調整，或暫時不想公開的地方，請隨時跟我說，我 100% 尊重您的決定！如果覺得很棒沒問題，再麻煩回我一聲「OK」，我就放心留著繼續替您曝光推廣喔！謝謝您！`,
+
+  coach_b: `{姓名}您好，我是大樹教練。
+由於這大半年以來我很認真地在學習 AI，也在用 AI 來幫助夥伴們的品牌被曝光；雖然您沒有在分會了，但在我印象裡，您一直是一位專業性夠強的好夥伴，這份情誼我一直都留著。
+
+最近我用 AI 搜尋您在網路公開的資料，幫您做了一個專屬的個人品牌宣傳頁，放進我們的「顧問師天團・人才軍火庫」合作名單裡，希望以後大家找您這個領域的專家時，依然找得到您：
+👉 您的專屬個人品牌頁：{個人頁面網址}
+👉 顧問師天團・人才軍火庫總覽：https://event.bymyway.com/curated/skyteam/
+
+給您過目看看！資料如果有任何想補充、修改，或者暫時不方便公開的地方，直接跟我說就行；如果覺得沒問題，回我一聲「OK」，我就放心幫您繼續宣傳曝光喔！祝事業順心！`,
+
+  peipei: `{姓名}您好，我是佩佩老師！
+先前大樹教練跟您線上深聊完一直非常欣賞您，常跟我們說您是業界真正正派、有真功夫的顧問級前輩。
+
+教練目前正在推動一個「顧問師天團・人才軍火庫」計畫，希望讓更多有上進心、想創業的年輕人與中小企業主，在路上少繞遠路、少踩坑，能直接找到像您這樣正派又厲害的老師請益或合作。
+
+由於您本身的影響力，我們透過 AI 在網路上公開搜尋，幫您製作一頁專屬介紹，放進大樹教練的「顧問師天團・人才軍火庫」裡，讓更多優秀的人彼此被看見：
+👉 您的專屬個人品牌頁：{個人頁面網址}
+👉 顧問師天團・人才軍火庫總覽：https://event.bymyway.com/curated/skyteam/
+
+這個就是 AI 製作關於您個人品牌的頁面，您看一下，是否有要增加或減少的資訊；當然，若您覺得不合適，我們立即刪除這份網頁。
+若您也喜歡或是認同我們的理念，我們也盡綿薄之力，幫有才華、有資源、有能力的人被看見，同時您隨時都可以調整內容或撤下。
+
+您方便回我一聲「OK」，或是告訴我們有哪些地方要修改；若不合適我們就立刻刪除這個網頁，請問您意下如何？`
+};
+
+const INVITE_SCRIPTS = [
+  {
+    id: "inv_coach",
+    tag: "版本 A｜大樹教練邀請新夥伴",
+    cls: "",
+    title: "請新認識的夥伴主動填表，幫他免費做品牌頁",
+    audience: "剛認識、聊完很投緣，但還沒製作個人品牌頁的實力派夥伴。",
+    body: (n) => `${salutation(n)}，我是大樹教練！
+很開心最近與您交流，我很想讓更多有才華、有資源的好夥伴彼此被看見，讓大家找專業合作時不用繞遠路或踩坑。
+
+我們目前正在建置「顧問師天團・人才軍火庫」，先給您看看已經上線的總覽頁面：
+👉 ${SKYTEAM_URL}
+
+如果您也願意一起被看見，只要花 5 分鐘填這張登錄表（一張照片、一段故事，填完還能拿到專屬修改連結），我們的團隊就會免費幫您製作一頁專屬的個人品牌網頁，完成後一樣先給您過目確認才公開曝光：
+👉 夥伴資料登錄表：${PARTNER_FORM_URL}
+
+期待幫您把好名聲傳得更遠！`
+  },
+  {
+    id: "inv_peipei",
+    tag: "版本 B｜佩佩老師高規格禮遇版",
+    cls: "peipei",
+    title: "邀請業界專家／前輩親自提供資料",
+    audience: "還沒製作頁面、希望用最正式尊重的方式邀請老師親自提供素材。",
+    body: (n) => `${salutation(n)}，我是佩佩老師！
+大樹教練一直很欣賞您的專業與口碑，希望能邀請您加入我們的「顧問師天團・人才軍火庫」，讓更多想學習、找合作的年輕創業者與中小企業主少踩坑，直接找得到像您這樣正派又厲害的老師請益。
+
+先附上目前的總覽頁面讓您參考：
+👉 ${SKYTEAM_URL}
+
+為了最完整呈現您的品牌形象，若您願意支持這個理念，誠摯邀請您花 5 分鐘填寫以下登錄表，提供您最滿意的照片與介紹；我們會免費為您打造專屬個人品牌頁，完成後先請您過目 OK 再公開曝光（隨時也能調整或撤下）：
+👉 夥伴資料登錄表：${PARTNER_FORM_URL}
+
+有任何需要我協助的地方，隨時跟我說一聲喔！`
+  },
+  {
+    id: "inv_event",
+    tag: "版本 C｜活動講師／工作人員／贊助商專用",
+    cls: "",
+    title: "活動合作夥伴一次登錄（講師／場控／贊助商）",
+    audience: "即將合作活動的講師、工作人員與贊助商，收集完直接做宣傳素材與介紹頁。",
+    body: (n) => `${salutation(n)}！謝謝您大力支持這次的活動合作！
+為了幫您把曝光與介紹做到最到位，麻煩花 5 分鐘填寫這份「活動夥伴資料登錄表」（講師／工作人員／贊助廠商三種身分共用，選完身分就會自動打開對應欄位）：
+👉 ${EVENT_PARTNER_URL}
+
+同時也分享我們的「顧問師天團・人才軍火庫」總覽讓您看看：
+👉 ${SKYTEAM_URL}
+
+資料送出後我們團隊會立即收到通知，幫您製作專屬介紹資料，完成後會再傳給您確認喔！`
+  }
+];
+
+const STATUS_DEFS = [
+  { v: "pending", label: "待通知" },
+  { v: "sent",    label: "已發送" },
+  { v: "ok",      label: "已授權 OK" },
+  { v: "edit",    label: "需修改" },
+  { v: "off",     label: "已下架" }
+];
+
+function salutation(rawName){
+  const nm = (rawName || "").trim();
+  if(!nm) return "您好";
+  return /[A-Za-z0-9]$/.test(nm) ? `${nm} 您好` : `${nm}您好`;
+}
+
+function defaultState(){
+  return {
+    activeScript: "coach_a",
+    statuses: {},
+    stars: {},
+    notes: {},
+    customTemplates: {},
+    gen: { script: "coach_a", name: "", url: "" },
+    inviteName: "",
+    present: false,
+    updatedAt: null
+  };
+}
+
+function loadState(){
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if(!raw) return defaultState();
+    const parsed = JSON.parse(raw);
+    return { ...defaultState(), ...parsed, statuses: parsed.statuses || {}, stars: parsed.stars || {}, notes: parsed.notes || {}, customTemplates: parsed.customTemplates || {}, gen: { ...defaultState().gen, ...(parsed.gen || {}) } };
+  } catch (e) {
+    return defaultState();
+  }
+}
+
+let state = loadState();
+let filterGroup = "all";
+let filterStatus = "all";
+let filterDomain = "all";
+let sortOrder = "default";
+let searchQuery = "";
+let modalPersonKey = null;
+
+function saveState(touchTime = false){
+  if(touchTime) state.updatedAt = new Date().toISOString();
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+}
+
+function getTemplate(scriptId){
+  const custom = state.customTemplates[scriptId];
+  return (typeof custom === "string" && custom.trim()) ? custom : DEFAULT_TEMPLATES[scriptId];
+}
+
+function buildMessage(scriptId, name, url){
+  const tpl = getTemplate(scriptId);
+  const safeName = (name || "夥伴").trim();
+  const spaceAfterEng = /[A-Za-z0-9]$/.test(safeName) ? " " : "";
+  return tpl
+    .replaceAll("{姓名}您好", `${safeName}${spaceAfterEng}您好`)
+    .replaceAll("{姓名}", safeName)
+    .replaceAll("{個人頁面網址}", (url || "").trim() || "（請填入專屬品牌頁網址）");
+}
+
+function escapeHtml(str){
+  return String(str || "").replace(/[&<>"']/g, m => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+}
+
+function getPersonStatus(key){
+  return state.statuses[key] || "pending";
+}
+
+function setPersonStatus(key, status, quiet = false){
+  if(status === "pending") delete state.statuses[key];
+  else state.statuses[key] = status;
+  saveState(true);
+  updateStatsUI();
+  // Patch card in place for zero scroll jump
+  const card = document.querySelector(`.p-card[data-key="${CSS.escape(key)}"]`);
+  if(card){
+    card.dataset.status = status;
+    card.querySelectorAll(".st-pill").forEach(btn => btn.classList.toggle("on", btn.dataset.v === status));
+    if(filterStatus !== "all" && filterStatus !== status){
+      renderCards();
+    }
+  } else {
+    renderCards();
+  }
+  if(!quiet){
+    const lbl = STATUS_DEFS.find(d => d.v === status)?.label || status;
+    showToast(`已更新狀態為「${lbl}」`);
+  }
+}
+
+function toggleStar(key){
+  if(state.stars[key]) delete state.stars[key];
+  else state.stars[key] = true;
+  saveState(true);
+  updateStatsUI();
+  const card = document.querySelector(`.p-card[data-key="${CSS.escape(key)}"]`);
+  if(card){
+    const btn = card.querySelector(".star-btn");
+    const on = !!state.stars[key];
+    btn.classList.toggle("on", on);
+    btn.textContent = on ? "★" : "☆";
+    btn.setAttribute("aria-pressed", String(on));
+  }
+  if(filterGroup === "star") renderCards();
+}
+
+async function copyText(text){
+  if(navigator.clipboard && window.isSecureContext){
+    try {
+      await navigator.clipboard.writeText(text);
+      return true;
+    } catch (e) {}
+  }
+  const ta = document.createElement("textarea");
+  ta.value = text;
+  ta.style.position = "fixed";
+  ta.style.left = "-9999px";
+  ta.style.top = "0";
+  document.body.appendChild(ta);
+  ta.focus();
+  ta.select();
+  let ok = false;
+  try { ok = document.execCommand("copy"); } catch (e) {}
+  document.body.removeChild(ta);
+  return ok;
+}
+
+function showToast(msg, actionLabel, onAction){
+  const wrap = document.getElementById("toastWrap");
+  const el = document.createElement("div");
+  el.className = "toast";
+  const span = document.createElement("span");
+  span.textContent = msg;
+  el.appendChild(span);
+  if(actionLabel && onAction){
+    const b = document.createElement("button");
+    b.type = "button";
+    b.textContent = actionLabel;
+    b.addEventListener("click", () => { onAction(); el.remove(); });
+    el.appendChild(b);
+  }
+  wrap.appendChild(el);
+  setTimeout(() => { el.style.opacity = "0"; el.style.transition = "opacity .25s ease"; setTimeout(() => el.remove(), 260); }, actionLabel ? 4200 : 2500);
+}
+
+function animateNumber(el, target){
+  const current = parseInt(el.textContent, 10);
+  if(Number.isNaN(current) || current === target){ el.textContent = String(target); return; }
+  const start = performance.now();
+  const dur = 260;
+  function tick(now){
+    const t = Math.min(1, (now - start) / dur);
+    el.textContent = String(Math.round(current + (target - current) * t));
+    if(t < 1) requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+}
+
+function getCounts(){
+  const c = { total: PEOPLE.length, pending: 0, sent: 0, ok: 0, edit: 0, off: 0, star: 0, core: 0, gov: 0, skyteam: 0, partner: 0 };
+  for(const p of PEOPLE){
+    const st = getPersonStatus(p.k);
+    c[st] = (c[st] || 0) + 1;
+    if(state.stars[p.k]) c.star++;
+    if(p.id === "核心隊員") c.core++;
+    if(p.id === "顧問師天團") c.skyteam++;
+    if(p.id === "合作夥伴") c.partner++;
+    if(p.gov) c.gov++;
+  }
+  return c;
+}
+
+function updateStatsUI(){
+  const c = getCounts();
+  const contacted = c.sent + c.ok + c.edit + c.off;
+  const pct = Math.round((contacted / c.total) * 100);
+
+  animateNumber(document.getElementById("kpiTotal"), c.total);
+  animateNumber(document.getElementById("kpiPending"), c.pending);
+  animateNumber(document.getElementById("kpiSent"), c.sent);
+  animateNumber(document.getElementById("kpiOk"), c.ok);
+  document.getElementById("heroPct").textContent = `${pct}% 已聯絡`;
+
+  document.getElementById("barOkTxt").textContent = c.ok;
+  document.getElementById("barSentTxt").textContent = c.sent;
+  document.getElementById("barEditTxt").textContent = c.edit;
+  document.getElementById("barOffTxt").textContent = c.off;
+  document.getElementById("barOk").style.width = `${(c.ok / c.total) * 100}%`;
+  document.getElementById("barSent").style.width = `${(c.sent / c.total) * 100}%`;
+  document.getElementById("barEdit").style.width = `${(c.edit / c.total) * 100}%`;
+  document.getElementById("barOff").style.width = `${(c.off / c.total) * 100}%`;
+
+  document.getElementById("cnt-all").textContent = c.total;
+  document.getElementById("cnt-core").textContent = c.core;
+  document.getElementById("cnt-gov").textContent = c.gov;
+  document.getElementById("cnt-star").textContent = c.star;
+  document.getElementById("cnt-skyteam").textContent = c.skyteam;
+  document.getElementById("cnt-partner").textContent = c.partner;
+
+  document.getElementById("sc-pending").textContent = c.pending;
+  document.getElementById("sc-sent").textContent = c.sent;
+  document.getElementById("sc-ok").textContent = c.ok;
+  document.getElementById("sc-edit").textContent = c.edit;
+  document.getElementById("sc-off").textContent = c.off;
+
+  // Backup tab stats
+  document.getElementById("st-total").textContent = c.total;
+  document.getElementById("st-pending").textContent = c.pending;
+  document.getElementById("st-sent").textContent = c.sent;
+  document.getElementById("st-ok").textContent = c.ok;
+  document.getElementById("st-edit").textContent = c.edit;
+  document.getElementById("st-off").textContent = c.off;
+
+  const upd = document.getElementById("lastUpdatedInfo");
+  if(state.updatedAt){
+    const d = new Date(state.updatedAt);
+    upd.textContent = `最近更新時間：${d.toLocaleString("zh-TW", { hour12: false })}（共 ${c.star} 位標記 ★ 熟顧問師）`;
+  } else {
+    upd.textContent = "尚未有發送異動紀錄。";
+  }
+
+  // Action needed list
+  const need = PEOPLE.filter(p => ["edit", "off"].includes(getPersonStatus(p.k)));
+  const box = document.getElementById("actionNeededList");
+  if(!need.length){
+    box.innerHTML = "目前沒有需要修改或已下架的夥伴。";
+  } else {
+    box.innerHTML = need.map(p => {
+      const st = getPersonStatus(p.k);
+      const badge = st === "edit" ? '<span class="badge gov">需修改</span>' : '<span class="badge" style="background:var(--st-off-bg);color:var(--st-off-fg)">已下架</span>';
+      const note = state.notes[p.k] ? `｜備註：${escapeHtml(state.notes[p.k])}` : "";
+      return `<div style="padding:8px 0;border-bottom:1px dashed var(--line);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><span>${badge} <strong>${escapeHtml(p.n)}</strong>${note}</span><a href="${escapeHtml(p.u)}" target="_blank" rel="noopener">查看頁面 ↗</a></div>`;
+    }).join("");
+  }
+}
+
+function getFilteredPeople(){
+  const q = searchQuery.trim().toLowerCase();
+  let list = PEOPLE.filter(p => {
+    if(filterGroup === "core" && p.id !== "核心隊員") return false;
+    if(filterGroup === "gov" && !p.gov) return false;
+    if(filterGroup === "star" && !state.stars[p.k]) return false;
+    if(filterGroup === "skyteam" && p.id !== "顧問師天團") return false;
+    if(filterGroup === "partner" && p.id !== "合作夥伴") return false;
+    if(filterStatus !== "all" && getPersonStatus(p.k) !== filterStatus) return false;
+    if(filterDomain !== "all" && p.g !== filterDomain) return false;
+    if(q){
+      const hay = `${p.n} ${p.t} ${p.c} ${p.g} ${p.co} ${p.id} ${p.u} ${p.gov || ""} ${state.notes[p.k] || ""}`.toLowerCase();
+      if(!hay.includes(q)) return false;
+    }
+    return true;
+  });
+  if(sortOrder === "newest"){
+    list = [...list].sort((a, b) => b.idx - a.idx);
+  } else if(sortOrder === "pending_first"){
+    const rank = { pending: 0, edit: 1, sent: 2, ok: 3, off: 4 };
+    list = [...list].sort((a, b) => (rank[getPersonStatus(a.k)] - rank[getPersonStatus(b.k)]) || (a.idx - b.idx));
+  } else if(sortOrder === "star_first"){
+    list = [...list].sort((a, b) => ((state.stars[b.k] ? 1 : 0) - (state.stars[a.k] ? 1 : 0)) || (a.idx - b.idx));
+  }
+  return list;
+}
+
+function avatarHtml(p){
+  const initial = escapeHtml((p.n || "？").slice(0, 1));
+  if(p.p){
+    return `<div class="avatar"><img src="${escapeHtml(p.p)}" alt="${escapeHtml(p.n)} 頭像" loading="lazy" onerror="this.parentElement.textContent='${initial}'"></div>`;
+  }
+  return `<div class="avatar" aria-hidden="true">${initial}</div>`;
+}
+
+function idBadgeHtml(id){
+  if(id === "核心隊員") return `<span class="badge core">核心隊員</span>`;
+  if(id === "顧問師天團") return `<span class="badge sky">顧問師天團</span>`;
+  return `<span class="badge">合作夥伴</span>`;
+}
+
+const COPY_SVG = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>';
+const CHECK_SVG = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0"><polyline points="20 6 9 17 4 12"/></svg>';
+
+function renderCards(){
+  const grid = document.getElementById("cardsGrid");
+  const list = getFilteredPeople();
+  document.getElementById("visibleCount").textContent = String(list.length);
+  document.getElementById("activeScriptName").textContent = SCRIPT_META[state.activeScript].short;
+
+  if(!list.length){
+    grid.innerHTML = `<div class="empty-state"><strong>找不到符合條件的夥伴</strong><p style="margin:6px 0 12px">可以試著清除關鍵字、切換分類或重設篩選。</p><button type="button" class="btn btn-outline btn-sm" id="emptyResetBtn">重設全部篩選</button></div>`;
+    const b = document.getElementById("emptyResetBtn");
+    if(b) b.addEventListener("click", resetFilters);
+    return;
+  }
+
+  grid.innerHTML = list.map(p => {
+    const st = getPersonStatus(p.k);
+    const starred = !!state.stars[p.k];
+    const note = state.notes[p.k] || "";
+    const shortUrl = p.u.replace(/^https:\/\/event\.bymyway\.com\/curated\//, "/curated/");
+    return `
+      <article class="p-card" data-key="${escapeHtml(p.k)}" data-status="${st}">
+        <div class="p-head">
+          ${avatarHtml(p)}
+          <div class="p-info">
+            <div class="p-name-row">
+              <div class="card-name">${escapeHtml(p.n)}</div>
+              <button type="button" class="star-btn ${starred ? "on" : ""}" data-star="${escapeHtml(p.k)}" aria-label="標記熟顧問師" aria-pressed="${starred}" title="加入／移出 ★ 熟顧問師">${starred ? "★" : "☆"}</button>
+            </div>
+            <div class="p-badges">
+              ${idBadgeHtml(p.id)}
+              ${p.gov ? `<span class="badge gov">政府標案</span>` : ""}
+              <span class="badge cat">${escapeHtml(p.c || p.g)}</span>
+            </div>
+          </div>
+        </div>
+        <p class="p-title" title="${escapeHtml(p.t)}">${escapeHtml(p.t || p.co)}</p>
+        <div class="p-url">個人頁：<a href="${escapeHtml(p.u)}" target="_blank" rel="noopener">${escapeHtml(shortUrl)}</a></div>
+        <div class="p-note-preview ${note ? "show" : ""}">📝 ${escapeHtml(note)}</div>
+        <div class="st-group" role="group" aria-label="${escapeHtml(p.n)} 發送狀態">
+          ${STATUS_DEFS.map(d => `<button type="button" class="st-pill ${st === d.v ? "on" : ""}" data-set-status="${d.v}" data-k="${escapeHtml(p.k)}" data-v="${d.v}">${d.label}</button>`).join("")}
+        </div>
+        <button type="button" class="copy-cta" data-copy-person="${escapeHtml(p.k)}">${COPY_SVG}<span>一鍵複製專屬 LINE 訊息</span></button>
+        <div class="p-foot">
+          <button type="button" class="btn btn-soft btn-sm" data-preview="${escapeHtml(p.k)}">預覽／微調文案</button>
+          <a class="btn btn-outline btn-sm" href="${escapeHtml(p.u)}" target="_blank" rel="noopener">看個人頁 ↗</a>
+        </div>
+      </article>
+    `;
+  }).join("");
+}
+
+function resetFilters(){
+  filterGroup = "all";
+  filterStatus = "all";
+  filterDomain = "all";
+  sortOrder = "default";
+  searchQuery = "";
+  document.getElementById("searchInput").value = "";
+  document.getElementById("searchClear").classList.remove("show");
+  document.getElementById("domainFilter").value = "all";
+  document.getElementById("sortOrder").value = "default";
+  document.querySelectorAll("#groupFilters .chip").forEach(b => b.classList.toggle("active", b.dataset.group === "all"));
+  document.querySelectorAll("#statusFilters .chip").forEach(b => b.classList.toggle("active", b.dataset.status === "all"));
+  renderCards();
+}
+
+function setActiveScript(scriptId){
+  state.activeScript = scriptId;
+  saveState(false);
+  document.querySelectorAll(".sw-card").forEach(c => {
+    const on = c.dataset.script === scriptId;
+    c.classList.toggle("active", on);
+    c.setAttribute("aria-pressed", String(on));
+  });
+  document.getElementById("activeScriptName").textContent = SCRIPT_META[scriptId].short;
+  document.getElementById("tplEditorLabel").textContent = SCRIPT_META[scriptId].short;
+  document.getElementById("tplEditorArea").value = getTemplate(scriptId);
+}
+
+function highlightTemplate(text){
+  let safe = escapeHtml(text);
+  safe = safe.replace(/\{姓名\}/g, '<span class="ph">〔姓名〕</span>');
+  safe = safe.replace(/\{個人頁面網址\}/g, '<span class="ph">〔個人頁面網址〕</span>');
+  safe = safe.replace(/(https:\/\/event\.bymyway\.com\/[^\s<]+)/g, '<a class="lnk" href="$1" target="_blank" rel="noopener">$1</a>');
+  return safe;
+}
+
+function renderScriptOverview(){
+  const box = document.getElementById("scriptOverviewList");
+  box.innerHTML = ["coach_a", "coach_b", "peipei"].map(id => {
+    const m = SCRIPT_META[id];
+    return `
+      <article class="script-card reveal in">
+        <div class="sc-head">
+          <div>
+            <span class="sc-kicker ${m.cls}">${m.tag}</span>
+            <h3 style="font-size:22px">${m.title}</h3>
+            <p style="font-size:14px;color:var(--ink2);margin:4px 0 0">適用對象：${m.audience}</p>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button type="button" class="btn btn-primary btn-sm" data-use-script="${id}">套用到 175 位名單</button>
+            <button type="button" class="btn btn-outline btn-sm" data-copy-tpl="${id}">複製公版文字</button>
+          </div>
+        </div>
+        <div class="script-body">${highlightTemplate(getTemplate(id))}</div>
+      </article>
+    `;
+  }).join("");
+}
+
+function renderInviteScripts(){
+  const nm = state.inviteName || "";
+  const box = document.getElementById("inviteScriptsList");
+  box.innerHTML = INVITE_SCRIPTS.map(s => {
+    const text = s.body(nm);
+    return `
+      <article class="script-card reveal in">
+        <div class="sc-head">
+          <div>
+            <span class="sc-kicker ${s.cls}">${s.tag}</span>
+            <h3 style="font-size:21px">${s.title}</h3>
+            <p style="font-size:14px;color:var(--ink2);margin:4px 0 0">適用對象：${s.audience}</p>
+          </div>
+          <button type="button" class="btn btn-primary btn-sm" data-copy-invite="${s.id}">${COPY_SVG}<span>一鍵複製這段邀請話術</span></button>
+        </div>
+        <div class="script-body">${escapeHtml(text).replace(/(https:\/\/event\.bymyway\.com\/[^\s<]+)/g, '<a class="lnk" href="$1" target="_blank" rel="noopener">$1</a>')}</div>
+      </article>
+    `;
+  }).join("");
+}
+
+function updateCustomGenPreview(){
+  const s = document.getElementById("genScript").value;
+  const n = document.getElementById("genName").value;
+  const u = document.getElementById("genUrl").value;
+  state.gen = { script: s, name: n, url: u };
+  saveState(false);
+  document.getElementById("genPreview").value = buildMessage(s, n || "夥伴", u || "https://event.bymyway.com/curated/您的頁面/");
+}
+
+function switchTab(tabId, scrollToId = null){
+  const rail = document.getElementById("topProgress");
+  rail.classList.add("active");
+  rail.style.width = "65%";
+  setTimeout(() => { rail.style.width = "100%"; }, 80);
+  setTimeout(() => { rail.classList.remove("active"); rail.style.width = "0%"; }, 380);
+
+  document.querySelectorAll(".tab").forEach(b => b.setAttribute("aria-selected", String(b.dataset.tab === tabId)));
+  document.querySelectorAll(".view").forEach(v => v.classList.toggle("on", v.id === `view-${tabId}`));
+  if(tabId === "scripts") renderScriptOverview();
+  if(tabId === "invite") renderInviteScripts();
+  if(tabId === "backup") updateStatsUI();
+
+  if(scrollToId){
+    setTimeout(() => {
+      const target = document.getElementById(scrollToId);
+      if(target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+    }, 60);
+  } else {
+    window.scrollTo({ top: 0, behavior: "instant" });
+  }
+  history.replaceState(null, "", `#${tabId}`);
+}
+
+function openMsgModal(key){
+  const p = PEOPLE.find(x => x.k === key);
+  if(!p) return;
+  modalPersonKey = key;
+  document.getElementById("modalTitle").textContent = `專屬訊息｜${p.n}`;
+  document.getElementById("modalSub").textContent = `${p.id}${p.gov ? "・政府標案" : ""}｜${p.t || p.c}`;
+  document.getElementById("modalScriptSwitch").value = state.activeScript;
+  document.getElementById("modalMsgArea").value = buildMessage(state.activeScript, p.n, p.u);
+  document.getElementById("modalNoteInput").value = state.notes[p.k] || "";
+  document.getElementById("modalOpenPage").href = p.u;
+  document.getElementById("msgModal").classList.add("open");
+}
+
+function closeMsgModal(){
+  document.getElementById("msgModal").classList.remove("open");
+  modalPersonKey = null;
+}
+
+function exportBackup(){
+  const payload = {
+    app: "skyteam-outreach-sop",
+    version: 1,
+    exportedAt: new Date().toISOString(),
+    data: state
+  };
+  const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  const dateStr = new Date().toISOString().slice(0, 10);
+  a.href = url;
+  a.download = `skyteam-outreach-backup-${dateStr}.json`;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  URL.revokeObjectURL(url);
+  showToast("已下載 JSON 備份檔");
+}
+
+function importBackup(file){
+  if(!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    try {
+      const parsed = JSON.parse(String(reader.result));
+      const data = parsed.data && typeof parsed.data === "object" ? parsed.data : parsed;
+      state = {
+        ...defaultState(),
+        ...data,
+        statuses: data.statuses || {},
+        stars: data.stars || {},
+        notes: data.notes || {},
+        customTemplates: data.customTemplates || {},
+        gen: { ...defaultState().gen, ...(data.gen || {}) }
+      };
+      saveState(true);
+      setActiveScript(state.activeScript);
+      document.getElementById("inviteNameInput").value = state.inviteName || "";
+      document.getElementById("genScript").value = state.gen.script;
+      document.getElementById("genName").value = state.gen.name;
+      document.getElementById("genUrl").value = state.gen.url;
+      updateCustomGenPreview();
+      updateStatsUI();
+      renderCards();
+      renderScriptOverview();
+      renderInviteScripts();
+      showToast("備份檔已成功還原！");
+    } catch (e) {
+      showToast("匯入失敗：請確認是正確的 JSON 備份檔");
+    }
+  };
+  reader.readAsText(file, "utf-8");
+}
+
+function initDomains(){
+  const domains = [...new Set(PEOPLE.map(p => p.g).filter(Boolean))];
+  const sel = document.getElementById("domainFilter");
+  domains.forEach(d => {
+    const cnt = PEOPLE.filter(p => p.g === d).length;
+    const opt = document.createElement("option");
+    opt.value = d;
+    opt.textContent = `${d}（${cnt}）`;
+    sel.appendChild(opt);
+  });
+}
+
+function initReveal(){
+  const items = document.querySelectorAll(".reveal");
+  if(!("IntersectionObserver" in window)){
+    items.forEach(el => el.classList.add("in"));
+    return;
+  }
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(ent => {
+      if(ent.isIntersecting){
+        ent.target.classList.add("in");
+        io.unobserve(ent.target);
+      }
+    });
+  }, { threshold: 0.06 });
+  items.forEach(el => io.observe(el));
+}
+
+function bindEvents(){
+  // Scroll bar shadow
+  window.addEventListener("scroll", () => {
+    document.getElementById("topbar").classList.toggle("scrolled", window.scrollY > 10);
+  }, { passive: true });
+
+  // Tabs & go links
+  document.querySelectorAll(".tab").forEach(b => b.addEventListener("click", () => switchTab(b.dataset.tab)));
+  document.querySelectorAll("[data-go]").forEach(el => el.addEventListener("click", e => {
+    e.preventDefault();
+    switchTab(el.dataset.go);
+  }));
+  document.getElementById("openCustomGenBtn").addEventListener("click", () => switchTab("scripts", "customGenSection"));
+
+  // Present mode
+  const presentBtn = document.getElementById("presentBtn");
+  document.body.classList.toggle("present", !!state.present);
+  presentBtn.setAttribute("aria-pressed", String(!!state.present));
+  presentBtn.addEventListener("click", () => {
+    state.present = !state.present;
+    document.body.classList.toggle("present", state.present);
+    presentBtn.setAttribute("aria-pressed", String(state.present));
+    saveState(false);
+    showToast(state.present ? "已開啟大字閱讀模式" : "已恢復標準字級");
+  });
+
+  // Script selector cards
+  document.querySelectorAll(".sw-card").forEach(c => c.addEventListener("click", () => {
+    setActiveScript(c.dataset.script);
+    showToast(`已切換為：${SCRIPT_META[c.dataset.script].short}`);
+  }));
+
+  // Template editor
+  document.getElementById("toggleTplEditor").addEventListener("click", () => {
+    document.getElementById("tplEditorBox").classList.toggle("open");
+  });
+  document.getElementById("tplEditorArea").addEventListener("input", e => {
+    state.customTemplates[state.activeScript] = e.target.value;
+    saveState(false);
+  });
+  document.getElementById("resetTplBtn").addEventListener("click", () => {
+    delete state.customTemplates[state.activeScript];
+    saveState(false);
+    document.getElementById("tplEditorArea").value = DEFAULT_TEMPLATES[state.activeScript];
+    showToast("已恢復為教練原始定稿");
+  });
+
+  // Group filter chips
+  document.querySelectorAll("#groupFilters .chip").forEach(b => b.addEventListener("click", () => {
+    filterGroup = b.dataset.group;
+    document.querySelectorAll("#groupFilters .chip").forEach(x => x.classList.toggle("active", x === b));
+    renderCards();
+  }));
+
+  // Status filter chips
+  document.querySelectorAll("#statusFilters .chip").forEach(b => b.addEventListener("click", () => {
+    filterStatus = b.dataset.status;
+    document.querySelectorAll("#statusFilters .chip").forEach(x => x.classList.toggle("active", x === b));
+    renderCards();
+  }));
+
+  // Search / domain / sort
+  const sInput = document.getElementById("searchInput");
+  const sClear = document.getElementById("searchClear");
+  sInput.addEventListener("input", () => {
+    searchQuery = sInput.value;
+    sClear.classList.toggle("show", !!searchQuery);
+    renderCards();
+  });
+  sClear.addEventListener("click", () => {
+    searchQuery = "";
+    sInput.value = "";
+    sClear.classList.remove("show");
+    sInput.focus();
+    renderCards();
+  });
+  document.getElementById("domainFilter").addEventListener("change", e => { filterDomain = e.target.value; renderCards(); });
+  document.getElementById("sortOrder").addEventListener("change", e => { sortOrder = e.target.value; renderCards(); });
+  document.getElementById("resetFiltersBtn").addEventListener("click", resetFilters);
+
+  // Delegated card actions
+  document.getElementById("cardsGrid").addEventListener("click", async e => {
+    const copyBtn = e.target.closest("[data-copy-person]");
+    if(copyBtn){
+      const key = copyBtn.dataset.copyPerson;
+      const p = PEOPLE.find(x => x.k === key);
+      if(!p) return;
+      const msg = buildMessage(state.activeScript, p.n, p.u);
+      const ok = await copyText(msg);
+      if(ok){
+        copyBtn.classList.add("copied");
+        copyBtn.innerHTML = `${CHECK_SVG}<span>已複製 ✓（可直接貼到 LINE）</span>`;
+        setTimeout(() => {
+          copyBtn.classList.remove("copied");
+          copyBtn.innerHTML = `${COPY_SVG}<span>一鍵複製專屬 LINE 訊息</span>`;
+        }, 2400);
+        const curSt = getPersonStatus(key);
+        if(curSt === "pending"){
+          showToast(`已複製 ${p.n} 的專屬訊息！`, "順便標為已發送", () => setPersonStatus(key, "sent"));
+        } else {
+          showToast(`已複製 ${p.n} 的專屬訊息！`);
+        }
+      } else {
+        openMsgModal(key);
+        showToast("瀏覽器限制自動複製，已幫您打開全文方便長按複製");
+      }
+      return;
+    }
+
+    const stBtn = e.target.closest("[data-set-status]");
+    if(stBtn){
+      setPersonStatus(stBtn.dataset.k, stBtn.dataset.setStatus);
+      return;
+    }
+
+    const starBtn = e.target.closest("[data-star]");
+    if(starBtn){
+      toggleStar(starBtn.dataset.star);
+      return;
+    }
+
+    const prevBtn = e.target.closest("[data-preview]");
+    if(prevBtn){
+      openMsgModal(prevBtn.dataset.preview);
+    }
+  });
+
+  // Script overview delegated actions
+  document.getElementById("scriptOverviewList").addEventListener("click", async e => {
+    const useBtn = e.target.closest("[data-use-script]");
+    if(useBtn){
+      setActiveScript(useBtn.dataset.useScript);
+      switchTab("roster");
+      showToast(`已套用「${SCRIPT_META[useBtn.dataset.useScript].short}」到 175 位名單`);
+      return;
+    }
+    const copyBtn = e.target.closest("[data-copy-tpl]");
+    if(copyBtn){
+      const ok = await copyText(getTemplate(copyBtn.dataset.copyTpl));
+      showToast(ok ? "已複製公版文字！" : "複製失敗，請手動選取文字");
+    }
+  });
+
+  // Invite scripts delegated actions
+  document.getElementById("inviteNameInput").addEventListener("input", e => {
+    state.inviteName = e.target.value;
+    saveState(false);
+    renderInviteScripts();
+  });
+  document.getElementById("view-invite").addEventListener("click", async e => {
+    const invBtn = e.target.closest("[data-copy-invite]");
+    if(invBtn){
+      const s = INVITE_SCRIPTS.find(x => x.id === invBtn.dataset.copyInvite);
+      if(!s) return;
+      const ok = await copyText(s.body(state.inviteName || ""));
+      showToast(ok ? "已複製邀請話術（含表單與總覽連結）！" : "複製失敗，請手動選取");
+      return;
+    }
+    const rawBtn = e.target.closest("[data-copy-raw]");
+    if(rawBtn){
+      const ok = await copyText(rawBtn.dataset.copyRaw);
+      showToast(ok ? "已複製表單連結！" : "複製失敗");
+    }
+  });
+
+  // Custom generator
+  document.getElementById("genScript").addEventListener("change", updateCustomGenPreview);
+  document.getElementById("genName").addEventListener("input", updateCustomGenPreview);
+  document.getElementById("genUrl").addEventListener("input", updateCustomGenPreview);
+  document.getElementById("genCopyBtn").addEventListener("click", async () => {
+    const ok = await copyText(document.getElementById("genPreview").value);
+    showToast(ok ? "已複製自訂 LINE 訊息！" : "複製失敗");
+  });
+  document.getElementById("genClearBtn").addEventListener("click", () => {
+    document.getElementById("genName").value = "";
+    document.getElementById("genUrl").value = "";
+    updateCustomGenPreview();
+  });
+
+  // Modal
+  document.getElementById("modalCloseBtn").addEventListener("click", closeMsgModal);
+  document.getElementById("msgModal").addEventListener("click", e => { if(e.target.id === "msgModal") closeMsgModal(); });
+  document.getElementById("modalScriptSwitch").addEventListener("change", e => {
+    const p = PEOPLE.find(x => x.k === modalPersonKey);
+    if(p) document.getElementById("modalMsgArea").value = buildMessage(e.target.value, p.n, p.u);
+  });
+  document.getElementById("modalNoteInput").addEventListener("input", e => {
+    if(!modalPersonKey) return;
+    const val = e.target.value.trim();
+    if(val) state.notes[modalPersonKey] = val;
+    else delete state.notes[modalPersonKey];
+    saveState(true);
+    const card = document.querySelector(`.p-card[data-key="${CSS.escape(modalPersonKey)}"] .p-note-preview`);
+    if(card){
+      card.textContent = val ? `📝 ${val}` : "";
+      card.classList.toggle("show", !!val);
+    }
+    updateStatsUI();
+  });
+  document.getElementById("modalCopyOnlyBtn").addEventListener("click", async () => {
+    const ok = await copyText(document.getElementById("modalMsgArea").value);
+    showToast(ok ? "已複製微調後的專屬訊息！" : "複製失敗");
+  });
+  document.getElementById("modalCopyMarkBtn").addEventListener("click", async () => {
+    const ok = await copyText(document.getElementById("modalMsgArea").value);
+    if(modalPersonKey) setPersonStatus(modalPersonKey, "sent", true);
+    showToast(ok ? "已複製訊息並標記為「已發送」！" : "已標記「已發送」（請手動複製文字）");
+    closeMsgModal();
+  });
+
+  // Backup / Import / Summary / Reset
+  const triggerImport = () => document.getElementById("importFileInput").click();
+  document.getElementById("quickExportBtn").addEventListener("click", exportBackup);
+  document.getElementById("backupExportBtn").addEventListener("click", exportBackup);
+  document.getElementById("quickImportBtn").addEventListener("click", triggerImport);
+  document.getElementById("backupImportBtn").addEventListener("click", triggerImport);
+  document.getElementById("importFileInput").addEventListener("change", e => {
+    importBackup(e.target.files?.[0]);
+    e.target.value = "";
+  });
+  document.getElementById("copySummaryBtn").addEventListener("click", async () => {
+    const c = getCounts();
+    const txt = `【顧問師天團・個人品牌頁通知進度】\n總人數：${c.total} 位\n・已授權 OK：${c.ok} 位\n・已發送待回：${c.sent} 位\n・需修改：${c.edit} 位\n・已下架：${c.off} 位\n・待通知：${c.pending} 位\n（★ 已標記熟顧問師：${c.star} 位）\n工具網址：https://event.bymyway.com/curated/skyteam-outreach-sop/`;
+    const ok = await copyText(txt);
+    showToast(ok ? "已複製進度文字戰報！" : "複製失敗");
+  });
+
+  const confirmModal = document.getElementById("confirmModal");
+  document.getElementById("resetAllBtn").addEventListener("click", () => confirmModal.classList.add("open"));
+  document.getElementById("confirmCloseBtn").addEventListener("click", () => confirmModal.classList.remove("open"));
+  document.getElementById("confirmCancelBtn").addEventListener("click", () => confirmModal.classList.remove("open"));
+  confirmModal.addEventListener("click", e => { if(e.target.id === "confirmModal") confirmModal.classList.remove("open"); });
+  document.getElementById("confirmYesBtn").addEventListener("click", () => {
+    try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+    state = defaultState();
+    setActiveScript("coach_a");
+    document.getElementById("inviteNameInput").value = "";
+    document.getElementById("genName").value = "";
+    document.getElementById("genUrl").value = "";
+    updateCustomGenPreview();
+    updateStatsUI();
+    renderCards();
+    renderScriptOverview();
+    renderInviteScripts();
+    confirmModal.classList.remove("open");
+    showToast("已清空重設這台裝置的全部追蹤紀錄");
+  });
+
+  document.addEventListener("keydown", e => {
+    if(e.key === "Escape"){
+      closeMsgModal();
+      confirmModal.classList.remove("open");
+    }
+  });
+}
+
+function init(){
+  initDomains();
+  setActiveScript(SCRIPT_META[state.activeScript] ? state.activeScript : "coach_a");
+  document.getElementById("inviteNameInput").value = state.inviteName || "";
+  document.getElementById("genScript").value = state.gen.script || "coach_a";
+  document.getElementById("genName").value = state.gen.name || "";
+  document.getElementById("genUrl").value = state.gen.url || "";
+  updateCustomGenPreview();
+  updateStatsUI();
+  renderCards();
+  renderScriptOverview();
+  renderInviteScripts();
+  bindEvents();
+  initReveal();
+
+  // Restore hash tab
+  const h = (location.hash || "").replace("#", "");
+  if(["roster", "scripts", "invite", "backup"].includes(h) && h !== "roster"){
+    switchTab(h);
+  }
+}
+
+init();
+</script>
+</body>
+</html>
